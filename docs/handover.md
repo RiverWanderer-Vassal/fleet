@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-04:
-- **Version:** v0.2.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.2.1 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`

@@ -1,3 +1,5 @@
+v0.2.1
+- Core sync: move reports read "moves from X to Y"; Help pages in subfolders open.
 v0.2.0
 - 2nd Fleet: the original map with its eight sea zones and printed displays, named in the chat log.
 - 324 counters and markers of the 2nd Fleet v2.0b module, in a Counters palette (NATO, Soviet, game markers).
