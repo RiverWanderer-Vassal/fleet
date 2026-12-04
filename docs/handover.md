@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-04:
-- **Version:** v0.3.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.3.1 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -52,8 +52,10 @@ Status on 2026-12-04:
 - **Toolbar**: Turn (Game Turn and the phases A-Q of rule 3.0), d10 (Alt+D), Strategic Air buttons, Notes,
   Inventory (Alt+I). Map buttons (`furniture` in build.py): Overview (Alt+O, main map), Range (Alt+R, main map),
   Hide counters (Alt+H), Save image; Alt+click points (Flare); no zoom buttons.
+- Every toolbar button has an icon (art.py draws them, `L.ICONS`): on Mark's Mac the text-only map buttons lost their
+  first letter (v0.3.0; Linux/Metal draws them right, so the cause is the Mac look and feel). Keep icons on new buttons.
 - `vmod.XML.leaf` takes `text` as the element's content: for a component whose attribute is `text` (Inventory),
-  use `x.open(...)` and `x.close()`.
+  use `x.open(...)` and `x.close()` (the d10 read "2d6" in v0.3.0 because of it).
 - **Help**: How to use this module; the rule book scan (only when ART_DIR has it).
 
 ## Tests

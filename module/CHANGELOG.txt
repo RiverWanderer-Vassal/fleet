@@ -1,3 +1,6 @@
+v0.3.1
+- Toolbar buttons each have an icon beside their text, so no button's first letter is cut off (seen on the Mac).
+- The die button reads "d10" (it read "2d6").
 v0.3.0
 - "Bringing in the French" (The General, Vol. 25 No. 1) as an option: at the start of a game, choose the base game
   or the game with the French. The French game adds the Biscay Zone to the map and to both Strategic Air
