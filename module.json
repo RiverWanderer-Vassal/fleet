@@ -10,7 +10,7 @@
     "Red",
     "Solitaire"
   ],
-  "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/FLT",
+  "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/2nd Fleet",
   "core": {
     "repo": "https://github.com/riverwanderer-vassal/vassal-module-core",
     "ref": "main"
