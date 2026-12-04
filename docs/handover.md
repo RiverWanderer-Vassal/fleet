@@ -22,7 +22,15 @@ Status on 2026-12-04:
 - 2026-12-04: "Bringing in the French" (The General Vol. 25 No. 1, Joseph Balkoski) as a start-of-game option, base
   or base + French (Mark). Its map: map.gif with the expansion's new hexes and Biscay Zone pasted in (the
   expansion map of the 2nd Fleet Upgrade + Expansion v1.6 module is a cruder redraw; map.gif's detail kept).
-  Counters: that module's 28 " B.png" pictures (front first, damaged side second). No base-game hex changes zone.
+  No base-game hex changes zone. Counters (v0.3.1): the article's own, cut by `src/countersheet/french.py` from the
+  vector "_2fleetGeneral counters.pdf" (project files 2ndfleet/art-original/2nd Fleet/Rules and documents): 29
+  palette entries (ATL x3 and NIM x2 on the sheet are one entry each), front and damaged side, 75 px (and the 281 px
+  cuts kept in art-private). v0.3.0's flag-style " B.png" set from the v1.6 module was a later upgrade's, not the
+  article's (other names: ADI, CBUN, CDUC...), and is gone.
+- 2026-12-04: Mark on the counters: "horrible ... zero art, no soul", sure he had a set with ship graphics. Searched
+  every gathered module (v2.0b, Upgrade + Expansion, v1.6, 2nd Fleet II, Fleets DJ, 6th Fleet II, Sixth Fleet 062)
+  and FleetCountersSample.jpg: that sample (14 high-res counters with ship pictures, flags, star and hammer-and-sickle
+  backgrounds) matches no module or file found; the base 2nd Fleet counters with ship silhouettes are only v2.0b's.
 - 2026-12-04: Mark asked for the standard map buttons, no toolbar zoom buttons, then (same day) "my CCN UE standard
   map features, including the on map buttons". v0.3.0 has Vassal's own: Overview, Range (LOS thread, hexes),
   Hide counters, Save image, Inventory, Alt+click pointing (Flare), zoom on keys and wheel (Zoomer with blank

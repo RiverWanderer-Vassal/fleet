@@ -8,5 +8,6 @@ Map, counter and Strategic Air Display pictures: from the 2nd Fleet v2.0b Vassal
   the module does not name its author), redrawn from the original game
 Rule book: scan of the original 2nd Fleet rule book
 "Bringing in the French" (2nd Fleet expansion): Joseph Balkoski, The General, Vol. 25 No. 1 (Avalon Hill).
-  Its map and counter pictures, and the Strategic Air Displays with the Biscay Zone: from the 2nd Fleet Upgrade +
-  Expansion v1.6 Vassal module (the module does not name its author)
+  Its map additions and the Strategic Air Displays with the Biscay Zone: from the 2nd Fleet Upgrade + Expansion
+  v1.6 Vassal module (the module does not name its author). Its counters: a vector redraw of the magazine's
+  counter sheet ("_2fleetGeneral counters", Adobe Illustrator, 2014; the redraw's author is not named)
