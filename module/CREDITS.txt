@@ -7,3 +7,6 @@ Module: Mark (RiverWanderer-Vassal), built with Claude
 Map, counter and Strategic Air Display pictures: from the 2nd Fleet v2.0b Vassal module (2011, Vassal 3.1;
   the module does not name its author), redrawn from the original game
 Rule book: scan of the original 2nd Fleet rule book
+"Bringing in the French" (2nd Fleet expansion): Joseph Balkoski, The General, Vol. 25 No. 1 (Avalon Hill).
+  Its map and counter pictures, and the Strategic Air Displays with the Biscay Zone: from the 2nd Fleet Upgrade +
+  Expansion v1.6 Vassal module (the module does not name its author)

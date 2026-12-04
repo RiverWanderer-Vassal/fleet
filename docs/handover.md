@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-04:
-- **Version:** v0.2.1 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.3.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -19,6 +19,15 @@ Status on 2026-12-04:
   never leave a dead end; one legality test for bar, keys, drags and menus; three undos (last action,
   activation, phase). From the Waterloo 200 review (coordinator).
 - Rule 2.1: the die is a d10 read 0 to 9; 0 is even.
+- 2026-12-04: "Bringing in the French" (The General Vol. 25 No. 1, Joseph Balkoski) as a start-of-game option, base
+  or base + French (Mark). Its map: map.gif with the expansion's new hexes and Biscay Zone pasted in (the
+  expansion map of the 2nd Fleet Upgrade + Expansion v1.6 module is a cruder redraw; map.gif's detail kept).
+  Counters: that module's 28 " B.png" pictures (front first, damaged side second). No base-game hex changes zone.
+- 2026-12-04: Mark asked for the standard map buttons, no toolbar zoom buttons, then (same day) "my CCN UE standard
+  map features, including the on map buttons". v0.3.0 has Vassal's own: Overview, Range (LOS thread, hexes),
+  Hide counters, Save image, Inventory, Alt+click pointing (Flare), zoom on keys and wheel (Zoomer with blank
+  buttons, which Vassal hides). The CCN UE on-map button column (as Waterloo 200's `Buttons`) is asked of the core
+  thread as a shared component; use it once core has it.
 
 ## Module
 - **Map "2nd Fleet"** (map.gif, 5120 x 5940 px). Hex grid: flat-topped columns, dx 96, dy 109, hex 0000 centred
@@ -31,15 +40,26 @@ Status on 2026-12-04:
   (`layout.outline`); the hex lists are `src/zones.json` and `src/displays.json` (how they were found:
   `src/mapdata/README.md`).
 - **NATO and Soviet Strategic Air Displays**: one window each, named as one place (no boxes yet).
-- **Counters** (palette "Counters", Alt+C): 324 entries from 2nd Fleet v2.0b (`src/pieces.json`): NATO and Soviet
+- **Base or French**: every map has two boards, the base one and "... with the Biscay Zone" (map-french.png,
+  SA-NATO-Biscay.gif, SA-SOV-Biscay.gif; zones `src/zones_french.json`, 9 zones). `fleet.GamePicker` (a BoardPicker)
+  asks once on the main map at a new game and sets all three maps (`GamePicker.choose`); the others report
+  finished. Plain Vassal (--plain) asks for each map. How the French map and zones were made: `src/mapdata/README.md`.
+- **Counters** (palette "Counters", Alt+C): 352 entries; the 28 of the expansion in its own tab (`"expansion": "French"`
+  in `src/pieces.json`). The base 324 entries from 2nd Fleet v2.0b (`src/pieces.json`): NATO and Soviet
   Surface, Submarine, Air, CAP, Task Forces and Markers; Game markers (turn, time of year, damage...).
   Ctrl+F flips (two faces) or steps (Marines, Damage); Ctrl+D removes (a trigger: report, then delete). All
   logged; moves logged by the map as zone or box names.
-- **Toolbar**: Turn (Game Turn and the phases A-Q of rule 3.0), d10 (Alt+D), Strategic Air buttons, Notes.
+- **Toolbar**: Turn (Game Turn and the phases A-Q of rule 3.0), d10 (Alt+D), Strategic Air buttons, Notes,
+  Inventory (Alt+I). Map buttons (`furniture` in build.py): Overview (Alt+O, main map), Range (Alt+R, main map),
+  Hide counters (Alt+H), Save image; Alt+click points (Flare); no zoom buttons.
+- `vmod.XML.leaf` takes `text` as the element's content: for a component whose attribute is `text` (Inventory),
+  use `x.open(...)` and `x.close()`.
 - **Help**: How to use this module; the rule book scan (only when ART_DIR has it).
 
 ## Tests
-- `Check`: 324 palette entries; the grid snaps hex centres in odd and even columns; 13 places named right (each
+- `Check`: 352 palette entries; picks the base boards (as the question does), the map buttons (zoom buttons
+  hidden), the French boards (Biscay Zone, a new hex, a base zone, a French counter flipped), and the question
+  itself on `GamePicker`; the grid snaps hex centres in odd and even columns; 13 places named right (each
   zone, display boxes, the margin); flip and flip back, a Marine step, removal, each logged with its place.
 
 ## Open items
@@ -49,5 +69,10 @@ Status on 2026-12-04:
 - Counter mix: the boxed game has 2 x 192 counters and 260 markers; v2.0b has 324 palette entries. Check against
   the counter manifest in the rule book.
 - The rules engine (sequence of play, detection, combat), designed to the enforcement decision above.
-- "Bringing in the French" expansion; then 3rd, 5th, 6th and 7th Fleet.
+- The CCN UE on-map buttons from core (asked of the core thread, 2026-12-04).
+- French rules not yet in code (all for the rules engine): Biscay on the Zone Table on 2, 5, 9; Command Failure
+  and squalls/storms in Biscay; French and Dutch leave on a NATO Break-up on a later 6-9; Biscay bases invaded only
+  at World War 3; no Soviet land-based strategic air missions in Biscay; the expansion's set-ups.
+- The "Compleat 2nd Fleet.pdf" in the Upgrade + Expansion module: not yet read (may hold the expansion rules).
+- Then 3rd, 5th, 6th and 7th Fleet.
 - Who made the v2.0b module art: not named in the module; credit them if found.

@@ -1,3 +1,11 @@
+v0.3.0
+- "Bringing in the French" (The General, Vol. 25 No. 1) as an option: at the start of a game, choose the base game
+  or the game with the French. The French game adds the Biscay Zone to the map and to both Strategic Air
+  Displays, and 28 counters (French navy and Atlantique, four British and six Soviet ships) in a new
+  "Bringing in the French" tab of the Counters palette.
+- Standard map buttons: Overview (Alt+O), Range in hexes (Alt+R), Hide counters (Alt+H), Save image, Inventory of
+  every counter by side, map and place (Alt+I), and Alt+click to point at a place for the other player; all
+  logged. Zoom with Ctrl+= and Ctrl+- or the mouse wheel (no zoom buttons on the toolbar).
 v0.2.1
 - Core sync: move reports read "moves from X to Y"; Help pages in subfolders open.
 v0.2.0

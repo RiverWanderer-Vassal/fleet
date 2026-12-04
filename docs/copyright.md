@@ -6,7 +6,7 @@
 | In print? | No. Victory Games is defunct; its rights passed to Avalon Hill, now Hasbro |
 | Publisher's Vassal policy (link) | Not known (Hasbro / Avalon Hill publish none for Victory Games titles that we found) |
 | Permission for a public module (who, when, link to the email) | None yet |
-| Art used, and its source | Map, counters and Strategic Air Displays from the 2nd Fleet v2.0b Vassal module (2011, author not named), a redraw of the original; kept out of git (ART_DIR) |
+| Art used, and its source | Map, counters and Strategic Air Displays from the 2nd Fleet v2.0b Vassal module (2011, author not named), a redraw of the original; "Bringing in the French" map additions, counters and Biscay Strategic Air Displays from the 2nd Fleet Upgrade + Expansion v1.6 module (author not named); the article by Joseph Balkoski, The General Vol. 25 No. 1 (Avalon Hill). All kept out of git (ART_DIR) |
 | Rules PDF in the module? (only with permission) | The rule book scan is in development builds only (ART_DIR); not for a public release without permission |
 | Sounds, fonts, icons: sources and licences | Toolbar icons drawn by src/art.py; no sounds |
 

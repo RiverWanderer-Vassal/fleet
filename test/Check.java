@@ -33,9 +33,46 @@ public class Check extends VassalTest {
     return p;
   }
 
+  /** Pick the base game or "Bringing in the French" on every map, as the start-of-game question does. */
+  static void pick(GameModule gm, boolean french) {
+    for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) {
+      for (VASSAL.build.module.map.BoardPicker p : m.getComponentsOf(VASSAL.build.module.map.BoardPicker.class)) {
+        for (String n : p.getAllowableBoardNames()) {
+          if (n.endsWith(" with the Biscay Zone") == french) {
+            p.setBoards(java.util.Collections.singletonList(p.getBoard(n)));
+            p.finish();
+          }
+        }
+      }
+      expect(m.getMapName() + " has one board", m.getBoards().size(), 1);
+      expect(m.getMapName() + " board", m.getBoards().iterator().next().getName().endsWith(" with the Biscay Zone"), french);
+    }
+  }
+
   static void run(GameModule gm) {
-    expect("counters in the palette", gm.getAllDescendantComponentsOf(PieceSlot.class).size(), 324);
+    expect("counters in the palette", gm.getAllDescendantComponentsOf(PieceSlot.class).size(), 352);
+    pick(gm, false);
     expect("map is empty at the start", all().size(), 0);
+
+    // the standard map buttons (Mark, 2026-12-04), and no zoom buttons on the toolbar
+    for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) {
+      for (VASSAL.build.module.map.Zoomer z : m.getComponentsOf(VASSAL.build.module.map.Zoomer.class)) {
+        for (String f : new String[] {"zoomInButton", "zoomOutButton", "zoomPickButton"}) {
+          try {
+            final java.lang.reflect.Field fl = VASSAL.build.module.map.Zoomer.class.getDeclaredField(f);
+            fl.setAccessible(true);
+            expect(m.getMapName() + " " + f + " hidden", ((java.awt.Component) fl.get(z)).isVisible(), false);
+          }
+          catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+        }
+      }
+      expect(m.getMapName() + " has Save image", m.getComponentsOf(VASSAL.build.module.map.ImageSaver.class).size(), 1);
+      expect(m.getMapName() + " has Hide counters", m.getComponentsOf(VASSAL.build.module.map.HidePiecesButton.class).size(), 1);
+    }
+    expect("main map has Overview", map.getComponentsOf(VASSAL.build.module.map.GlobalMap.class).size(), 1);
+    expect("main map has Range", map.getComponentsOf(VASSAL.build.module.map.LOS_Thread.class).size(), 1);
+    expect("Inventory", gm.getAllDescendantComponentsOf(VASSAL.build.module.Inventory.class).size(), 1);
+    expect("base map: the Bay of Biscay is margin", map.locationName(hex(4046)), "the map margin");
 
     // the grid matches the printed hexes: a hex centre snaps to itself, in an even and an odd column
     for (int h : new int[] {2106, 2119, 3313, 1050}) {
@@ -68,6 +105,38 @@ public class Check extends VassalTest {
     System.out.println("removal log: " + rm);
     logged("removal", rm, "removes CV KRML from Kiev Carrier Display");
     expect("removed from the map", cv.getMap() == null, true);
+
+    // "Bringing in the French": the Biscay Zone, the new hexes, the base zones unchanged, the expansion counters
+    pick(gm, true);
+    expect("French map: hex 4046 is in", map.locationName(hex(4046)), "Biscay Zone");
+    expect("French map: hex 2444 is in", map.locationName(hex(2444)), "North Atlantic Zone");
+    expect("French map: hex 3313 is in", map.locationName(hex(3313)), "Norwegian Sea Zone");
+    expect("French map: hex 0507 is in", map.locationName(hex(507)), "NATO Task Force Display, TF3 box 5");
+    final GamePiece fr = place(gm, "FR DD JBART", hex(4046));
+    expect("FR DD JBART placed in", loc(fr), "Biscay Zone");
+    logged("French flip", key(fr, KeyEvent.VK_F), "flips FR DD JBART in Biscay Zone (now reverse side)");
+
+    // the start-of-game question (custom code): answer it on the main map's picker; all three maps follow
+    for (VASSAL.build.module.map.BoardPicker p : map.getComponentsOf(VASSAL.build.module.map.BoardPicker.class)) {
+      if (!p.getClass().getName().endsWith("GamePicker")) continue;
+      final java.awt.Container q = (java.awt.Container) p.getControls();
+      ((javax.swing.JRadioButton) q.getComponent(0)).setSelected(true);           // the base game
+      p.finish();
+      for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) {
+        expect("question answered base: " + m.getMapName(),
+               m.getBoards().iterator().next().getName().endsWith(" with the Biscay Zone"), false);
+      }
+      final java.awt.Container q2 = (java.awt.Container) p.getControls();
+      ((javax.swing.JRadioButton) q2.getComponent(1)).setSelected(true);          // with the French
+      p.finish();
+      for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) {
+        expect("question answered French: " + m.getMapName(),
+               m.getBoards().iterator().next().getName().endsWith(" with the Biscay Zone"), true);
+      }
+      expect("only the main map asks", gm.getComponentsOf(VASSAL.build.module.Map.class).stream()
+        .flatMap(m -> m.getComponentsOf(VASSAL.build.module.map.BoardPicker.class).stream())
+        .filter(b -> !b.isFinished()).count() <= 1, true);
+    }
 
     final boolean custom = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
       .anyMatch(c -> c.getClass().getName().endsWith(".Welcome"));

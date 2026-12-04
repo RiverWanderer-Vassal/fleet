@@ -38,22 +38,23 @@ def centred(d, box, text, size, fill):
 ZONE_FILL = [(170, 242, 255), (150, 225, 245), (185, 235, 250), (160, 215, 240)]
 
 
-def board(path):
+def board(path, zones=None, names=None):
     """A placeholder map: the sea zones and display boxes as hexes on grey."""
+    zones, names = zones or L.ZONES, names or L.ZONE_NAMES
     im = Image.new('RGB', (L.MAP_W, L.MAP_H), (160, 160, 164))
     d = ImageDraw.Draw(im)
-    for (c, r), z in L.ZONES.items():
+    for (c, r), z in zones.items():
         pts = [(x / 2, y / 2) for x, y in L.hex_corners(c, r)]
-        d.polygon(pts, fill=ZONE_FILL[L.ZONE_NAMES.index(z) % 4], outline=(60, 90, 110))
+        d.polygon(pts, fill=ZONE_FILL[names.index(z) % 4], outline=(60, 90, 110))
     for (c, r) in L.DISPLAYS:
         d.polygon([(x / 2, y / 2) for x, y in L.hex_corners(c, r)], fill=(255, 255, 255), outline=(90, 90, 90))
-    for z in L.ZONE_NAMES:
-        hexes = [h for h, n in L.ZONES.items() if n == z]
+    for z in names:
+        hexes = [h for h, n in zones.items() if n == z]
         cx = sum(L.hex_centre(*h)[0] for h in hexes) / len(hexes)
         cy = sum(L.hex_centre(*h)[1] for h in hexes) / len(hexes)
         centred(d, (cx - 300, cy - 40, cx + 300, cy + 40), z, 48, (40, 60, 80))
     centred(d, (0, 0, L.MAP_W, 160), 'placeholder map: build with ART_DIR for the real one', 60, (255, 255, 255))
-    im.save(path, format='GIF')
+    im.save(path)
 
 
 def counter(path, p):
@@ -69,13 +70,13 @@ def counter(path, p):
     im.save(path, format='GIF')
 
 
-def display(path, title, size):
+def display(path, title, size, names=None):
     im = Image.new('RGB', size, (200, 220, 240))
     d = ImageDraw.Draw(im)
     centred(d, (0, 0, size[0], 120), title, 36, (40, 60, 80))
-    for i, z in enumerate(L.ZONE_NAMES):
-        x0, y0 = 60 + (i % 2) * 480, 160 + (i // 2) * 390
-        d.rectangle([x0, y0, x0 + 440, y0 + 350], outline=(40, 60, 80), width=3)
+    for i, z in enumerate(names or L.ZONE_NAMES):
+        x0, y0 = 60 + (i % 2) * 480, 160 + (i // 2) * 318
+        d.rectangle([x0, y0, x0 + 440, y0 + 290], outline=(40, 60, 80), width=3)
         centred(d, (x0, y0, x0 + 440, y0 + 50), z, 24, (40, 60, 80))
     im.save(path, format='GIF')
 
@@ -120,9 +121,13 @@ def main(out, assets=None, title='Module'):
     real = have(L.MAP_IMAGE)
     if not real:
         board(os.path.join(out, L.MAP_IMAGE))
-    for title_, img, size in L.SAD.values():
+    if not have(L.MAP_IMAGE_FRENCH):
+        board(os.path.join(out, L.MAP_IMAGE_FRENCH), L.ZONES_FRENCH, L.ZONE_NAMES_FRENCH)
+    for side, (title_, img, size) in L.SAD.items():
         if not have(img):
             display(os.path.join(out, img), title_, size)
+        if not have(L.SAD_FRENCH[side]):
+            display(os.path.join(out, L.SAD_FRENCH[side]), title_, size, L.ZONE_NAMES_FRENCH)
     for p in L.PIECES:
         for f in p['images']:
             if not have(f):

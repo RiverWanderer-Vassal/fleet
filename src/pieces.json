@@ -4538,5 +4538,424 @@
    50,
    50
   ]
+ },
+ {
+  "name": "SN LGOV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SN Lgov B.png",
+   "SN LgovDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "SN LPOPV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SN Lpopv B.png",
+   "SN LpopvDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "SS LIVNY",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SS Livny B.png",
+   "SS LivnyDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "SS NSEVK",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SS Nsevk B.png",
+   "SS NsevkDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "SS ULYNK",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SS Ulynk B.png",
+   "SS UlynkDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "SS YLETS",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SS Ylets B.png",
+   "SS YletsDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR RCN ATL",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "FR RCN ATL B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR CG CLBT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR CG Clbt B.png",
+   "FR CG ClbDamt B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR CG JDARC",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR CG Jdarc B.png",
+   "FR CG JdarcDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR DD DGRS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR DD Dgrs B.png",
+   "FR DD DgrsDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR DD DUQN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR DD Duqn B.png",
+   "FR DD DuqnDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR DD JBART",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR DD Jbart B.png",
+   "FR DD JbartDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR DD JDVNE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR DD Jdvne B.png",
+   "FR DD JdvneDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR DD LMPT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR DD Lmpt B.png",
+   "FR DD LmptDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR DD PRMT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR DD Prmt B.png",
+   "FR DD PrmtDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR FF ADI",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR FF Adi B.png",
+   "FR FF AdiDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR FF CBUN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR FF Cbun B.png",
+   "FR FF CbunDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR FF CDUC",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR FF Cduc B.png",
+   "FR FF CducDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR FF DSDO",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR FF Dsdo B.png",
+   "FR FF DsdoDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR FF PML",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "FR FF Pml B.png",
+   "FR FF PmlDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "UK DD GLCST",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "UK DD Glcst B.png",
+   "UK DD GlcstDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "UK FF AVNGR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "UK FF Avngr B.png",
+   "UK FF AvngrDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "UK FF BRVE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "UK FF Brve B.png",
+   "UK FF BrveDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "UK FF CHYBS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "UK FF Chybs B.png",
+   "UK FF ChybsDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR SN CBLN",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "FR SN Cbln B.png",
+   "FR SN CblnDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR SN SPHR",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "FR SN Sphr B.png",
+   "FR SN SphrDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR SS LPRY",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "FR SS Lpry B.png",
+   "FR SS LpryDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
+ },
+ {
+  "name": "FR SS PSYC",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "FR SS Psych B.png",
+   "FR SS PsycDam B.png"
+  ],
+  "size": [
+   75,
+   75
+  ],
+  "expansion": "French"
  }
 ]
