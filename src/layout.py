@@ -1,43 +1,96 @@
-"""Sizes, positions and names shared by art.py (drawing) and build.py (the module). Edit for your game."""
+"""Sizes, positions and names shared by art.py (drawing) and build.py (the module): 2nd Fleet.
 
-BOARD_IMAGE = 'board.jpg'
+The map is the 2nd Fleet map sheet as redrawn for the 2nd Fleet v2.0b module (map.gif, 5120 x 5940 px). Its
+hexes are flat-topped columns; the printed hex numbers are CCRR (rule 5.0's examples: Jan Mayen 2119,
+Longyearbyen 2106), and column C, row R has its centre at (X0 + C * DX, Y0 + R * DY + DY / 2 if C is odd).
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+MAP_IMAGE = 'map.gif'
+MAP_W, MAP_H = 5120, 5940
+DX, DY = 96, 109          # hex grid: column spacing, row spacing (px)
+X0, Y0 = 64, 0            # centre of hex 0000
+SIDE = DX * 2 / 3         # hex side length (flat-topped)
+
 ABOUT_IMAGE = 'about.png'
-BOARD_W, BOARD_H = 1400, 900
+RULES_PDF = '2nd_Fleet_Rules.PDF'          # the rule book scan (ART_DIR only: publisher material)
 
-# the playing area: a square grid, cells named A1..J8 (column letter, row number)
-CELL = 100
-COLS, ROWS = 10, 8
-GRID_X0, GRID_Y0 = 50, 50
+# the Strategic Air Displays (one per side; the same image as in the 2nd Fleet v2.0b module)
+SAD = {'NATO': ('NATO Strategic Air Display', 'SA-NATO.gif', (1040, 1760)),
+       'Soviet': ('Soviet Strategic Air Display', 'SA-SOV.gif', (1040, 1760))}
 
-# off-map boxes: key -> (title, (x0, y0, x1, y1)); each gets a zone with one region per slot
-BOXES = {
-    'reinforcements': ('Reinforcements', (1100, 50, 1350, 420)),
-    'eliminated': ('Eliminated', (1100, 480, 1350, 850)),
-}
-BOX_SLOTS = 6          # regions per box (2 columns x 3 rows)
+COUNTER = 75              # ship, air and submarine counters; markers are 50
+SIDES = ['NATO', 'Soviet']
+SIDE_COLOURS = {'NATO': (0, 128, 0), 'Soviet': (220, 30, 30), '': (90, 90, 90)}
 
-COUNTER = 80
-SIDE_COLOURS = {'Blue': (38, 76, 150), 'Red': (179, 27, 27)}
-UNITS = {'Blue': ['1st Inf', '2nd Inf', '1st Cav'], 'Red': ['1st Inf', '2nd Inf', '1st Cav']}
+ICONS = {'icon_d10.png': 'd10', 'icon_notes.png': 'notes'}
 
-ICONS = {'icon_d6.png': 'die', 'icon_turn.png': 'turn', 'icon_notes.png': 'notes'}
+# hex -> sea zone (the eight zones of the map and the Strategic Air Display), and hex -> display box
+ZONES = {tuple(map(int, k.split(','))): v for k, v in json.load(open(os.path.join(HERE, 'zones.json'))).items()}
+DISPLAYS = {tuple(map(int, k.split(','))): v
+            for k, v in json.load(open(os.path.join(HERE, 'displays.json'))).items()}
+ZONE_NAMES = ['Svalbard Zone', 'Barents Sea Zone', 'Greenland Sea Zone', 'Norwegian Sea Zone', 'Iceland Zone',
+              'British Isles Zone', 'Labrador Sea Zone', 'North Atlantic Zone']
 
-
-def counter_image(side, unit, reduced=False):
-    return f"{side.lower()}_{unit.replace(' ', '').lower()}{'_r' if reduced else ''}.png"
+# the counters: name, side, palette group, images (front first; a second image is the reverse side)
+PIECES = json.load(open(os.path.join(HERE, 'pieces.json')))
 
 
-def box_regions(key):
-    """[(region name, x, y)] for a box: the slots under its title."""
-    title, (x0, y0, x1, y1) = BOXES[key]
+def hex_centre(col, row):
+    return X0 + col * DX, Y0 + row * DY + (DY / 2 if col % 2 else 0)
+
+
+def hex_number(col, row):
+    """The printed hex number (for Mark and the code only, never in player text)."""
+    return f'{col:02d}{row:02d}'
+
+
+def hex_corners(col, row):
+    """The six corners, anticlockwise on screen from the east one, in half pixels (exact integers)."""
+    x, y = hex_centre(col, row)
+    s, h = SIDE, DY / 2
+    pts = [(x + s, y), (x + s / 2, y - h), (x - s / 2, y - h), (x - s, y), (x - s / 2, y + h), (x + s / 2, y + h)]
+    return [(round(px * 2), round(py * 2)) for px, py in pts]
+
+
+def outline(hexes):
+    """The outline of a set of hexes as one polygon [(x, y)] in pixels; raises if they are not one piece
+    without holes."""
+    edges = {}
+    for c in hexes:
+        p = hex_corners(*c)
+        for i in range(6):
+            a, b = p[i], p[(i + 1) % 6]
+            if (b, a) in edges:
+                del edges[(b, a)]
+            else:
+                edges[(a, b)] = True
+    nxt = {}
+    for a, b in edges:
+        if a in nxt:
+            raise ValueError(f'outline touches itself at {a}')
+        nxt[a] = b
+    rings = []
+    while nxt:
+        start = next(iter(nxt))
+        ring, p = [], start
+        while True:
+            ring.append(p)
+            p = nxt.pop(p)
+            if p == start:
+                break
+        rings.append(ring)
+    if len(rings) != 1:
+        raise ValueError(f'{len(rings)} outlines')
+    pts = rings[0]
+    # drop the corners on a straight line
     out = []
-    cw, ch = (x1 - x0) // 2, (y1 - y0 - 40) // 3
-    for i in range(BOX_SLOTS):
-        c, r = i % 2, i // 2
-        out.append((f'{title} {i + 1}', x0 + cw * c + cw // 2, y0 + 40 + ch * r + ch // 2))
-    return out
+    for i, p in enumerate(pts):
+        a, b = pts[i - 1], pts[(i + 1) % len(pts)]
+        if (p[0] - a[0]) * (b[1] - p[1]) != (p[1] - a[1]) * (b[0] - p[0]):
+            out.append(p)
+    return [(round(x / 2), round(y / 2)) for x, y in out]
 
-
-def cell_centre(col, row):
-    """col 0-based, row 0-based -> board pixel centre"""
-    return GRID_X0 + col * CELL + CELL // 2, GRID_Y0 + row * CELL + CELL // 2
