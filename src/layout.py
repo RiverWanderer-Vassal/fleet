@@ -22,6 +22,13 @@ RULES_PDF = '2nd_Fleet_Rules.PDF'          # the rule book scan (ART_DIR only: p
 SAD = {'NATO': ('NATO Strategic Air Display', 'SA-NATO.gif', (1040, 1760)),
        'Soviet': ('Soviet Strategic Air Display', 'SA-SOV.gif', (1040, 1760))}
 
+# "Bringing in the French" (The General, Vol. 25 No. 1): the map with the Biscay Zone added, and the Strategic Air
+# Displays with a Biscay box. The map is map.gif with the expansion map's new and Biscay hexes pasted in
+# (src/mapdata/french.py; a lossless PNG); the displays are the 2nd Fleet Upgrade + Expansion v1.6 module's.
+FRENCH = 'with the Biscay Zone'          # board names: '<base board name> with the Biscay Zone'
+MAP_IMAGE_FRENCH = 'map-french.png'
+SAD_FRENCH = {'NATO': 'SA-NATO-Biscay.gif', 'Soviet': 'SA-SOV-Biscay.gif'}
+
 COUNTER = 75              # ship, air and submarine counters; markers are 50
 SIDES = ['NATO', 'Soviet']
 SIDE_COLOURS = {'NATO': (0, 128, 0), 'Soviet': (220, 30, 30), '': (90, 90, 90)}
@@ -32,8 +39,11 @@ ICONS = {'icon_d10.png': 'd10', 'icon_notes.png': 'notes'}
 ZONES = {tuple(map(int, k.split(','))): v for k, v in json.load(open(os.path.join(HERE, 'zones.json'))).items()}
 DISPLAYS = {tuple(map(int, k.split(','))): v
             for k, v in json.load(open(os.path.join(HERE, 'displays.json'))).items()}
+ZONES_FRENCH = {tuple(map(int, k.split(','))): v
+                for k, v in json.load(open(os.path.join(HERE, 'zones_french.json'))).items()}
 ZONE_NAMES = ['Svalbard Zone', 'Barents Sea Zone', 'Greenland Sea Zone', 'Norwegian Sea Zone', 'Iceland Zone',
               'British Isles Zone', 'Labrador Sea Zone', 'North Atlantic Zone']
+ZONE_NAMES_FRENCH = ZONE_NAMES + ['Biscay Zone']
 
 # the counters: name, side, palette group, images (front first; a second image is the reverse side)
 PIECES = json.load(open(os.path.join(HERE, 'pieces.json')))

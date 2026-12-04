@@ -84,9 +84,10 @@ def counter(p):
 PALETTE = collections.OrderedDict()            # tab -> group -> [(name, piece text, w, h)]
 GROUPS = ['Surface', 'Submarine', 'Air', 'CAP', 'Task Forces', 'Markers']
 for p in L.PIECES:
-    tab = p['side'] or 'Game markers'
+    tab = 'Bringing in the French' if p.get('expansion') else (p['side'] or 'Game markers')
     PALETTE.setdefault(tab, collections.OrderedDict())
-    PALETTE[tab].setdefault(p['group'], []).append((p['name'], counter(p), *p['size']))
+    group = f"{p['side']} {p['group']}" if p.get('expansion') else p['group']
+    PALETTE[tab].setdefault(group, []).append((p['name'], counter(p), *p['size']))
 
 # ------------------------------------------------------------------ zones of the main map
 
@@ -106,46 +107,104 @@ def path(pts):
     return ';'.join(f'{px},{py}' for px, py in pts)
 
 
-ZONES = []                    # (name, polygon); first match wins in Vassal, so the small ones come first
-boxes = collections.OrderedDict()
-for h, n in sorted(L.DISPLAYS.items()):
-    boxes.setdefault(n, []).append(h)
-for n, hexes in boxes.items():
-    ZONES.append((n, L.outline(hexes)))
-by_zone = collections.defaultdict(list)
-for h, z in L.ZONES.items():
-    by_zone[z].append(h)
-for z in L.ZONE_NAMES:
-    ZONES.append((z, L.outline(by_zone[z])))
-ZONES.append((MARGIN, [(0, 0), (L.MAP_W, 0), (L.MAP_W, L.MAP_H), (0, L.MAP_H)]))
+def zones(zone_of, names):
+    """The board's named places as (name, polygon); first match wins in Vassal, so the small ones come first:
+    the display boxes, then the sea zones, then the margin."""
+    out = []
+    boxes = collections.OrderedDict()
+    for h, n in sorted(L.DISPLAYS.items()):
+        boxes.setdefault(n, []).append(h)
+    for n, hexes in boxes.items():
+        out.append((n, L.outline(hexes)))
+    by_zone = collections.defaultdict(list)
+    for h, z in zone_of.items():
+        by_zone[z].append(h)
+    for z in names:
+        out.append((z, L.outline(by_zone[z])))
+    out.append((MARGIN, [(0, 0), (L.MAP_W, 0), (L.MAP_W, L.MAP_H), (0, L.MAP_H)]))
+    return out
+
+
+ZONES = zones(L.ZONES, L.ZONE_NAMES)
+ZONES_FRENCH = zones(L.ZONES_FRENCH, L.ZONE_NAMES_FRENCH)
+
+
+def picker(x, main):
+    """Each map offers its base board and its "Bringing in the French" board. With the custom code one question
+    at the start of a game picks for all three maps (fleet.GamePicker); plain Vassal asks for each map."""
+    cls = f'{PKG}.GamePicker' if custom else V.MAPP + 'BoardPicker'
+    x.open(cls, addColumnText='Add column', addRowText='Add row', boardPrompt='Select board',
+           slotHeight=125, slotScale=0.1 if main else 0.2, slotWidth=350,
+           title='Choose the game' if main else 'Choose the Strategic Air Display')
 
 
 def main_board(x):
-    x.open(V.MAPP + 'BoardPicker', addColumnText='Add column', addRowText='Add row', boardPrompt='Select board',
-           slotHeight=125, slotScale=0.2, slotWidth=350, title='Choose Boards')
-    x.open(V.BP + 'Board', image=L.MAP_IMAGE, name=BOARD, reversible='false', color='', width=0, height=0)
-    x.open(V.BP + 'board.ZonedGrid')
-    for n, pts in ZONES:
-        x.leaf(V.BP + 'board.mapgrid.Zone', highlightProperty='', locationFormat='$name$', name=n, path=path(pts),
-               useHighlight='false', useParentGrid='true')
-    hex_grid(x)
+    picker(x, True)
+    for name, image, zs in ((BOARD, L.MAP_IMAGE, ZONES), (f'{BOARD} {L.FRENCH}', L.MAP_IMAGE_FRENCH, ZONES_FRENCH)):
+        x.open(V.BP + 'Board', image=image, name=name, reversible='false', color='', width=0, height=0)
+        x.open(V.BP + 'board.ZonedGrid')
+        for n, pts in zs:
+            x.leaf(V.BP + 'board.mapgrid.Zone', highlightProperty='', locationFormat='$name$', name=n,
+                   path=path(pts), useHighlight='false', useParentGrid='true')
+        hex_grid(x)
+        x.close()
+        x.close()
     x.close()
-    x.close()
+
+
+def plain_board(x, name, images, size):
+    """A Strategic Air Display: a board named as one place, base and French."""
+    picker(x, False)
+    for bname, image in ((name, images[0]), (f'{name} {L.FRENCH}', images[1])):
+        x.open(V.BP + 'Board', image=image, name=bname, reversible='false', color='', width=0, height=0)
+        x.open(V.BP + 'board.ZonedGrid')
+        x.leaf(V.BP + 'board.mapgrid.Zone', highlightProperty='', locationFormat='$name$', name=name,
+               path=path([(0, 0), (size[0], 0), size, (0, size[1])]), useHighlight='false', useParentGrid='false')
+        x.close()
+        x.close()
     x.close()
 
 
-def plain_board(x, name, image, size):
-    """A board named as one place (the Strategic Air Displays)."""
-    x.open(V.MAPP + 'BoardPicker', addColumnText='Add column', addRowText='Add row', boardPrompt='Select board',
-           slotHeight=125, slotScale=0.2, slotWidth=350, title='Choose Boards')
-    x.open(V.BP + 'Board', image=image, name=name, reversible='false', color='', width=0, height=0)
-    x.open(V.BP + 'board.ZonedGrid')
-    x.leaf(V.BP + 'board.mapgrid.Zone', highlightProperty='', locationFormat='$name$', name=name,
-           path=path([(0, 0), (size[0], 0), size, (0, size[1])]), useHighlight='false', useParentGrid='false')
-    x.close()
-    x.close()
-    x.close()
 
+def furniture(x, zoom_start=4, hexes=True):
+    """The map's standard parts and toolbar buttons (Mark, 2026-12-04: the standard buttons where they apply,
+    no zoom buttons). Zoom stays on the keys (Ctrl+= and Ctrl+-) and the mouse wheel: a Zoomer whose buttons have
+    no text and no icon, which Vassal hides."""
+    x.leaf(V.MAPP + 'StackMetrics', bottom=40, color='', disabled='false', downDistance=-6, exSepX=10, exSepY=16,
+           unexSepX=6, unexSepY=8, top=38)
+    for cls in ('ForwardToKeyBuffer', 'Scroller', 'ForwardToChatter', 'MenuDisplayer', 'MapCenterer',
+                'StackExpander', 'PieceMover', 'KeyBufferer', 'SelectionHighlighters'):
+        x.leaf(V.MAPP + cls)
+    x.leaf(V.MAPP + 'HighlightLastMoved', color='255,200,0', enabled='true', thickness=3)
+    x.leaf(V.MAPP + 'Zoomer', inButtonText='', inIconName='', inTooltip='Zoom in', outButtonText='', outIconName='',
+           outTooltip='Zoom out', pickButtonText='', pickIconName='', pickTooltip='Select Zoom', zoomInKey='61,130',
+           zoomLevels='0.2,0.25,0.35,0.5,0.7,1.0,1.4', zoomOutKey='45,130', zoomPickKey='61,195',
+           zoomStart=zoom_start)
+    x.leaf(V.MAPP + 'CounterDetailViewer', borderWidth=0, centerAll='false', centerText='false',
+           combineCounterSummary='false', counterReportFormat='', delay=500, description='Mouse-over zoom',
+           display='from top-most layer only', emptyHexReportForma='', enableHTML='true', extraTextPadding=0,
+           fgColor='0,0,0', fontSize=11, graphicsZoom=1.0, hotkey='', layerList='', minDisplayPieces=1,
+           propertyFilter='{Type=="Counter"}', showDeck='false', showMoveSelected='false', showNoStack='false',
+           showNonMovable='false', showOverlap='false', showgraph='true', showtext='false', showtextsingle='false',
+           stretchWidthSummary='false', summaryReportFormat='', unrotatePieces='false', version=4,
+           verticalOffset=0, verticalTopText=5, zoomlevel=1.5)
+    if hexes:
+        x.leaf(V.MAPP + 'GlobalMap', buttonText='Overview', color='255,0,0', hotkey='79,520', icon='',
+               scale=0.06, tooltip='Show or hide the overview of the whole map (Alt+O)')
+        # ranges count hexes (rule 5.0); the report names zones and boxes, never hex numbers
+        x.leaf(V.MAPP + 'LOS_Thread', drawRange='true', **{'global': 'Always'}, hideCounters='false', hideOpacity=0,
+               hotkey='82,520', iconName='', label='Range', persistence='Ctrl-Click & Drag', persistentIconName='',
+               rangeBg='0,0,0', rangeFg='255,255,255',
+               report='* $PlayerSide$ measures $Range$ hexes from $FromLocation$ to $ToLocation$',
+               round='Nearest whole number', scale=0, snapEnd='true', snapStart='true', threadColor='255,0,0',
+               threadName='Range', tooltip='Measure a range in hexes: drag from one hex to another (Alt+R)')
+    x.leaf(V.MAPP + 'HidePiecesButton', buttonText='Hide counters', hiddenIcon='', hotkey='72,520', icon='',
+           showingIcon='', tooltip='Hide or show the counters on this map to see the map beneath (Alt+H)')
+    x.leaf(V.MAPP + 'ImageSaver', buttonText='Save image', canHide='false', hotkey='', icon='',
+           tooltip='Save this map as an image')
+    x.leaf(V.MAPP + 'Flare', circleColor='255,0,0', circleScale='true', circleSize=100, flareKey='keyAlt',
+           flareName='Point', flarePulses=6, flarePulsesPerSec=3, noFlareAnimation='false',
+           reportFormat='* $PlayerSide$ points at $FlareLocation$')
 
 # ------------------------------------------------------------------ buildFile
 custom = os.path.isdir(os.path.join(OUT, 'modcode', PKG))
@@ -184,13 +243,13 @@ x.leaf('VASSAL.build.module.PrototypesContainer')
 
 V.open_map(x, MAP)
 main_board(x)
-V.map_furniture(x, detail_filter='{Type=="Counter"}')
+furniture(x)
 x.close('VASSAL.build.module.Map')
 
 for side, (title, image, size) in L.SAD.items():
     V.open_map(x, title, button=f'{side} Strategic Air', launch='true')
-    plain_board(x, title, image, size)
-    V.map_furniture(x, zoom_start=3, detail_filter='{Type=="Counter"}')
+    plain_board(x, title, (image, L.SAD_FRENCH[side]), size)
+    furniture(x, zoom_start=4, hexes=False)
     x.close('VASSAL.build.module.Map')
 
 x.open(V.P + 'PieceWindow', hidden='false', hotkey='67,520', icon='', name='Counters', scale=1.0, text='Counters',
@@ -198,9 +257,7 @@ x.open(V.P + 'PieceWindow', hidden='false', hotkey='67,520', icon='', name='Coun
 x.open('VASSAL.build.widget.TabWidget', entryName='Counters')
 for tab, groups in PALETTE.items():
     x.open('VASSAL.build.widget.TabWidget', entryName=tab)
-    for g in GROUPS:
-        if g not in groups:
-            continue
+    for g in [g for g in GROUPS if g in groups] + [g for g in groups if g not in GROUPS]:
         x.open('VASSAL.build.widget.PanelWidget', entryName=g, fixed='false', nColumns=10, vertical='false',
                scale=1.0)
         for entry, pdef, w, h in groups[g]:
@@ -209,6 +266,14 @@ for tab, groups in PALETTE.items():
     x.close()
 x.close()
 x.close()
+
+x.open(V.P + 'Inventory', centerOnPiece='true', cutRoot=0, cutLeaves=0, drawPieces='true', foldersOnly='false',
+       forwardKeystroke='true', groupBy='Side,CurrentMap,LocationName', hotkey='73,520', icon='',
+       include='{Type=="Counter"}', launchFunction='functionHide', leafFormat='$PieceName$', name='Inventory',
+       nonLeafFormat='$PropertyValue$', pieceZoom=0.33, pieceZoom2=0.5, pieceZoom3=0.6, showMenu='true', sides='',
+       sortFormat='$PieceName$', sortPieces='true', sorting='alpha', text='Inventory', zoomOn='false',
+       tooltip='Where every counter is, by side, map and place; double-click one to centre on it (Alt+I)')
+x.close()  # open/close, not leaf: XML.leaf takes "text" as the element's content, and the button needs it as attribute
 
 V.notes(x, icon='icon_notes.png')
 if custom:
