@@ -189,18 +189,18 @@ def furniture(x, zoom_start=4, hexes=True):
            stretchWidthSummary='false', summaryReportFormat='', unrotatePieces='false', version=4,
            verticalOffset=0, verticalTopText=5, zoomlevel=1.5)
     if hexes:
-        x.leaf(V.MAPP + 'GlobalMap', buttonText='Overview', color='255,0,0', hotkey='79,520', icon='',
+        x.leaf(V.MAPP + 'GlobalMap', buttonText='Overview', color='255,0,0', hotkey='79,520', icon='icon_overview.png',
                scale=0.06, tooltip='Show or hide the overview of the whole map (Alt+O)')
         # ranges count hexes (rule 5.0); the report names zones and boxes, never hex numbers
         x.leaf(V.MAPP + 'LOS_Thread', drawRange='true', **{'global': 'Always'}, hideCounters='false', hideOpacity=0,
-               hotkey='82,520', iconName='', label='Range', persistence='Ctrl-Click & Drag', persistentIconName='',
+               hotkey='82,520', iconName='icon_range.png', label='Range', persistence='Ctrl-Click & Drag', persistentIconName='',
                rangeBg='0,0,0', rangeFg='255,255,255',
                report='* $PlayerSide$ measures $Range$ hexes from $FromLocation$ to $ToLocation$',
                round='Nearest whole number', scale=0, snapEnd='true', snapStart='true', threadColor='255,0,0',
                threadName='Range', tooltip='Measure a range in hexes: drag from one hex to another (Alt+R)')
-    x.leaf(V.MAPP + 'HidePiecesButton', buttonText='Hide counters', hiddenIcon='', hotkey='72,520', icon='',
-           showingIcon='', tooltip='Hide or show the counters on this map to see the map beneath (Alt+H)')
-    x.leaf(V.MAPP + 'ImageSaver', buttonText='Save image', canHide='false', hotkey='', icon='',
+    x.leaf(V.MAPP + 'HidePiecesButton', buttonText='Hide counters', hiddenIcon='icon_show.png', hotkey='72,520', icon='icon_hide.png',
+           showingIcon='icon_hide.png', tooltip='Hide or show the counters on this map to see the map beneath (Alt+H)')
+    x.leaf(V.MAPP + 'ImageSaver', buttonText='Save image', canHide='false', hotkey='', icon='icon_camera.png',
            tooltip='Save this map as an image')
     x.leaf(V.MAPP + 'Flare', circleColor='255,0,0', circleScale='true', circleSize=100, flareKey='keyAlt',
            flareName='Point', flarePulses=6, flarePulsesPerSec=3, noFlareAnimation='false',
@@ -219,18 +219,19 @@ V.global_options(x)
 x.leaf('VASSAL.build.module.Chatter')
 x.leaf('VASSAL.build.module.KeyNamer')
 # rule 2.1: one 10-sided die, read 0 to 9 ("0" is 0, and even)
-x.leaf(V.P + 'DiceButton', addToTotal=0, canDisable='false', disabledIcon='', hotkey='68,520', icon='icon_d10.png',
+x.open(V.P + 'DiceButton', addToTotal=0, canDisable='false', disabledIcon='', hotkey='68,520', icon='icon_d10.png',
        keepCount=1, keepDice='false', keepOption='>', lockAdd='false', lockDice='false', lockPlus='false',
        lockSides='false', nDice=1, nSides=10, name='d10', plus=-1, prompt='false', propertyGate='',
        reportFormat='** d10 ($PlayerSide$): $result$ *** <$PlayerName$>', reportTotal='false', sortDice='false',
-       text='', tooltip='Roll the 10-sided die, 0 to 9 (Alt+D)')
+       text='d10', tooltip='Roll the 10-sided die, 0 to 9 (Alt+D)')
+x.close()  # open/close: XML.leaf would take "text" as the element's content, leaving the button Vassal's "2d6"
 # rule 3.0: the Sequence of Play
 PHASES = ['A. Political Events (AM)', 'B. Weather (AM)', 'C. Reinforcement (AM)', 'D. Submarine Mode (AM)',
           'E. Strategic Air (AM)', 'F. Invasion (AM)', 'G. CAP', 'H. Minesweeping', 'I. Replenishment',
           'J. Local Detection', 'K. Action', 'L. Local Detection Removal', 'M. CAP Landing', 'N. Fuel (Night)',
           'O. Repair (Night)', 'P. Strategic Air Mission Termination (Night)',
           'Q. Strategic Detection Removal (Night)']
-x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='', length=-1, lengthStyle='Maximum',
+x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
        nexthotkey='84,585', prevhotkey='84,195', reportFormat='* <$PlayerName$> Game Turn $turn$: $level2$',
        turnButtonHeight=22, turnFormat='Game Turn $level1$: $level2$', tooltip='Game Turn and phase (rule 3.0)')
 x.open(V.P + 'turn.CounterTurnLevel', description='Game Turn', incr=1, loop='false', loopLimit=-1,
@@ -247,12 +248,12 @@ furniture(x)
 x.close('VASSAL.build.module.Map')
 
 for side, (title, image, size) in L.SAD.items():
-    V.open_map(x, title, button=f'{side} Strategic Air', launch='true')
+    V.open_map(x, title, button=f'{side} Strategic Air', icon='icon_air.png', launch='true')
     plain_board(x, title, (image, L.SAD_FRENCH[side]), size)
     furniture(x, zoom_start=4, hexes=False)
     x.close('VASSAL.build.module.Map')
 
-x.open(V.P + 'PieceWindow', hidden='false', hotkey='67,520', icon='', name='Counters', scale=1.0, text='Counters',
+x.open(V.P + 'PieceWindow', hidden='false', hotkey='67,520', icon='icon_counters.png', name='Counters', scale=1.0, text='Counters',
        tooltip='The counters and markers (Alt+C)')
 x.open('VASSAL.build.widget.TabWidget', entryName='Counters')
 for tab, groups in PALETTE.items():
@@ -268,7 +269,7 @@ x.close()
 x.close()
 
 x.open(V.P + 'Inventory', centerOnPiece='true', cutRoot=0, cutLeaves=0, drawPieces='true', foldersOnly='false',
-       forwardKeystroke='true', groupBy='Side,CurrentMap,LocationName', hotkey='73,520', icon='',
+       forwardKeystroke='true', groupBy='Side,CurrentMap,LocationName', hotkey='73,520', icon='icon_inventory.png',
        include='{Type=="Counter"}', launchFunction='functionHide', leafFormat='$PieceName$', name='Inventory',
        nonLeafFormat='$PropertyValue$', pieceZoom=0.33, pieceZoom2=0.5, pieceZoom3=0.6, showMenu='true', sides='',
        sortFormat='$PieceName$', sortPieces='true', sorting='alpha', text='Inventory', zoomOn='false',

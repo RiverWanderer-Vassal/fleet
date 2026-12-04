@@ -33,7 +33,11 @@ COUNTER = 75              # ship, air and submarine counters; markers are 50
 SIDES = ['NATO', 'Soviet']
 SIDE_COLOURS = {'NATO': (0, 128, 0), 'Soviet': (220, 30, 30), '': (90, 90, 90)}
 
-ICONS = {'icon_d10.png': 'd10', 'icon_notes.png': 'notes'}
+# toolbar icons, drawn by art.py: every toolbar button has an icon beside its text (Mark, 2026-12-04: text-only
+# buttons had their first letter cut off on the Mac)
+ICONS = {'icon_d10.png': 'd10', 'icon_notes.png': 'notes', 'icon_overview.png': 'overview', 'icon_range.png': 'range',
+         'icon_hide.png': 'hide', 'icon_show.png': 'show', 'icon_camera.png': 'camera', 'icon_inventory.png': 'inventory',
+         'icon_counters.png': 'counters', 'icon_turn.png': 'turn', 'icon_air.png': 'air'}
 
 # hex -> sea zone (the eight zones of the map and the Strategic Air Display), and hex -> display box
 ZONES = {tuple(map(int, k.split(','))): v for k, v in json.load(open(os.path.join(HERE, 'zones.json'))).items()}

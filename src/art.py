@@ -93,6 +93,36 @@ def icon(path, glyph):
         d.rectangle([20, 8, 76, 88], fill=(250, 250, 245, 255), outline=ink, width=6)
         for y in (30, 48, 66):
             d.line([32, y, 64, y], fill=ink, width=6)
+    elif glyph == 'overview':                       # a map sheet with a view frame
+        d.rectangle([8, 16, 88, 80], fill=(200, 230, 245, 255), outline=ink, width=6)
+        d.rectangle([40, 34, 70, 60], outline=(200, 40, 40, 255), width=6)
+    elif glyph == 'range':                          # two points joined by a thread
+        d.line([18, 76, 78, 20], fill=(200, 40, 40, 255), width=7)
+        for cx, cy in ((18, 76), (78, 20)):
+            d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=(250, 250, 245, 255), outline=ink, width=6)
+    elif glyph in ('hide', 'show'):                 # a stack of counters, crossed out when hidden
+        for i, y in enumerate((52, 38, 24)):
+            d.rectangle([22 + i * 4, y, 62 + i * 4, y + 30], fill=(250, 250, 245, 255), outline=ink, width=5)
+        if glyph == 'hide':
+            d.line([10, 86, 86, 10], fill=(200, 40, 40, 255), width=9)
+    elif glyph == 'camera':
+        d.rounded_rectangle([8, 28, 88, 80], radius=10, fill=(250, 250, 245, 255), outline=ink, width=6)
+        d.rectangle([30, 16, 60, 30], fill=ink)
+        d.ellipse([32, 38, 64, 70], outline=ink, width=7)
+    elif glyph == 'inventory':                      # a list
+        for y in (20, 46, 72):
+            d.rectangle([8, y - 7, 22, y + 7], fill=ink)
+            d.line([32, y, 88, y], fill=ink, width=7)
+    elif glyph == 'counters':                       # two counters
+        d.rectangle([8, 30, 52, 74], fill=(0, 128, 0, 255), outline=ink, width=5)
+        d.rectangle([44, 18, 88, 62], fill=(220, 30, 30, 255), outline=ink, width=5)
+    elif glyph == 'turn':                           # a clock
+        d.ellipse([10, 10, 86, 86], fill=(250, 250, 245, 255), outline=ink, width=7)
+        d.line([48, 48, 48, 22], fill=ink, width=7)
+        d.line([48, 48, 68, 58], fill=ink, width=7)
+    elif glyph == 'air':                            # an aircraft seen from above
+        d.polygon([(48, 6), (56, 36), (90, 56), (90, 64), (56, 56), (54, 78), (66, 88), (30, 88), (42, 78),
+                   (40, 56), (6, 64), (6, 56), (40, 36)], fill=ink)
     else:
         centred(d, (0, 0, n, n), glyph, 60, ink)
     im.resize((24, 24), Image.LANCZOS).save(path)

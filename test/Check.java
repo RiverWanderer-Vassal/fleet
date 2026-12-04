@@ -50,7 +50,7 @@ public class Check extends VassalTest {
   }
 
   static void run(GameModule gm) {
-    expect("counters in the palette", gm.getAllDescendantComponentsOf(PieceSlot.class).size(), 352);
+    expect("counters in the palette", gm.getAllDescendantComponentsOf(PieceSlot.class).size(), 353);
     pick(gm, false);
     expect("map is empty at the start", all().size(), 0);
 
@@ -112,9 +112,9 @@ public class Check extends VassalTest {
     expect("French map: hex 2444 is in", map.locationName(hex(2444)), "North Atlantic Zone");
     expect("French map: hex 3313 is in", map.locationName(hex(3313)), "Norwegian Sea Zone");
     expect("French map: hex 0507 is in", map.locationName(hex(507)), "NATO Task Force Display, TF3 box 5");
-    final GamePiece fr = place(gm, "FR DD JBART", hex(4046));
-    expect("FR DD JBART placed in", loc(fr), "Biscay Zone");
-    logged("French flip", key(fr, KeyEvent.VK_F), "flips FR DD JBART in Biscay Zone (now reverse side)");
+    final GamePiece fr = place(gm, "DD JBART", hex(4046));
+    expect("DD JBART placed in", loc(fr), "Biscay Zone");
+    logged("French flip", key(fr, KeyEvent.VK_F), "flips DD JBART in Biscay Zone (now reverse side)");
 
     // the start-of-game question (custom code): answer it on the main map's picker; all three maps follow
     for (VASSAL.build.module.map.BoardPicker p : map.getComponentsOf(VASSAL.build.module.map.BoardPicker.class)) {
