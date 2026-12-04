@@ -1,0 +1,65 @@
+# Core rules for every module
+
+CORE FILE (from the core repo, kept up to date by `tools/sync-core.sh`: change it in core, not here).
+These hold for every game. The game's own notes are in `CLAUDE.md`; the project memory holds the same
+rules with their reasons.
+
+## Building
+- **The module is generated.** Change `src/build.py` / `src/layout.py` and rebuild; never hand-edit
+  `buildFile.xml` or edit the .vmod in the Vassal editor except to learn an encoding.
+- **Every build runs the tests:** `./build.sh` must end `BUILD OK` with `ALL OK` from `Check`. Add a check
+  to `test/Check.java` for every key command or behaviour you add. Look at `out/snapshot.png` after layout changes.
+- **Vassal version:** `vassalVersion` in `module.json` is the oldest version players may use (3.8.0). Custom
+  code compiles against exactly that version, so it can't use anything newer; the tests run on it and on the
+  current release (3.8.4, `WANT` in `tools/vassal-lib.sh`: raise it when a new 3.8.x comes out).
+- **Custom code:** standard Java (`java.*`, `javax.*`) and Vassal's public API only, never `sun.*`,
+  `jdk.internal.*` or `com.sun.*` (Vassal runs modules on its own bundled Java); nothing Vassal marks
+  deprecated (players would see "Obsolete Custom Code"). `build.sh` checks both. The module must still load
+  and play by hand without the custom code (`./build.sh --plain`).
+- **Headless tests:** run game setup on the EDT (off it, setup can deadlock with the chat log); a modal dialog
+  hangs a headless run, so `Check` turns off the log-file prompts and has a 2-minute watchdog. Give a piece the
+  `Properties.SNAPSHOT` before a key press (as `Check.key` does), or Report Actions can't name it.
+- **Tests never touch the player's Vassal folder:** the test JVM gets `-DVASSAL.conf`/`-DVASSAL.cache` under
+  `out/vassal/` (`VassalTest` falls back to a temp folder), since the tests change prefs such as the log-file prompts.
+- **Help pages:** Vassal's Help menu reads a zip at `help/<title, spaces as _>`, not loose files; `vmod.pack()`
+  makes it from `help/`, and `VassalTest` checks each Help page opens.
+
+## What players see
+- **Logs are essential.** Every game action reports in the chat log (a Report Action, `seq.report`), so a
+  .vlog is a full record of the game that can be replayed and analysed. `Check.logged` tests it; a new
+  command without a report line is not finished.
+- **No grid coordinates in player text** (chat reports, captions, help, notes): name places descriptively
+  ("the left-flank redoubt", "Eliminated box"). `$location$` is for debugging only. When talking to Mark,
+  name a square by its letter-number coordinate (e.g. C8), never an internal col,row pair.
+- **Wrap, never truncate.** Text in windows, labels, tooltips and charts wraps or the box grows; never cut
+  it off with "…" or clip it.
+- **"Vassal"**, not "VASSAL", in all prose. Code identifiers (`VASSAL.build...`, `VASSAL_LIB`) stay as they are.
+- **The game's own spellings and terms** in on-screen text.
+- **Originals always available.** When the module carries a translated asset (rule book, player aid, help
+  page, chart), it also offers the original-language version, through a standard option: the Help menu
+  lists every version it carries, each labelled with its language, the player's language first. A
+  translation never hides or replaces anything in the original.
+- **No loss of quality** in any image or sound without Mark's OK: no lossy re-saves, no resizing of source
+  art in packaging. Any change players would notice is a red flag: ask first.
+
+## Art and files
+- **Assets are saved twice:** in the repo (`assets/`, or `ART_DIR` for art that may not be committed) and in
+  the delivery folder (`tools/deliver.sh` copies `assets/`). Never leave a made or fixed asset only in `out/`.
+- Commit only art you may share. Publisher scans stay out of git (`ART_DIR`).
+- **Delivery:** `tools/deliver.sh` puts the build in the delivery folder (`deliverDir` in `module.json`) under
+  the same file name every time, with one stub `<Name>-v<version>.txt` beside it (version, checksum, a
+  `Previous:` line); the old stub goes when the new one arrives (one in, one out).
+- **Never overwrite an open .vmod.** `deliver.sh` refuses if the file is open; ask Mark to close it in Vassal.
+- **Game logs folder:** a module that saves game logs automatically writes them to
+  `Documents/Vassal Module Logs/<game>/`, one folder per game holding its `.vlog` and `<name> chat.txt`
+  (Mark, 2026-12-03; C&C modules keep their own folder). The tests point it under `out/`, never Mark's
+  real Documents folder.
+- **Dropbox is only for files shared externally** (the release copy players download). Development builds,
+  source bundles and work files never go there; a release copy goes to Dropbox only when Mark asks.
+- Delete work files you made on Mark's machine once they are no longer needed.
+
+## Workflow
+- A branch and pull request per change, test results in the description; a release PR carries
+  `Release: vX.Y.Z`. Give links to PRs, issues and branches whenever you mention them.
+- Bump the version and add a `module/CHANGELOG.txt` line with every build that is delivered.
+- Don't distribute the module publicly until `docs/copyright.md` says it may be.

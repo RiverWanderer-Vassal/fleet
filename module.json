@@ -1,0 +1,18 @@
+{
+  "name": "Fleet Series",
+  "short": "FLT",
+  "package": "fleet",
+  "version": "0.1.0",
+  "description": "Fleet Series",
+  "vassalVersion": "3.8.0",
+  "sides": [
+    "Blue",
+    "Red",
+    "Solitaire"
+  ],
+  "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/FLT",
+  "core": {
+    "repo": "https://github.com/riverwanderer-vassal/vassal-module-core",
+    "ref": "main"
+  }
+}
