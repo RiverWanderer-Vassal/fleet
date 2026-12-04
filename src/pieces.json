@@ -1,0 +1,4542 @@
+[
+ {
+  "name": "EW T16-E",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir6.GIF.gif",
+   "SovAir6a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "ATK T16-C",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir2.GIF.gif",
+   "SovAir2a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "ATK T16-G",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir7.GIF.gif",
+   "SovAir7a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "ATK T26",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir8.GIF.gif",
+   "SovAir8a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "ATK T30",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir3.GIF.gif",
+   "SovAir3a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT M23",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir9.GIF.gif",
+   "SovAir9a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT M25",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir10.GIF.gif",
+   "SovAir10a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT M29",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir11.GIF.gif",
+   "SovAir11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT M31",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir12.GIF.gif",
+   "SovAir12a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT S24",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir13.GIF.gif",
+   "SovAir13a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT S27",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir14.GIF.gif",
+   "SovAir14a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT Y36",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir1.GIF.gif",
+   "SovAir1a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "RCN B12",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir16.GIF.gif",
+   "SovAir16a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "RCN I38",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir15.GIF.gif",
+   "SovAir15a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "RCN T16-D",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir5.GIF.gif",
+   "SovAir5a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "RCN T95-D",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir17.GIF.gif",
+   "SovAir17a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "RCN T95-F",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir18.GIF.gif",
+   "SovAir18a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA CSHKY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf2.GIF.gif",
+   "SovSurf2a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA OBSKY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf3.GIF.gif",
+   "SovSurf3a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA BELOY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf4.GIF.gif",
+   "SovSurf4a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA PCHOR",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf5.GIF.gif",
+   "SovSurf5a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "ST KLKYN",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf6.GIF.gif",
+   "SovSurf6a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AM RYBKV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf7.GIF.gif",
+   "SovSurf7a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AM VENTA",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf8.GIF.gif",
+   "SovSurf8a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AN VLYUY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf9.GIF.gif",
+   "SovSurf9a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CS CHLKN",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf10.GIF.gif",
+   "SovSurf10a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CS GSNOV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf11.GIF.gif",
+   "SovSurf11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR YAUZA",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf12.GIF.gif",
+   "SovUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR IRBIT",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf13.GIF.gif",
+   "SovUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR LDNEV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf14.GIF.gif",
+   "SovUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR UFA",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf15.GIF.gif",
+   "SovUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TK IRKUT",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf16.GIF.gif",
+   "SovSurf16a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TK KOIDA",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf17.GIF.gif",
+   "SovSurf17a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TK ILIM",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf18.GIF.gif",
+   "SovSurf18a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "ST VDYEV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf19.GIF.gif",
+   "SovSurf19a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CL ORVDY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf20.GIF.gif",
+   "SovSurf20a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CV KRML",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf21.GIF.gif",
+   "SovSurf21a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CV KIEV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf22.GIF.gif",
+   "SovSurf22a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CV BAKU",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf23.GIF.gif",
+   "SovSurf23a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG NKLYV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf24.GIF.gif",
+   "SovSurf24a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG TALLN",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf25.GIF.gif",
+   "SovSurf25a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG FRNZE",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf26.GIF.gif",
+   "SovSurf26a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG SVTPL",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf27.GIF.gif",
+   "SovSurf27a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG ZOZLY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf28.GIF.gif",
+   "SovSurf28a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG KRSDT",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf29.GIF.gif",
+   "SovSurf29a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG NKHMV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf30.GIF.gif",
+   "SovSurf30a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG TMSHK",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf31.GIF.gif",
+   "SovSurf31a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG VRYAG",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf32.GIF.gif",
+   "SovSurf32a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG TULA",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf33.GIF.gif",
+   "SovSurf33a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG KURSK",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf34.GIF.gif",
+   "SovSurf34a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD ZGCHY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf36.GIF.gif",
+   "SovSurf36a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD KKRYM",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf37.GIF.gif",
+   "SovSurf37a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD OBRSV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf38.GIF.gif",
+   "SovSurf38a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD SMTLV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf39.GIF.gif",
+   "SovSurf39a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD UKRNY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf40.GIF.gif",
+   "SovSurf40a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD SDRZY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf41.GIF.gif",
+   "SovSurf41a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD STRNY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf42.GIF.gif",
+   "SovSurf42a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD OSMTR",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf43.GIF.gif",
+   "SovSurf43a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD OTCHY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf44.GIF.gif",
+   "SovSurf44a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD OTTUK",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf45.GIF.gif",
+   "SovSurf45a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD SPRNV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf46.GIF.gif",
+   "SovSurf46a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD UDLOY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf47.GIF.gif",
+   "SovSurf47a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD VSYLV",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf48.GIF.gif",
+   "SovSurf48a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF GNVNY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf35.GIF.gif",
+   "SovSurf35a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF AMTST",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf49.GIF.gif",
+   "SovSurf49a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF ORLVY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf50.GIF.gif",
+   "SovSurf50a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF BSHKY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf51.GIF.gif",
+   "SovSurf51a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF GRZIN",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf52.GIF.gif",
+   "SovSurf52a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF NKTMY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf53.GIF.gif",
+   "SovSurf53a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF DZHSK",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf54.GIF.gif",
+   "SovSurf54a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF GORI",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf55.GIF.gif",
+   "SovSurf55a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF GRVAL",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf56.GIF.gif",
+   "SovSurf56a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF SILNY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf57.GIF.gif",
+   "SovSurf57a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF SVRPY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf58.GIF.gif",
+   "SovSurf58a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF BSMNY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf59.GIF.gif",
+   "SovSurf59a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF GRMKY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf60.GIF.gif",
+   "SovSurf60a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF MNSHK",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf61.GIF.gif",
+   "SovSurf61a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SB KSNGV",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub2.GIF.gif",
+   "SovSub2a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SB VLGDA",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub3.GIF.gif",
+   "SovSub3a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SB KRLSK",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub4.GIF.gif",
+   "SovSub4a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SB DNSKY",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub5.GIF.gif",
+   "SovSub5a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SB KLMYA",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub6.GIF.gif",
+   "SovSub6a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SB KLSKY",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub7.GIF.gif",
+   "SovSub7a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SS MTSKY",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub8.GIF.gif",
+   "SovSub8a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SS MGNIT",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub9.GIF.gif",
+   "SovSub9a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SS CCHER",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub10.GIF.gif",
+   "SovSub10a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SS SGRCH",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub11.GIF.gif",
+   "SovSub11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SS VLDMR",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub12.GIF.gif",
+   "SovSub12a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SS CHSKY",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub13.GIF.gif",
+   "SovSub13a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SS KVSKY",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub14.GIF.gif",
+   "SovSub14a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SS YRSKY",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub15.GIF.gif",
+   "SovSub15a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN PPSLV",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub16.GIF.gif",
+   "SovSub16a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN LNSKY",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub17.GIF.gif",
+   "SovSub17a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN IKNEV",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub18.GIF.gif",
+   "SovSub18a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN VFGNR",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub19.GIF.gif",
+   "SovSub19a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN AMUR",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub20.GIF.gif",
+   "SovSub20a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN LENA",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub21.GIF.gif",
+   "SovSub21a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN DNEPR",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub22.GIF.gif",
+   "SovSub22a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN DESNA",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub23.GIF.gif",
+   "SovSub23a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN OKA",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub24.GIF.gif",
+   "SovSub24a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN DON",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub25.GIF.gif",
+   "SovSub25a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN VOLGA",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub26.GIF.gif",
+   "SovSub26a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN YGAGR",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub27.GIF.gif",
+   "SovSub27a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN FKZLV",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub28.GIF.gif",
+   "SovSub28a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN MKALN",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub29.GIF.gif",
+   "SovSub29a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN FDZHR",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub30.GIF.gif",
+   "SovSub30a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN ABLGN",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub31.GIF.gif",
+   "SovSub31a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN VCHKV",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub32.GIF.gif",
+   "SovSub32a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 2",
+  "side": "Soviet",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "SovTF2.GIF.gif",
+   "SovTF2a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 3",
+  "side": "Soviet",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "SovTF3.GIF.gif",
+   "SovTF3a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 4",
+  "side": "Soviet",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "SovTF4.GIF.gif",
+   "SovTF4a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 5",
+  "side": "Soviet",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "SovTF5.GIF.gif",
+   "SovTF5a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 6",
+  "side": "Soviet",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "SovTF6.GIF.gif",
+   "SovTF6a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 7",
+  "side": "Soviet",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "SovTF7.GIF.gif",
+   "SovTF7a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 8",
+  "side": "Soviet",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "SovTF8.GIF.gif",
+   "SovTF8a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 1",
+  "side": "Soviet",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "SovCAP1.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 2",
+  "side": "Soviet",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "SovCAP2.GIF.gif",
+   "SovCAP2a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 3",
+  "side": "Soviet",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "SovCAP3.GIF.gif",
+   "SovCAP3a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 4",
+  "side": "Soviet",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "SovCAP4.GIF.gif",
+   "SovCAP4a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 5",
+  "side": "Soviet",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "SovCAP5.GIF.gif",
+   "SovCAP5a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 6",
+  "side": "Soviet",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "SovCAP6.GIF.gif",
+   "SovCAP6a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Air Phase",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "AirSov.GIF"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Surf Phase",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SurfSov.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Sub Phase",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SubSov.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Detect",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "LDASov.GIF.gif",
+   "SDASov.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "CSS",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "CSovS.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "OSS",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "OSovS.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Reinforcement",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SovReinf.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Soviet Conceal",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SovConceal.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Soviet Deep Sub",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "DeepSov.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Paratroop",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SovPara.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Marine",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SovMarine2.GIF.gif",
+   "SovMarine4.GIF.gif",
+   "SovMarine6.GIF.gif",
+   "SovMarine8.GIF.gif",
+   "SovMarine10.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "NO RCN P-3",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir02.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE RCN P-3",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir03.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AEW SKNG",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir04.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK INT HAR",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir05.GIF.gif",
+   "NATOAir05a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK INT PHN",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir08.GIF.gif",
+   "NATOAir08a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK INT TOR",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir09.GIF.gif",
+   "NATOAir09a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK ATK BUC",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir06.GIF.gif",
+   "NATOAir06a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK EW CAN",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir07.GIF.gif",
+   "NATOAir07a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK RCN NIM",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir10.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO PC PCS2",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf02.GIF.gif",
+   "NATOSurf02a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO PC PCS3",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf03.GIF.gif",
+   "NATOSurf03a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO FF NRVIK",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf04.GIF.gif",
+   "NATOSurf04a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO FF BERGN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf05.GIF.gif",
+   "NATOSurf05a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO FF STVGR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf06.GIF.gif",
+   "NATOSurf06a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO FF OSLO",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf07.GIF.gif",
+   "NATOSurf07a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "WG DD MLDR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf08.GIF.gif",
+   "NATOSurf08a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CA DD IROQS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf09.GIF.gif",
+   "NATOSurf09a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CA DD HURON",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf10.GIF.gif",
+   "NATOSurf10a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CA FF NPGON",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf11.GIF.gif",
+   "NATOSurf11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CA FF OTTWA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf12.GIF.gif",
+   "NATOSurf12a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CA FF SGNAY",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf13.GIF.gif",
+   "NATOSurf13a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE DD DERUY",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf14.GIF.gif",
+   "NATOSurf14a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE FF WDEWT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf15.GIF.gif",
+   "NATOSurf15a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE FF EVSTN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf16.GIF.gif",
+   "NATOSurf16a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE FF VGALN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf17.GIF.gif",
+   "NATOSurf17a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE FF BNKRT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf18.GIF.gif",
+   "NATOSurf18a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE FF BTRES",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf19.GIF.gif",
+   "NATOSurf19a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE FF KRNTR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf20.GIF.gif",
+   "NATOSurf20a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NE FF PHEIN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf21.GIF.gif",
+   "NATOSurf21a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AA SBDVR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf22.GIF.gif",
+   "NATOSurf22a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AA STRIS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf23.GIF.gif",
+   "NATOSurf23a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AA INTPD",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf24.GIF.gif",
+   "NATOSurf24a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AA NRLND",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf25.GIF.gif",
+   "NATOSurf25a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AA SLNCT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf26.GIF.gif",
+   "NATOSurf26a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AA ELK",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf27.GIF.gif",
+   "NATOSurf27a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AM RGENT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf28.GIF.gif",
+   "NATOSurf28a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AM FGRGE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf29.GIF.gif",
+   "NATOSurf29a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK AM FAUST",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf30.GIF.gif",
+   "NATOSurf30a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK TK OLWEN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf31.GIF.gif",
+   "NATOSurf31a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK TK OLNA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf32.GIF.gif",
+   "NATOSurf32a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK TK BAYLF",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf33.GIF.gif",
+   "NATOSurf33a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UL TK BLRVR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf34.GIF.gif",
+   "NATOSurf34a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK CV INVCL",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf35.GIF.gif",
+   "NATOSurf35a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK CV ILTRS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf36.GIF.gif",
+   "NATOSurf36a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK DD GLSGW",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATO surf 37 gif.GIF",
+   "NATOSurf37a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK DD BRMHM",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf38.GIF.gif",
+   "NATOSurf38a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK DD MNCTR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf39.GIF.gif",
+   "NATOSurf39a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK DD YORK",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf40.GIF.gif",
+   "NATOSurf40a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK DD LVRPL",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf41.GIF.gif",
+   "NATOSurf41a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK DD BRSTL",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf42.GIF.gif",
+   "NATOSurf42a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF BOXER",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf43.GIF.gif",
+   "NATOSurf43a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF NRFLK",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf44.GIF.gif",
+   "NATOSurf44a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF LONDON",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf45.GIF.gif",
+   "NATOSurf45a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF SHFLD",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf46.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF BDSWD",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf47.GIF.gif",
+   "NATOSurf47a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF BTAXE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf48.GIF.gif",
+   "NATOSurf48a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF SCYLA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf49.GIF.gif",
+   "NATOSurf49a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF PHEBE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf50.GIF.gif",
+   "NATOSurf50a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF MNRVA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf51.GIF.gif",
+   "NATOSurf51a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF ANDRM",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf52.GIF.gif",
+   "NATOSurf52a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF ACTVE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf53.GIF.gif",
+   "NATOSurf53a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF ARROW",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf54.GIF.gif",
+   "NATOSurf54a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK FF CMBIA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf55.GIF.gif",
+   "NATOSurf55a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO SS KAURA",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub02.GIF.gif",
+   "NATOSub02a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO SS SKLNA",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub03.GIF.gif",
+   "NATOSub03a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO SS KUNNA",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub04.GIF.gif",
+   "NATOSub04a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO SS STADT",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub05.GIF.gif",
+   "NATOSub05a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO SS STORD",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub06.GIF.gif",
+   "NATOSub06a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO SS ULA",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub07.GIF.gif",
+   "NATOSub07a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK SN TFGLR",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub08.GIF.gif",
+   "NATOSub08a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK SN TALNT",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub09.GIF.gif",
+   "NATOSub09a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK SN CONQR",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub10.GIF.gif",
+   "NATOSub10a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK SN WRSPT",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub11.GIF.gif",
+   "NATOSub11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK SN SPRTN",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub12.GIF.gif",
+   "NATOSub12a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK SN SUPRB",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub13.GIF.gif",
+   "NATOSub13a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK SS UPHLD",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub14.GIF.gif",
+   "NATOSub14a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "UK SS OTUS",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub15.GIF.gif",
+   "NATOSub15a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 2",
+  "side": "NATO",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "NATOTF2.GIF.gif",
+   "NATOTF2a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 3",
+  "side": "NATO",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "NATOTF3.GIF.gif",
+   "NATOTF3a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 4",
+  "side": "NATO",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "NATOTF4.GIF.gif",
+   "NATOTF4a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 5",
+  "side": "NATO",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "NATOTF5.GIF.gif",
+   "NATOTF5a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 6",
+  "side": "NATO",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "NATOTF6.GIF.gif",
+   "NATOTF6a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 7",
+  "side": "NATO",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "NATOTF7.GIF.gif",
+   "NATOTF7a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 8",
+  "side": "NATO",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "NATOTF8.GIF.gif",
+   "NATOTF8a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 1",
+  "side": "NATO",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "NATOCAP1.GIF.gif",
+   "NATOCAP1a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 2",
+  "side": "NATO",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "NATOCAP2.GIF.gif",
+   "NATOCAP2a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 3",
+  "side": "NATO",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "NATOCAP3.GIF.gif",
+   "NATOCAP3a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 4",
+  "side": "NATO",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "NATOCAP4.GIF.gif",
+   "NATOCAP4a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 5",
+  "side": "NATO",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "NATOCAP5.GIF.gif",
+   "NATOCAP5a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 6",
+  "side": "NATO",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "NATOCAP6.GIF.gif",
+   "NATOCAP6a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 7",
+  "side": "NATO",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "NATOCAP7.GIF.gif",
+   "NATOCAP7a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CAP 8",
+  "side": "NATO",
+  "group": "CAP",
+  "us": false,
+  "images": [
+   "NATOCAP8.GIF.gif",
+   "NATOCAP8a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Air Phase",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "AirNATO.GIF"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Surf Phase",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SurfNATO.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Sub Phase",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SubNATO.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Detect",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "LDANATO.GIF.gif",
+   "SDANATO.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Reinforcements",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "NATOReinf.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NATO/US Conceal",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "NATOConceal.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NATO Deep Sub",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "DeepNATO.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Paratroop",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "NATOPara.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Marine",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "NATOMarine02.GIF.gif",
+   "NATOMarine04.GIF.gif",
+   "NATOMarine06.GIF.gif",
+   "NATOMarine08.GIF.gif",
+   "NATOMarine10.GIF.gif",
+   "NATOMarine12.GIF.gif",
+   "NATOMarine14.GIF.gif",
+   "NATOMarine16.GIF.gif",
+   "NATOMarine18.GIF.gif",
+   "NATOMarine20.GIF.gif",
+   "NATOMarine22.GIF.gif",
+   "NATOMarine24.GIF.gif",
+   "NATOMarine26.GIF.gif",
+   "NATOMarine28.GIF.gif",
+   "NATOMarine30.GIF.gif",
+   "NATOMarine32.GIF.gif",
+   "NATOMarine34.GIF.gif",
+   "NATOMarine36.GIF.gif",
+   "NATOMarine38.GIF.gif",
+   "NATOMarine40.GIF.gif",
+   "NATOMarine42.GIF.gif",
+   "NATOMarine44.GIF.gif",
+   "NATOMarine46.GIF.gif",
+   "NATOMarine48.GIF.gif",
+   "NATOMarine50.GIF.gif",
+   "NATOMarine52.GIF.gif",
+   "NATOMarine54.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "RCN P3",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir02.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT F-15",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir03.GIF.gif",
+   "USAir03a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT F-111",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir04.GIF.gif",
+   "USAir04a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT F-14",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir05.GIF.gif",
+   "USAir05a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "ATK A-6",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir06.GIF.gif",
+   "USAir06a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "EW EA6",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir07.GIF.gif",
+   "USAir07a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "RCN S3",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir08.GIF.gif",
+   "USAir08a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AEW E2",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir09.GIF.gif",
+   "USAir09a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT F-16",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir10.GIF.gif",
+   "USAir10a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "INT F-18",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir11.GIF.gif",
+   "USAir11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA OGDEN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf02.GIF.gif",
+   "USSurf02a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA BWOOD",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf03.GIF.gif",
+   "USSurf03a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA SGNAW",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf04.GIF.gif",
+   "USSurf04a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA NWPRT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf05.GIF.gif",
+   "USSurf05a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA HRCTY",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf06.GIF.gif",
+   "USSurf06a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA IJIMA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf07.GIF.gif",
+   "USSurf07a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA GNTWN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf08.GIF.gif",
+   "USSurf08a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA ALAMO",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf09.GIF.gif",
+   "USSurf09a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA FFSHR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf10.GIF.gif",
+   "USSurf10a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AM KISKA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf11.GIF.gif",
+   "USSurf11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AM BUTTE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf12.GIF.gif",
+   "USSurf12a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "ST DIXON",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "Dixon F.gif",
+   "Dixon R.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CS CMDEN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf13.GIF.gif",
+   "USSurf13a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CS MLWKE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf14.GIF.gif",
+   "USSurf14a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TK KAISR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf15.GIF.gif",
+   "USSurf15a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TK WLMET",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf16.GIF.gif",
+   "USSurf16a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TK CNSTO",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf17.GIF.gif",
+   "USSurf17a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR MTEOR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf18.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR CGNUS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf19.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR KOCAK",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf20.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR ALTAR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf21.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR PLLUX",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf22.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR TCLDO",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf23.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR BAY",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf24.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR BAUGH",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf25.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR LUMUS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf26.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR EAGLE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf27.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR TCLBA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf28.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR HAUGE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf29.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CR BUYER",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf30.GIF.gif",
+   "NATOUnloaded.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CV INDPN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf31.GIF.gif",
+   "USSurf31a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CV RSVLT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf32.GIF.gif",
+   "USSurf32a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CV CRSEA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf33.GIF.gif",
+   "USSurf33a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "BB IOWA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf34.GIF.gif",
+   "USSurf34a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG BELNP",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf35.GIF.gif",
+   "USSurf35a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG LEAHY",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf36.GIF.gif",
+   "USSurf36a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG VRGNA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf37.GIF.gif",
+   "USSurf37a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG SCLNA",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf38.GIF.gif",
+   "USSurf38a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG BHILL",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf39.GIF.gif",
+   "USSurf39a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "CG VNCNS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf40.GIF.gif",
+   "USSurf40a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD BURKE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf41.GIF.gif",
+   "USSurf41a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD MSBRG",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf42.GIF.gif",
+   "USSurf42a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD BYRD",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf43.GIF.gif",
+   "USSurf43a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD GBDOR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf44.GIF.gif",
+   "USSurf44a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD SPNCE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf45.GIF.gif",
+   "USSurf45a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD SCOTT",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf46.GIF.gif",
+   "USSurf46a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD CNOLY",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf47.GIF.gif",
+   "USSurf47a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD RDGRS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf48.GIF.gif",
+   "USSurf48a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD TATNL",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf49.GIF.gif",
+   "USSurf49a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "DD LUCE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf50.GIF.gif",
+   "USSurf50a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF KNOX",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf51.GIF.gif",
+   "USSurf51a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF BGLEY",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf52.GIF.gif",
+   "USSurf52a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF JAMES",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf53.GIF.gif",
+   "USSurf53a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF GARY",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf54.GIF.gif",
+   "USSurf54a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF HAWES",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf55.GIF.gif",
+   "USSurf55a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF PAGE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf56.GIF.gif",
+   "USSurf56a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF TRIPE",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf57.GIF.gif",
+   "USSurf57a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF STEIN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf58.GIF.gif",
+   "USSurf58a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF CARR",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf59.GIF.gif",
+   "USSurf59a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF ELROD",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf60.GIF.gif",
+   "USSurf60a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF FORD",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf61.GIF.gif",
+   "USSurf61a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF DAVIS",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf62.GIF.gif",
+   "USSurf62a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF SIDES",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf63.GIF.gif",
+   "USSurf63a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF CLARK",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf64.GIF.gif",
+   "USSurf64a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "FF DAVID",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf65.GIF.gif",
+   "USSurf65a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN PHENX",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub02.GIF.gif",
+   "USSub02a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN OLYPA",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub03.GIF.gif",
+   "USSub03a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN GROTN",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub04.GIF.gif",
+   "USSub04a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN LAJLA",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub05.GIF.gif",
+   "USSub05a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN WHALE",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub06.GIF.gif",
+   "USSub06a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN TUNNY",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub07.GIF.gif",
+   "USSub07a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN POGY",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub08.GIF.gif",
+   "USSub08a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN JACK",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub09.GIF.gif",
+   "USSub09a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN GATO",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub10.GIF.gif",
+   "USSub10a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN LPCMB",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub11.GIF.gif",
+   "USSub11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "SN SNOOK",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub12.GIF.gif",
+   "USSub12a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Time of Year",
+  "side": "",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "ToY.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Time of Day",
+  "side": "",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "ToD.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Game Turn",
+  "side": "",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "GT.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "Damage",
+  "side": "",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "damage1.GIF.gif",
+   "damage2.GIF.gif",
+   "damage3.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "OOA/OOF",
+  "side": "",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "OOA.GIF.gif",
+   "OOF.GIF.gif",
+   "OOFA.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ }
+]

@@ -1,2 +1,8 @@
+v0.2.0
+- 2nd Fleet: the original map with its eight sea zones and printed displays, named in the chat log.
+- 324 counters and markers of the 2nd Fleet v2.0b module, in a Counters palette (NATO, Soviet, game markers).
+- Flip (Ctrl+F) and remove (Ctrl+D), both logged; moves are logged by zone and display box.
+- NATO and Soviet Strategic Air Displays; d10 read 0 to 9; Game Turn and phase tracker (rule 3.0).
+- Help: how to use the module, and the original rule book scan.
 v0.1.0
 - First build from the template.

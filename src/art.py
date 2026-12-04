@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Placeholder art so the template builds and tests before any real art exists.
+"""The art for 2nd Fleet: the real pictures from ART_DIR or assets/, else placeholders.
 
 Usage: art.py <images out dir> [assets dir]
-For each picture the build needs, a file of the same name in assets/ (committed, your own or permitted
-art) wins; otherwise a plain placeholder is drawn here. Replace placeholders by dropping real files into
-assets/ (or point ART_DIR at a folder outside git for art you may not commit, such as publisher scans).
+The map, the counters and the Strategic Air Displays are the 2nd Fleet v2.0b module's pictures, which may
+not be committed: they live in ART_DIR (art-private/ in a clone, 2ndfleet/art-private in the project's files).
+Each is copied byte for byte (never re-encoded). Without them, a placeholder of the same size and name is
+drawn so the module still builds and tests.
 """
 import os
 import shutil
@@ -13,7 +14,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(__file__))
-import layout as L  # noqa: E402  (sizes and positions shared with build.py)
+import layout as L  # noqa: E402
 
 
 def font(size):
@@ -34,31 +35,49 @@ def centred(d, box, text, size, fill):
     d.text((x, y), text, font=f, fill=fill)
 
 
+ZONE_FILL = [(170, 242, 255), (150, 225, 245), (185, 235, 250), (160, 215, 240)]
+
+
 def board(path):
-    im = Image.new('RGB', (L.BOARD_W, L.BOARD_H), (226, 214, 180))
+    """A placeholder map: the sea zones and display boxes as hexes on grey."""
+    im = Image.new('RGB', (L.MAP_W, L.MAP_H), (160, 160, 164))
     d = ImageDraw.Draw(im)
-    for c in range(L.COLS):
-        for r in range(L.ROWS):
-            x0, y0 = L.GRID_X0 + c * L.CELL, L.GRID_Y0 + r * L.CELL
-            fill = (200, 190, 150) if (c + r) % 2 else (214, 204, 166)
-            d.rectangle([x0, y0, x0 + L.CELL, y0 + L.CELL], fill=fill, outline=(120, 110, 80), width=2)
-            d.text((x0 + 6, y0 + 4), f'{chr(65 + c)}{r + 1}', fill=(110, 100, 70), font=font(14))
-    for key, (title, (x0, y0, x1, y1)) in L.BOXES.items():
-        d.rectangle([x0, y0, x1, y1], fill=(240, 232, 205), outline=(90, 80, 60), width=3)
-        centred(d, (x0, y0, x1, y0 + 40), title, 22, (60, 50, 40))
-    im.save(path, quality=92)
+    for (c, r), z in L.ZONES.items():
+        pts = [(x / 2, y / 2) for x, y in L.hex_corners(c, r)]
+        d.polygon(pts, fill=ZONE_FILL[L.ZONE_NAMES.index(z) % 4], outline=(60, 90, 110))
+    for (c, r) in L.DISPLAYS:
+        d.polygon([(x / 2, y / 2) for x, y in L.hex_corners(c, r)], fill=(255, 255, 255), outline=(90, 90, 90))
+    for z in L.ZONE_NAMES:
+        hexes = [h for h, n in L.ZONES.items() if n == z]
+        cx = sum(L.hex_centre(*h)[0] for h in hexes) / len(hexes)
+        cy = sum(L.hex_centre(*h)[1] for h in hexes) / len(hexes)
+        centred(d, (cx - 300, cy - 40, cx + 300, cy + 40), z, 48, (40, 60, 80))
+    centred(d, (0, 0, L.MAP_W, 160), 'placeholder map: build with ART_DIR for the real one', 60, (255, 255, 255))
+    im.save(path, format='GIF')
 
 
-def counter(path, side, label, reduced=False):
-    s = L.COUNTER
-    rgb = L.SIDE_COLOURS[side]
-    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+def counter(path, p):
+    w, h = p['size']
+    rgb = L.SIDE_COLOURS[p['side']]
+    im = Image.new('RGB', (w, h), rgb)
     d = ImageDraw.Draw(im)
-    fill = tuple(int(v * 0.65 + 255 * 0.35) for v in rgb) if reduced else rgb
-    d.rounded_rectangle([1, 1, s - 2, s - 2], radius=8, fill=fill + (255,), outline=(20, 20, 20, 255), width=3)
-    centred(d, (0, 4, s, s * 0.6), label, 17, (255, 255, 255, 255))
-    centred(d, (0, s * 0.55, s, s - 4), 'reduced' if reduced else 'full', 12, (255, 255, 255, 230))
-    im.save(path)
+    d.rectangle([0, 0, w - 1, h - 1], outline=(20, 20, 20), width=2)
+    words = p['name'].split()
+    for i, wd in enumerate(words[:3]):
+        centred(d, (0, 6 + i * (h - 12) / 3, w, 6 + (i + 1) * (h - 12) / 3), wd, 12 if w > 60 else 9,
+                (255, 255, 255))
+    im.save(path, format='GIF')
+
+
+def display(path, title, size):
+    im = Image.new('RGB', size, (200, 220, 240))
+    d = ImageDraw.Draw(im)
+    centred(d, (0, 0, size[0], 120), title, 36, (40, 60, 80))
+    for i, z in enumerate(L.ZONE_NAMES):
+        x0, y0 = 60 + (i % 2) * 480, 160 + (i // 2) * 390
+        d.rectangle([x0, y0, x0 + 440, y0 + 350], outline=(40, 60, 80), width=3)
+        centred(d, (x0, y0, x0 + 440, y0 + 50), z, 24, (40, 60, 80))
+    im.save(path, format='GIF')
 
 
 def icon(path, glyph):
@@ -66,13 +85,9 @@ def icon(path, glyph):
     im = Image.new('RGBA', (n, n), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     ink = (43, 58, 85, 255)
-    if glyph == 'die':
-        d.rounded_rectangle([10, 10, 86, 86], radius=14, fill=(250, 250, 245, 255), outline=ink, width=7)
-        for px, py in ((30, 30), (48, 48), (66, 66)):
-            d.ellipse([px - 8, py - 8, px + 8, py + 8], fill=ink)
-    elif glyph == 'turn':
-        d.arc([12, 12, 84, 84], 30, 330, fill=ink, width=10)
-        d.polygon([(76, 20), (92, 44), (64, 44)], fill=ink)
+    if glyph == 'd10':
+        d.polygon([(48, 6), (90, 40), (48, 90), (6, 40)], fill=(250, 250, 245, 255), outline=ink, width=7)
+        centred(d, (0, 20, n, 76), '10', 34, ink)
     elif glyph == 'notes':
         d.rectangle([20, 8, 76, 88], fill=(250, 250, 245, 255), outline=ink, width=6)
         for y in (30, 48, 66):
@@ -83,10 +98,10 @@ def icon(path, glyph):
 
 
 def about(path, title):
-    im = Image.new('RGB', (480, 320), (43, 58, 85))
+    im = Image.new('RGB', (480, 320), (20, 50, 90))
     d = ImageDraw.Draw(im)
-    centred(d, (0, 80, 480, 180), title, 34, (246, 239, 220))
-    centred(d, (0, 190, 480, 240), 'placeholder about image: replace with assets/about.png', 14, (200, 200, 210))
+    centred(d, (0, 70, 480, 170), title, 40, (246, 239, 220))
+    centred(d, (0, 180, 480, 230), '2nd Fleet (Victory Games, 1986)', 20, (210, 220, 235))
     im.save(path)
 
 
@@ -102,19 +117,29 @@ def main(out, assets=None, title='Module'):
                 return True
         return False
 
-    if not have(L.BOARD_IMAGE):
-        board(os.path.join(out, L.BOARD_IMAGE))
-    for side, units in L.UNITS.items():
-        for u in units:
-            for red in (False, True):
-                f = L.counter_image(side, u, red)
-                if not have(f):
-                    counter(os.path.join(out, f), side, u, red)
+    real = have(L.MAP_IMAGE)
+    if not real:
+        board(os.path.join(out, L.MAP_IMAGE))
+    for title_, img, size in L.SAD.values():
+        if not have(img):
+            display(os.path.join(out, img), title_, size)
+    for p in L.PIECES:
+        for f in p['images']:
+            if not have(f):
+                counter(os.path.join(out, f), p)
     for f, g in L.ICONS.items():
         if not have(f):
             icon(os.path.join(out, f), g)
     if not have(L.ABOUT_IMAGE):
         about(os.path.join(out, L.ABOUT_IMAGE), title)
+    return real
+
+
+def rules_pdf():
+    """The rule book scan's path, if ART_DIR has it."""
+    a = os.environ.get('ART_DIR')
+    p = a and os.path.join(a, L.RULES_PDF)
+    return p if p and os.path.exists(p) else None
 
 
 if __name__ == '__main__':

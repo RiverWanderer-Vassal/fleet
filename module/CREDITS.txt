@@ -1,5 +1,9 @@
-Game design: <designer>
-Publisher: <publisher>
-Module: <author>
-Art: <sources and licences, one line each>
-Sounds: <sources and licences, one line each>
+2nd Fleet (Victory Games, 1986)
+Game design and development: Joseph M. Balkoski
+Editorial development: Michael E. Moore. Graphic design: Ted Koller. Cover paintings: James Talbot.
+Publisher: Victory Games, Inc. (defunct; the rights passed to Avalon Hill, now part of Hasbro)
+
+Module: Mark (RiverWanderer-Vassal), built with Claude
+Map, counter and Strategic Air Display pictures: from the 2nd Fleet v2.0b Vassal module (2011, Vassal 3.1;
+  the module does not name its author), redrawn from the original game
+Rule book: scan of the original 2nd Fleet rule book

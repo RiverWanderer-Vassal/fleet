@@ -13,4 +13,18 @@ which core commit they match. Don't edit them here: change them in core (the cor
 `tools/sync-core.sh --check` says whether this repo is behind core; run it at the start of a thread.
 
 ## This game
-- <rules, rulings and conventions that apply only to this game: with dates and sources>
+- One series module, 2nd Fleet first (Mark, 2026-12-04); then 3rd, 5th, 6th and 7th Fleet.
+- Rules source: 2nd Fleet rule book (Victory Games, 1986), a 64-page scan with no text layer; the OCR text is in
+  the project's files at 2ndfleet/rules-text. Cite the rule number in every "Rules check" line and code comment.
+  The rule book beats Mark's suggestions; tell him when they differ.
+- Map: the original 2nd Fleet map (Mark, 2026-12-04), as redrawn in the 2nd Fleet v2.0b module; not Serrano's
+  map from the Fleets DJ module (different zones, made for 2nd Fleet II). Counters: the v2.0b set (the DJ ones carry
+  5th Fleet values).
+- Build with the art: `ART_DIR=art-private ./build.sh` (gitignored; the set is in the project's files at
+  2ndfleet/art-private). Without it the build uses placeholders of the same size.
+- Hexes: flat-topped columns, numbered CCRR as printed (Jan Mayen 2119, Longyearbyen 2106); hex numbers are for
+  Mark and the code only. Places in player text are the eight sea zones and the display boxes
+  (`src/zones.json`, `src/displays.json`, found from the map picture; see docs/handover.md).
+- Enforcement (when the rules engine comes): refuse an illegal action at the earliest point the player can
+  still fix it, never leave a dead end; one legality test shared by the bar, the keys, drags and menus; undo for
+  the last action, the activation and the phase (coordinator, 2026-12-04, from the Waterloo 200 review).

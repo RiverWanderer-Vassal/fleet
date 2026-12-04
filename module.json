@@ -2,12 +2,12 @@
   "name": "Fleet Series",
   "short": "FLT",
   "package": "fleet",
-  "version": "0.1.0",
-  "description": "Fleet Series",
+  "version": "0.2.0",
+  "description": "Fleet Series: 2nd Fleet (Victory Games, 1986), with the other Fleet games to follow",
   "vassalVersion": "3.8.0",
   "sides": [
-    "Blue",
-    "Red",
+    "NATO",
+    "Soviet",
     "Solitaire"
   ],
   "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/2nd Fleet",
