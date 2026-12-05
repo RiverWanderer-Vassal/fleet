@@ -136,8 +136,9 @@ Status on 2026-12-05:
   - Data: `src/movement.json`, each unit's Movement Allowance front/reverse, read from the counter pictures (the
     top-left number; 176 by a small OCR, 133 by eye) and checked against the project's data sheets (FLEET Orig
     Values.xlsx): 5 differ. The French FF INVLE, BOUAN and MLHER print 3 (sheet 4): the counters win. UK AM FGRGE
-    and FAUST: the v2.0b counters print 2/2, but the rule book's own picture of the FGRGE counter (page 4) and the
-    sheet give 3/2: we use 3/2 (the original counter). `src/terrain.json` from `src/mapdata/terrain.py` (run on
+    and FAUST: the v2.0b counters print 2/2. The rule book's own picture of the FGRGE counter (page 4) prints 3/2,
+    so FGRGE is 3/2; FAUST is not pictured, so it keeps its counter's 2/2 (v0.7.1; Mark, 2026-12-05: "Respect the
+    counter values", unless the 2nd Fleet rule book itself says otherwise). `src/terrain.json` from `src/mapdata/terrain.py` (run on
     map.gif and map-french.png): each hex sea/coast/fiord (the map's purple)/land/pack (white beyond the limit of
     permanent ice), drift ice and ridges marked; all-land hexsides (the rule book's example 3720 to 3820 is one);
     the 39 bases (+7 on the French map) listed by hand from the symbols (flag = landing strip, plane = airfield,
