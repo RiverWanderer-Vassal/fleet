@@ -274,16 +274,18 @@ public final class Play {
     for (Choice c : choices()) {
       if (c.action.equals(action) && c.arg.equals(arg == null ? "" : arg) && may(c.side)) { run(c); return true; }
     }
+    if ("back".equals(action) && Moves.canBack()) { Moves.undo(); return true; }   // the last move first (5.0)
     if ("back".equals(action) && !back.isEmpty()) { undo(); return true; }
     return false;
   }
 
-  static boolean canBack() { return !back.isEmpty(); }
+  static boolean canBack() { return Moves.canBack() || !back.isEmpty(); }
 
   /** What the last step wrote to the chat (for the tests and a bot). */
   public static String lastLog = "";
 
   private static void run(Choice c) {
+    Moves.lastRefusal = "";
     final State s = state();
     final String was = s.toString();
     final List<String> log = new ArrayList<>();
@@ -310,10 +312,15 @@ public final class Play {
         rolled = afterPlayer(s, log);
       }
       break;
-    case "done":
+    case "done": {
+      // at most 12 surface combat units in a hex at the end of the surface Action Segment (6.0)
+      final String why = SURFACE.equals(s.type) ? Moves.stacking(s.active) : null;
+      if (why != null) { Moves.refuse(why.substring(0, 1).toUpperCase() + why.substring(1)); return; }
+      Moves.lastRefusal = "";
       log.add(s.active + " has finished with " + typeWord(s.type) + " units (4.1).");
       rolled = afterPlayer(s, log);
       break;
+    }
     default:
       return;
     }
@@ -413,9 +420,11 @@ public final class Play {
   /** A new game: Game Turn 1, before the first phase; the level and length are set by the scenario (or Advanced). */
   static void reset(String level, int turns) {
     back.clear();
+    Moves.back.clear();
+    Moves.lastRefusal = "";
     Command cmd = set("Play", new State().toString());
     cmd = cmd.append(set("GameTurn", "1")).append(set("Phase", "")).append(set("Level", level))
-             .append(set("Turns", String.valueOf(turns)));
+             .append(set("Turns", String.valueOf(turns))).append(set("Moves", ""));
     cmd.execute();
     GameModule.getGameModule().sendAndLog(cmd);
     changed();

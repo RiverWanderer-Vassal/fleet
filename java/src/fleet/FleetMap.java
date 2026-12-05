@@ -61,7 +61,43 @@ public class FleetMap extends Map {
     scroll.getViewport().setScrollMode(javax.swing.JViewport.SIMPLE_SCROLL_MODE);
     addDrawComponent(buttons);
     addDrawComponent(play);
+    addDrawComponent(reachLayer);
   }
+
+  /** The hexes the units being moved may reach (Moves.reachFor): 1 within the allowance, 2 only at full speed. */
+  java.util.Map<Integer, Integer> reach = new java.util.HashMap<>();
+  static final Color REACH = new Color(40, 160, 70, 70), REACH_FULL = new Color(230, 160, 30, 70),
+                     REACH_EDGE = new Color(20, 110, 40, 160);
+
+  /** Lights the hexes in reach, under the counters, in every view. */
+  private final VASSAL.build.module.map.Drawable reachLayer = new VASSAL.build.module.map.Drawable() {
+    @Override public boolean drawAboveCounters() { return false; }
+    @Override public void draw(Graphics g0, Map m) {
+      if (reach.isEmpty()) return;
+      final Graphics2D g = (Graphics2D) g0.create();
+      try {
+        final double os = g.getDeviceConfiguration().getDefaultTransform().getScaleX();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setStroke(new BasicStroke((float) Math.max(1, 1.5 * getZoom() * os)));
+        for (java.util.Map.Entry<Integer, Integer> e : reach.entrySet()) {
+          final Point c = Terrain.centre(e.getKey());
+          final Path2D.Double hex = new Path2D.Double();
+          final double s = Terrain.DX * 2 / 3.0 - 3, h = Terrain.DY / 2.0 - 3;
+          final double[][] pts = {{s, 0}, {s / 2, -h}, {-s / 2, -h}, {-s, 0}, {-s / 2, h}, {s / 2, h}};
+          for (int i = 0; i < 6; i++) {
+            final Point d = mapToDrawing(new Point((int) Math.round(c.x + pts[i][0]), (int) Math.round(c.y + pts[i][1])), os);
+            if (i == 0) hex.moveTo(d.x, d.y); else hex.lineTo(d.x, d.y);
+          }
+          hex.closePath();
+          g.setColor(e.getValue() == 2 ? REACH_FULL : REACH);
+          g.fill(hex);
+          g.setColor(REACH_EDGE);
+          g.draw(hex);
+        }
+      }
+      finally { g.dispose(); }
+    }
+  };
 
   /** The Sequence of Play card in the top left corner (Play). */
   final PlayPanel play = new PlayPanel(this);
@@ -106,12 +142,18 @@ public class FleetMap extends Map {
     }
     pressAt = e.getPoint();
     super.mousePressed(e);
+    // the hexes the units pressed on may reach, lit while they are dragged (5.0)
+    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+      reach = Moves.reachFor(VASSAL.counters.KeyBuffer.getBuffer().asList());
+      repaint();
+    }
   }
 
   @Override
   public void mouseReleased(java.awt.event.MouseEvent e) {
     if (buttonPress) { buttonPress = false; e.consume(); return; }
     super.mouseReleased(e);
+    if (pressAt != null && pressAt.distance(e.getPoint()) >= 5 && !reach.isEmpty()) { reach = new java.util.HashMap<>(); repaint(); }
     // a click (not a drag) on one's own unit while choosing which unit type to activate: the choices there (4.1)
     if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && pressAt != null && pressAt.distance(e.getPoint()) < 5) {
       GamePiece p = findPiece(componentToMap(e.getPoint()), VASSAL.counters.PieceFinder.PIECE_IN_STACK);

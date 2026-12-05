@@ -1,3 +1,11 @@
+v0.7.0
+- Movement (rules 4.2 to 6.0). In the Action Phase the player drags his units of the type he chose; the hexes in
+  reach are lit when he presses on a unit, and a move the rules do not allow is put back with the reason on the
+  card and in the chat. Movement Allowances from the counters (the face up now; a stack at its slowest), by sea
+  for ships and submarines (no land, no all-land hexsides, fiords, pack ice, Norway's six hexes), full speed for
+  submarines with its Strategic Detection marker, never ending with enemy units or in an enemy base, aircraft
+  between friendly airfields, four fighters at an airfield, 12 surface combat units in a hex at the end. Each move
+  is logged with the hexes used and left; Back takes back the last move.
 v0.6.0
 - The Sequence of Play (rule 3.0) on a small card at the top left of the map: Game Turn, phase and what to do,
   with buttons to move on and Back. The phases follow the game's level (Basic for scenarios 1 to 5, Intermediate

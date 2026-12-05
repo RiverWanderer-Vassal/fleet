@@ -20,7 +20,7 @@ import java.util.List;
 /**
  * The Sequence of Play on the map ({@link Play}): a small card in the map's top left corner with the Game Turn, the
  * phase and what is to be done, wrapped (never cut off), and the choices open to this player under it, with Back
- * (the last step, never across a die roll). Mark dislikes prompts in a bar across the top: this stays small, and a
+ * (the last move, or the last step, never across a die roll), and the last move refused, with the reason. Mark dislikes prompts in a bar across the top: this stays small, and a
  * player choosing which unit type to activate can also click one of his own units and choose there ({@link #pieceMenu}).
  */
 final class PlayPanel implements Drawable {
@@ -57,7 +57,7 @@ final class PlayPanel implements Drawable {
     hits.clear();
     shown.clear();
     final Rectangle v = map.getView().getVisibleRect();
-    int y = v.y + PAD + 6 + wrap(Play.where(), fm, WIDTH - 2 * PAD).size() * fm.getHeight() + GAP;
+    int y = v.y + PAD + 6 + (wrap(Play.where(), fm, WIDTH - 2 * PAD).size() + refusal(fm).size()) * fm.getHeight() + GAP;
     int x = v.x + 10 + PAD;
     for (Play.Choice c : Play.choices()) {
       if (!Play.may(c.side)) continue;
@@ -75,6 +75,11 @@ final class PlayPanel implements Drawable {
     }
     final boolean any = !hits.isEmpty() || backAt != null;
     card = new Rectangle(v.x + 10, v.y + 10, WIDTH, y + (any ? BTN_H : 0) + PAD - (v.y + 10));
+  }
+
+  /** The last move refused, and why (Moves), under the card's text. */
+  private static List<String> refusal(FontMetrics fm) {
+    return Moves.lastRefusal.isEmpty() ? new ArrayList<>() : wrap("Not allowed: " + Moves.lastRefusal, fm, WIDTH - 2 * PAD);
   }
 
   @Override public boolean drawAboveCounters() { return true; }
@@ -98,6 +103,8 @@ final class PlayPanel implements Drawable {
       g.setColor(INK);
       int y = card.y + PAD + fm.getAscent();
       for (String line : wrap(Play.where(), fm, WIDTH - 2 * PAD)) { g.drawString(line, card.x + PAD, y); y += fm.getHeight(); }
+      g.setColor(KEY);
+      for (String line : refusal(fm)) { g.drawString(line, card.x + PAD, y); y += fm.getHeight(); }
       for (int i = 0; i < hits.size(); i++) button(g, fm, hits.get(i), shown.get(i).label, hover == i);
       if (backAt != null) button(g, fm, backAt, "Back", hover == -1);
     }
