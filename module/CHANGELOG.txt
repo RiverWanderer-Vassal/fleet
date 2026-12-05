@@ -1,3 +1,6 @@
+v0.7.1
+- Fort Austin (UK AM FAUST) moves 2, as printed on its counter (Mark: respect the counter values). Fort Grange
+  (FGRGE) keeps 3 (2 damaged): the 2nd Fleet rule book's own picture of that counter (page 4) prints 3.
 v0.7.0
 - Movement (rules 4.2 to 6.0). In the Action Phase the player drags his units of the type he chose; the hexes in
   reach are lit when he presses on a unit, and a move the rules do not allow is put back with the reason on the
