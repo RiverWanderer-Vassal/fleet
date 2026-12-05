@@ -166,6 +166,29 @@ Status on 2026-12-05:
   only by its label, left out by hand; Northern Ireland is not Great Britain; island-only hexes 3314, 3315, 3927
   left out). Fixed: terrain.py read the French map's sea (173,243,255) as land; `picture()` now snaps colours
   within 8 steps to the map's own, and the French dataset has 91 land hexsides (was 67, the base map's).
+- 2026-12-05 (v0.7.4): Mark: "don't bother with the "UNDO" text - better - not allowed in bold red. and a comment
+  list". Refused moves are undone with `RulesMover.quietUndo` (the undo of every part except `Chatter.DisplayText`, so
+  no "* UNDO:" line); Back uses it too. `Moves.attempt` names what was tried (set by `Moves.after`, `Strat.check` and
+  the card's buttons); the card shows "Not allowed" (bold red) then "• attempt." and "• Why: reason". Chat HTML is
+  on (chatterHTMLSupport 'Always'), so player names in reports are now "($PlayerName$)" without angle brackets.
+  Also in v0.7.4, Mark: "keep tracks up to date - track the detection status of units as the move, separate and
+  merge. offer click to detect select piece(s) during strat air dection phase. automate removal of markers".
+  `fleet.Detect`: status per unit id in global property `Detected` ("v1;id=L;id=S"); `sync()` makes the Detect markers
+  match (one per side per hex for surface units, the highest level, Task Force ships counted with their marker; one
+  per detected submarine), moving, flipping, adding and removing them. Status of units off the map and off the Task
+  Force Display is dropped. Empty property = a pre-0.7.4 save: `adopt()` reads the markers (to the hex's surface units
+  first, then its submarines). Hooks in `Play`: phase J places Local markers on surface units (subs: card button
+  "Detect it", ASW not read), L removes Local ones unless the unit is in an enemy zone (subs in a zone keep theirs,
+  button "Remove its marker"), Q removes all Strategic ones (Advanced: Soviet subs listed in `Sosus`, button "Keep its
+  Strategic marker": SOSUS hexes are not in our data). End of each Action Segment: 9.3 merge. Strategic Detection
+  Segment: select enemy units, buttons "Detect them (Strategic)" / "Try to detect it"; a sub roll waits in `SubTry`
+  for the player's D or - (no 2nd Fleet Submarine Detection Table in our files: the series Master Charts' and the
+  Composite table in 2ndFleetExpV1-6 are later games' tables, so the module does not read the table). Detect markers
+  have no Flip menu or flip report now. `fleet.Tracks`: Game Turn marker at each new turn; Armistice to Start at an
+  Advanced game's start; Action Segment markers on the "Actions" track (my reading of its six boxes: segment n's first
+  and second player in boxes 2n-1 and 2n; the rule book has one three-box track per player, 4.5), removed at the end
+  of the Action Phase. Back for Sequence of Play steps now undoes the step's pieces too (`Play.back` holds the command
+  and the properties in `KEPT`). Track boxes come from movement.txt `K` lines.
 - 2026-12-05 (v0.7.3): Mark: "Give more step by step help and checkpoints for stratgic air phase." `fleet.Strat`:
   the card's text for phase E's four segments and phase P (`Strat.guide`, used by `Play.where`; lines split on "\n",
   `PlayPanel.wrap` handles them; card 400 wide). Checks in `Strat.check` (called by `RulesMover` before `Moves.after`;

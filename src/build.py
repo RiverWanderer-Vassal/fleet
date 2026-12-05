@@ -67,14 +67,16 @@ def counter(p):
     # Ctrl+D reports first, then removes (a report after the removal no longer knows the place)
     traits = [trigger('Remove', (KEY_DELETE, 130), [(KEY_REPORT_RM, 195), (KEY_DELETE, 195)], 'Remove'),
               report([(KEY_REPORT_RM, 195)], f'{who} removes $PieceName$ from $CurrentZone$', 'Report removal')]
-    if len(imgs) == 2:
+    # Detection markers are the module's (fleet.Detect): it turns them and logs why, so no Flip menu or report
+    managed = p['name'] == 'Detect'
+    if len(imgs) == 2 and not managed:
         traits.append(report([KEY_FLIP], f'{who} flips $oldPieceName$ in $CurrentZone$ (now $Face$)', 'Report flip'))
     elif len(imgs) > 2:
         traits.append(report([KEY_FLIP], f'{who} changes $oldPieceName$ in $CurrentZone$ to step $Face_Level$ '
                              f'of {len(imgs)}', 'Report step'))
     traits.append(delete('', (KEY_DELETE, 195)))
     if len(imgs) == 2:
-        traits.append(layer('Face', imgs, ['', ''], flip_cmd='Flip', flip_key=KEY_FLIP))
+        traits.append(layer('Face', imgs, ['', ''], flip_cmd='' if managed else 'Flip', flip_key=KEY_FLIP))
         traits.append(calc_prop('Face', '{Face_Level==1 ? "front" : "reverse side"}'))
     elif len(imgs) > 2:
         traits.append(layer('Face', imgs, [''] * len(imgs), flip_cmd='Next step', flip_key=KEY_FLIP))
@@ -224,14 +226,15 @@ x.leaf('VASSAL.build.module.BasicCommandEncoder')
 V.documentation(x, about_image=L.ABOUT_IMAGE, title=f'About {NAME}',
                 pdfs=[(L.RULES_PDF, '2nd Fleet rule book (original scan)')] if PDF else ())
 V.roster(x, CFG['sides'])
-V.global_options(x)
+# HTML in the chat: a refused action shows "Not allowed" in bold red (Mark, 2026-12-05); so no "<name>" in reports
+V.global_options(x, chatterHTMLSupport='Always')
 x.leaf('VASSAL.build.module.Chatter')
 x.leaf('VASSAL.build.module.KeyNamer')
 # rule 2.1: one 10-sided die, read 0 to 9 ("0" is 0, and even)
 x.open(V.P + 'DiceButton', addToTotal=0, canDisable='false', disabledIcon='', hotkey='68,520', icon='icon_d10.png',
        keepCount=1, keepDice='false', keepOption='>', lockAdd='false', lockDice='false', lockPlus='false',
        lockSides='false', nDice=1, nSides=10, name='d10', plus=-1, prompt='false', propertyGate='',
-       reportFormat='** d10 ($PlayerSide$): $result$ *** <$PlayerName$>', reportTotal='false', sortDice='false',
+       reportFormat='** d10 ($PlayerSide$): $result$ *** ($PlayerName$)', reportTotal='false', sortDice='false',
        text='d10', tooltip='Roll the 10-sided die, 0 to 9 (Alt+D)')
 x.close()  # open/close: XML.leaf would take "text" as the element's content, leaving the button Vassal's "2d6"
 # rule 3.0: the Sequence of Play
@@ -247,10 +250,13 @@ if custom:
                             ('Phase', '', 'Phase of the Sequence of Play'), ('Level', 'Advanced', 'Game level'),
                             ('Turns', '0', 'Game length in Game Turns (0: none set)'),
                             ('Moves', '', 'The units activated in this Action Segment (fleet.Moves)'),
-                            ('Strat', '', 'Air units on strategic missions and where they came from (fleet.Strat)')])
+                            ('Strat', '', 'Air units on strategic missions and where they came from (fleet.Strat)'),
+                            ('Detected', '', 'Each ship and submarine detected, Local or Strategic (fleet.Detect)'),
+                            ('SubTry', '', 'A submarine detection roll waiting for its result (fleet.Detect)'),
+                            ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
-           nexthotkey='84,585', prevhotkey='84,195', reportFormat='* <$PlayerName$> Game Turn $turn$: $level2$',
+           nexthotkey='84,585', prevhotkey='84,195', reportFormat='* $PlayerName$: Game Turn $turn$: $level2$',
            turnButtonHeight=22, turnFormat='Game Turn $level1$: $level2$', tooltip='Game Turn and phase (rule 3.0)')
     x.open(V.P + 'turn.CounterTurnLevel', description='Game Turn', incr=1, loop='false', loopLimit=-1,
            property='GameTurn', start=1, turnFormat='$value$')
@@ -376,6 +382,10 @@ for (c, r), n in sorted(L.DISPLAYS.items()):
     m = re.match(r'(NATO|Soviet) Task Force Display, TF(\d) box', n)
     if m:
         mv.append('\t'.join(['T', m.group(1), m.group(2), str(c), str(r)]))
+# the tracks (fleet.Tracks): Game Turn, Actions, Armistice, Time of Year, Soviet Strategy
+for (c, r), n in sorted(L.DISPLAYS.items()):
+    if re.match(r'(Game Turn \d|Actions: |Armistice Track|Time of Year|Soviet Strategy Track)', n):
+        mv.append('\t'.join(['K', n, str(c), str(r)]))
 with open(os.path.join(WORK, 'movement.txt'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(mv) + '\n')
 

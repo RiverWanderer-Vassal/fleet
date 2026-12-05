@@ -40,6 +40,7 @@ public final class Terrain {
 
   private static Data base, french;
   static final java.util.Map<String, int[]> MA = new HashMap<>();             // unit name -> {front, reverse (-1 none)}
+  static final java.util.Map<String, Integer> TRACKS = new java.util.LinkedHashMap<>(); // track box name -> its hex
   static final java.util.Map<String, List<Integer>> TF_BOXES = new HashMap<>(); // "NATO 3" -> its display boxes
   /** "NATO|base" -> the Strategic Air Display's boxes: {zone, box, Rectangle} (7.1, 7.5). */
   static final java.util.Map<String, List<Object[]>> SAD_BOXES = new HashMap<>();
@@ -83,6 +84,7 @@ public final class Terrain {
         case "Z": ZONE_LINKS.computeIfAbsent(f[1], x -> new ArrayList<>()).add(new String[] {f[2], f[3]}); break;
         case "T": TF_BOXES.computeIfAbsent(f[1] + " " + f[2], x -> new ArrayList<>())
                     .add(key(Integer.parseInt(f[3]), Integer.parseInt(f[4]))); break;
+        case "K": TRACKS.put(f[1], key(Integer.parseInt(f[2]), Integer.parseInt(f[3]))); break;
         default: break;
         }
       }

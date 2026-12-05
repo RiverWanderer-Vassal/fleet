@@ -151,6 +151,7 @@ public class Check extends VassalTest {
     if (custom) sequence(gm);
     if (custom) movement(gm);
     if (custom) strategic(gm);
+    if (custom) detection(gm);
   }
 
   static Class<?> play;
@@ -163,6 +164,7 @@ public class Check extends VassalTest {
   /** The chat log's text so far. */
   static String chatText(GameModule gm) {
     try {
+      javax.swing.SwingUtilities.invokeAndWait(() -> { });   // the chat is written on the event thread
       final java.lang.reflect.Field f = VASSAL.build.module.Chatter.class.getDeclaredField("doc");
       f.setAccessible(true);
       final javax.swing.text.Document d = (javax.swing.text.Document) f.get(gm.getChatter());
@@ -468,7 +470,15 @@ public class Check extends VassalTest {
     expect("a Local Detection marker on SCOTT", detectAt(3023, "NATO"), 1);
     refused("onto an enemy ship", drag(3024, scott), "never end their move with enemy units (5.2, 6.0)");
     expect("SCOTT stays put after a refusal", at(scott, 3023), true);
+    // Mark (2026-12-05): no "UNDO" lines; "Not allowed" in bold red with what was refused and why
+    final String chat = chatText(gm);
+    expect("no UNDO line in the chat", chat.contains("UNDO"), false);
+    expect("the refusal in the chat says what was refused", chat.contains("Not allowed: Move DD SCOTT to the Norwegian Sea Zone. Ships and submarines never end"), true);
+    expect("the chat shows the formatting, not its tags", chat.contains("<b>") || chat.contains("span"), false);
+    map.centerAt(hex(3023));
+    picture("out/refused.png");
     expect("Back takes back the step", act("back", ""), true);
+    expect("no UNDO lines after Back", chatText(gm).contains("UNDO"), false);
     expect("and its marker", detectAt(3023, "NATO"), 0);
     expect("Back takes back the move", act("back", ""), true);
     expect("SCOTT back where it started", at(scott, 3020), true);
@@ -653,6 +663,128 @@ public class Check extends VassalTest {
     expect("M31 lands at Murmansk", dragTo(map, hex(3805), m31), true);
     expect("T95-D lands at Murmansk", dragTo(map, hex(3805), t95), true);
     expect("then the Night goes on", act("next", ""), true);
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
+  // ------------------------------------------------------------------ detection (9.0) and the tracks
+
+  static void select(GamePiece... ps) {
+    VASSAL.counters.KeyBuffer.getBuffer().clear();
+    for (GamePiece p : ps) VASSAL.counters.KeyBuffer.getBuffer().add(p);
+  }
+
+  static int markers(String side) {
+    int n = 0;
+    for (GamePiece p : all()) if ("Detect".equals(p.getName()) && side.equals(p.getProperty("Side"))) n++;
+    return n;
+  }
+
+  static GamePiece named(String name, String side) {
+    for (GamePiece p : all()) if (name.equals(p.getName()) && (side == null || side.equals(p.getProperty("Side")))) return p;
+    return null;
+  }
+
+  @SuppressWarnings("unchecked")
+  static void detection(GameModule gm) {
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      final java.lang.reflect.Field f = sc.getClassLoader().loadClass("fleet.Detect").getDeclaredField("rigged");
+      f.setAccessible(true);
+      ((java.util.Deque<Integer>) f.get(null)).add(3);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    final GamePiece scott = place(gm, "DD SCOTT", hex(3020));
+    final GamePiece knox = place(gm, "FF KNOX", hex(3020));
+    final GamePiece stein = place(gm, "FF STEIN", hex(3017));
+    final GamePiece tula = place(gm, "CG TULA", hex(3022));
+    final GamePiece ukrna = place(gm, "SB UKRNA", hex(3015));
+    final GamePiece p3 = place(gm, "NO RCN P-3", hex(3313));
+    final GamePiece t95 = place(gm, "RCN T95-F", hex(3805));
+    final String NS = "Norwegian Sea Zone";
+    act("next", "");
+    expect("the Game Turn marker on the Game Turn Track", where(named("Game Turn", null)), "Game Turn 1 (AM)");
+    expect("T95-F reconnoitres", toBox(gm, "Soviet", NS, "Reconnaissance", t95), true);
+    expect("P-3 reconnoitres", toBox(gm, "NATO", NS, "Reconnaissance", p3), true);
+    act("next", ""); act("next", ""); act("next", "");
+    logged("the Strategic Detection Segment", card(), "Click to detect");
+    // click to detect: the Soviet player selects the NATO stack, then its button
+    select(scott);
+    expect("Strategic Detection by clicking", act("sdetect", ""), true);
+    expect("the stack's Strategic Detection marker", detectAt(3020, "NATO"), 2);
+    expect("one marker for the stack", markers("NATO"), 1);
+    expect("T95-F to base", where(t95), NS + ": Return to Base, 1 Zone");
+    expect("logged", lastLog().contains("detects NATO's DD SCOTT, FF KNOX"), true);
+    select(ukrna);
+    expect("NATO tries for the submarine", act("stry", ""), true);
+    logged("the roll", lastLog(), "the die rolls 3 (Submarine Detection Table, 9.2)");
+    logged("the card asks for the result", card(), "SB UKRNA, column SB");
+    map.centerAt(hex(3018));
+    picture("out/detect-card.png");
+    expect("not on until the result", act("next", ""), false);
+    expect("D", act("subD", ""), true);
+    expect("the submarine's Strategic marker", detectAt(3015, "Soviet"), 2);
+    expect("P-3 to base", where(p3), NS + ": Return to Base, Occupy");
+    select();
+    act("next", "");
+    until(gm, "J.");
+    expect("Local Detection Phase: TULA in SCOTT's zones", detectAt(3022, "Soviet"), 1);
+    try {
+      final java.lang.reflect.Field f = play.getDeclaredField("rigged");
+      f.setAccessible(true);
+      ((java.util.Deque<Integer>) f.get(null)).clear();
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    rig(2);
+    until(gm, "K.");
+    // the Action Phase: NATO first; a detected stack splits (both parts stay detected, 9.3)
+    expect("NATO first", prop(gm, "Play").contains("|1|NATO|2|"), true);
+    act("declare", "Surface");
+    expect("KNOX leaves SCOTT", drag(3019, knox), true);
+    expect("SCOTT keeps its marker", detectAt(3020, "NATO"), 2);
+    expect("KNOX takes one with it", detectAt(3019, "NATO"), 2);
+    expect("STEIN joins KNOX", drag(3019, stein), true);
+    expect("one marker in the hex", markers("NATO"), 2);
+    rig(2);
+    act("done", "");
+    expect("NATO's Action Segment marker on the track", where(named("Surf Phase", "NATO")), "Actions: 1");
+    act("pass", "Air");
+    expect("the Soviet pass marker on the track", where(named("Air Phase", "Soviet")), "Actions: 2");
+    logged("STEIN ended the segment with detected units (9.3)", lastLog(), "FF STEIN ended the Action Segment with detected surface units");
+    until(gm, "L.");
+    expect("the Action Segment markers come off", named("Surf Phase", "NATO") == null && named("Air Phase", "Soviet") == null, true);
+    expect("TULA keeps its Local marker: still in NATO's zones", detectAt(3022, "Soviet"), 1);
+    // the NATO ships leave the map: TULA's Local marker comes off at the next Local Detection Removal Phase
+    act("next", "");
+    for (GamePiece p : new GamePiece[] {scott, knox, stein}) new VASSAL.command.RemovePiece(p).execute();
+    until(gm, "L.");
+    expect("TULA's Local marker off (9.5)", detectAt(3022, "Soviet"), 0);
+    expect("the markers of the units gone come off too", markers("NATO"), 0);
+    expect("Game Turn 2 on the track", where(named("Game Turn", null)), "Game Turn 2 (PM)");
+    until(gm, "P.");
+    dragTo(map, hex(3805), t95);
+    dragTo(map, hex(3313), p3);
+    until(gm, "Q.");
+    expect("Strategic markers off in the Night (9.5)", detectAt(3015, "Soviet"), 0);
+    // a game saved before v0.7.4: markers with no status are read as the status
+    GamePiece m = null;
+    for (PieceSlot ps : gm.getAllDescendantComponentsOf(PieceSlot.class)) {
+      if ("Detect".equals(ps.getConfigureName()) && "Soviet".equals(ps.getPiece().getProperty("Side"))) m = PieceCloner.getInstance().clonePiece(ps.getPiece());
+    }
+    map.placeOrMerge(m, ukrna.getPosition());
+    gm.getMutableProperty("Detected").setPropertyValue("");
+    select(ukrna);
+    try {
+      final Class<?> d = play.getClassLoader().loadClass("fleet.Detect");
+      final java.lang.reflect.Method lv = d.getDeclaredMethod("level", GamePiece.class);
+      lv.setAccessible(true);
+      expect("an old save's marker is the submarine's", lv.invoke(null, ukrna), "L");
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    select();
     for (GamePiece p : map.getPieces()) map.removePiece(p);
   }
 }

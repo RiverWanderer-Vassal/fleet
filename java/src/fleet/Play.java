@@ -254,7 +254,10 @@ public final class Play {
     if (over(s)) return out;
     if (s.phase < 0) { out.add(new Choice("Begin Game Turn " + s.turn, "", "next", "")); return out; }
     final Phase p = PHASES.get(s.phase);
+    final List<Choice> detect = Detect.choices();   // detection by clicking units (9.2, 9.5)
+    if (Detect.pending() != null && "E".equals(p.id)) return detect;
     if (!"K".equals(p.id)) {
+      out.addAll(detect);
       out.add(new Choice(p.steps.length > 1 && s.step < p.steps.length - 1 ? "Next segment" : "Next phase", "", "next", ""));
       return out;
     }
@@ -266,6 +269,7 @@ public final class Play {
       for (String t : left) out.add(new Choice("Pass (" + typeWord(t) + ")", s.active, "pass", t));
     }
     else if (s.step == 2 || s.step == 4) out.add(new Choice("Done with " + typeWord(s.type) + " units", s.active, "done", ""));
+    out.addAll(detect);
     return out;
   }
 
@@ -299,7 +303,11 @@ public final class Play {
   /** For the tests: the next first-player rolls (0 to 9), used before the real die. */
   static final java.util.Deque<Integer> rigged = new java.util.ArrayDeque<>();
   /** The states before each step since the last die roll (Back: rule-neutral, and never across a roll). */
-  static final java.util.Deque<String> back = new java.util.ArrayDeque<>();
+  static final java.util.Deque<Object[]> back = new java.util.ArrayDeque<>();
+  /** The properties a step may change besides the pieces, restored by Back. */
+  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves"};
+  /** The pieces changed by the rules during a step (tracks, Detection markers), done as they are made. */
+  static Command hooks = new NullCommand();
 
   /** Run a choice (from the map panel, a counter's menu, or the tests). Returns false if it is not open now. */
   public static boolean act(String action, String arg) {
@@ -318,14 +326,29 @@ public final class Play {
 
   private static void run(Choice c) {
     Moves.lastRefusal = "";
+    Moves.attempt = "";
     final State s = state();
-    final String was = s.toString();
+    final String[] kept = new String[KEPT.length];
+    for (int i = 0; i < KEPT.length; i++) kept[i] = prop(KEPT[i]);
     final List<String> log = new ArrayList<>();
     boolean rolled = false;
     Command auto = new NullCommand();
+    hooks = new NullCommand();
     switch (c.action) {
+    case "sdetect": case "stry": case "subD": case "subMiss": case "asw": case "aswOff": case "sosus":
+      auto = Detect.run(c.action, log);
+      if ("stry".equals(c.action) || "sdetect".equals(c.action) || "subD".equals(c.action) || "subMiss".equals(c.action)) {
+        rolled = true;   // a die was rolled, or an air unit went to base: no Back across it
+      }
+      break;
     case "next":
+      if (Detect.pending() != null) {
+        Moves.attempt = "Go on";
+        Moves.refuse("First click the submarine detection roll's result, D or - (9.2)");
+        return;
+      }
       if (s.phase >= 0 && "P".equals(PHASES.get(s.phase).id) && Strat.stillOut() != null) {
+        Moves.attempt = "Go on to the next phase";
         Moves.refuse(cap(Strat.stillOut()));   // checkpoint: the displays are empty before the Night goes on (7.5)
         return;
       }
@@ -351,15 +374,17 @@ public final class Play {
       else {
         log.add(s.active + " passes in the " + SEGMENT[s.segment] + " Action Segment, giving up " + typeWord(c.arg)
                 + " units for this Action Phase (4.1, 4.5).");
+        hooks = hooks.append(Tracks.action(s.active, c.arg, s.segment, s.active.equals(s.first), log));
         rolled = afterPlayer(s, log);
       }
       break;
     case "done": {
       // at most 12 surface combat units in a hex at the end of the surface Action Segment (6.0)
       final String why = SURFACE.equals(s.type) ? Moves.stacking(s.active) : null;
-      if (why != null) { Moves.refuse(why.substring(0, 1).toUpperCase() + why.substring(1)); return; }
+      if (why != null) { Moves.attempt = "Finish with " + typeWord(s.type) + " units"; Moves.refuse(why.substring(0, 1).toUpperCase() + why.substring(1)); return; }
       Moves.lastRefusal = "";
       log.add(s.active + " has finished with " + typeWord(s.type) + " units (4.1).");
+      hooks = hooks.append(Tracks.action(s.active, s.type, s.segment, s.active.equals(s.first), log));
       rolled = afterPlayer(s, log);
       break;
     }
@@ -371,9 +396,11 @@ public final class Play {
     cmd = cmd.append(set("Phase", s.phase < 0 ? "" : PHASES.get(s.phase).title()));
     for (String line : log) cmd = cmd.append(chat("* " + line));
     cmd.execute();
-    cmd = auto.append(cmd);   // the pieces' moves were made as they were built
+    cmd = auto.append(hooks).append(cmd);   // the pieces' moves were made as they were built
+    hooks = new NullCommand();
     GameModule.getGameModule().sendAndLog(cmd);
-    if (rolled) back.clear(); else back.push(was);
+    if (rolled) back.clear(); else back.push(new Object[] {kept, cmd});
+    Moves.lastRefusal = "";
     lastLog = String.join("\n", log);
     changed();
   }
@@ -382,6 +409,7 @@ public final class Play {
   private static boolean afterPlayer(State s, List<String> log) {
     s.type = "";
     if (s.step <= 2) { s.step = 3; s.active = other(s.first); return false; }
+    hooks = hooks.append(Detect.segmentEnd(log));   // the end of an Action Segment (9.3)
     if (s.segment < 3) return segment(s, s.segment + 1, log);
     return advance(s, log);
   }
@@ -402,6 +430,8 @@ public final class Play {
   /** On to the next phase that happens (and the next Game Turn after the last). Returns true if a die was rolled. */
   private static boolean advance(State s, List<String> log) {
     boolean newTurn = s.phase < 0;
+    if (s.phase >= 0 && "K".equals(PHASES.get(s.phase).id)) hooks = hooks.append(Tracks.clearActions(log));   // 4.5
+    if (s.phase < 0 && s.turn == 1) hooks = hooks.append(Tracks.armistice(log));
     int i = s.phase;
     while (true) {
       i++;
@@ -420,7 +450,10 @@ public final class Play {
       }
       if (happens(PHASES.get(i), s.turn)) break;
     }
-    if (newTurn) log.add("Game Turn " + s.turn + " (" + time(s.turn) + ") begins (3.0, Game Turn Indication).");
+    if (newTurn) {
+      log.add("Game Turn " + s.turn + " (" + time(s.turn) + ") begins (3.0, Game Turn Indication).");
+      hooks = hooks.append(Tracks.gameTurn(s.turn, log));
+    }
     s.phase = i;
     s.step = s.segment = s.roll = 0;
     s.first = s.active = s.type = "";
@@ -431,6 +464,11 @@ public final class Play {
       return segment(s, 1, log);
     }
     log.add(p.title() + " (rule " + p.rule + "): " + p.steps[0]);
+    // the detection rules' own times (9.2, 9.5); Back does not go back across them
+    if ("J".equals(p.id)) hooks = hooks.append(Detect.localPhase(log));
+    if ("L".equals(p.id)) hooks = hooks.append(Detect.localRemoval(log));
+    if ("Q".equals(p.id)) hooks = hooks.append(Detect.strategicRemoval(log));
+    if (!"Q".equals(p.id)) hooks = hooks.append(set("Sosus", ""));
     return false;
   }
 
@@ -440,14 +478,15 @@ public final class Play {
   }
 
   private static void undo() {
-    final String to = back.pop();
-    final State s = State.parse(to);
-    Command cmd = set("Play", to);
-    cmd = cmd.append(set("GameTurn", String.valueOf(s.turn)));
-    cmd = cmd.append(set("Phase", s.phase < 0 ? "" : PHASES.get(s.phase).title()));
-    cmd = cmd.append(chat("* " + who() + " takes back the last step of the Sequence of Play: now " + where().replace(": ready", " ready").replace("\n", " ")));
+    final Object[] b = back.pop();
+    final String[] kept = (String[]) b[0];
+    // the step's pieces put back (track markers, Detection markers), without "UNDO" lines (Mark, 2026-12-05)
+    Command cmd = RulesMover.quietUndo((Command) b[1]);
     cmd.execute();
-    GameModule.getGameModule().sendAndLog(cmd);
+    for (int i = 0; i < KEPT.length; i++) cmd = cmd.append(set(KEPT[i], kept[i]));
+    final Command line = chat("* " + who() + " takes back the last step of the Sequence of Play: now " + where().replace(": ready", " ready").replace("\n", " "));
+    line.execute();
+    GameModule.getGameModule().sendAndLog(cmd.append(line));
     changed();
   }
 

@@ -83,9 +83,16 @@ final class PlayPanel implements Drawable {
   }
 
   /** The last move refused, and why (Moves), under the card's text. */
+  static final String NOT_ALLOWED = "Not allowed";
+
   private static List<String> refusal(FontMetrics fm) {
     final List<String> out = new ArrayList<>(wrap(Play.waitingFor(), fm, WIDTH - 2 * PAD));
-    if (!Moves.lastRefusal.isEmpty()) out.addAll(wrap("Not allowed: " + Moves.lastRefusal, fm, WIDTH - 2 * PAD));
+    if (!Moves.lastRefusal.isEmpty()) {
+      // Mark (2026-12-05): "Not allowed" in bold red, then what was refused and why, as a short list
+      out.add(NOT_ALLOWED);
+      if (!Moves.attempt.isEmpty()) out.addAll(wrap("\u2022 " + Moves.attempt + ".", fm, WIDTH - 2 * PAD));
+      out.addAll(wrap("\u2022 Why: " + Moves.lastRefusal, fm, WIDTH - 2 * PAD));
+    }
     return out;
   }
 
@@ -111,7 +118,12 @@ final class PlayPanel implements Drawable {
       int y = card.y + PAD + fm.getAscent();
       for (String line : wrap(Play.where(), fm, WIDTH - 2 * PAD)) { g.drawString(line, card.x + PAD, y); y += fm.getHeight(); }
       g.setColor(KEY);
-      for (String line : refusal(fm)) { g.drawString(line, card.x + PAD, y); y += fm.getHeight(); }
+      for (String line : refusal(fm)) {
+        g.setFont(line == NOT_ALLOWED ? bold() : font());
+        g.drawString(line, card.x + PAD, y);
+        y += fm.getHeight();
+      }
+      g.setFont(font());
       for (int i = 0; i < hits.size(); i++) button(g, fm, hits.get(i), shown.get(i).label, hover == i);
       if (backAt != null) button(g, fm, backAt, "Back", hover == -1);
     }
