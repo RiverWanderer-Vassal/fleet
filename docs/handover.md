@@ -166,6 +166,13 @@ Status on 2026-12-05:
   only by its label, left out by hand; Northern Ireland is not Great Britain; island-only hexes 3314, 3315, 3927
   left out). Fixed: terrain.py read the French map's sea (173,243,255) as land; `picture()` now snaps colours
   within 8 steps to the map's own, and the French dataset has 91 land hexsides (was 67, the base map's).
+- 2026-12-05 (v0.7.5): Mark: "the counter pages are a mess - make them much each to read and navigate please". The
+  old PanelWidgets had fixed='false', which Vassal lays out as one BoxLayout row per kind (121 NATO ships in a row).
+  build.py now nests TabWidgets: side, kind, then nation (NATO surface ships and submarines) and type pages
+  (`TYPE_PAGES`, when a group has more than `PAGE_SIZE` 16 counters); pages are fixed grids of `COLUMNS` 5. A
+  ListWidget was tried first: Vassal puts its list on the right and squeezes the pages, poor in the docked window.
+  "UL TK BLRVR" (RFA Blue Rover) is filed under the United Kingdom. Test `palette` checks the tabs and draws
+  out/palette-nato.png and out/palette-soviet.png.
 - 2026-12-05 (v0.7.4): Mark: "don't bother with the "UNDO" text - better - not allowed in bold red. and a comment
   list". Refused moves are undone with `RulesMover.quietUndo` (the undo of every part except `Chatter.DisplayText`, so
   no "* UNDO:" line); Back uses it too. `Moves.attempt` names what was tried (set by `Moves.after`, `Strat.check` and
