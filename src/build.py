@@ -84,13 +84,48 @@ def counter(p):
     return add_piece(traits, p['name'], imgs[0] if len(imgs) == 1 else '', gpid())
 
 
-PALETTE = collections.OrderedDict()            # tab -> group -> [(name, piece text, w, h)]
-GROUPS = ['Surface', 'Submarine', 'Air', 'CAP', 'Task Forces', 'Markers']
+# The Counters window (Mark, 2026-12-05: "the counter pages are a mess - make them much easier to read and navigate"):
+# tabs by side, then by kind of unit, then (where there are many) by nation and by type; each page a grid of
+# counters in type and name order. PALETTE: side tab -> kind tab -> [piece dicts]
+NATIONS = [('', 'United States'), ('UK', 'United Kingdom'), ('UL', 'United Kingdom'), ('NO', 'Norway'),
+           ('CA', 'Canada'), ('NE', 'Netherlands'), ('WG', 'West Germany')]
+TYPE_PAGES = {
+    'Surface': [('Carriers, cruisers', ('CV', 'BB', 'CG', 'CL')), ('Destroyers', ('DD',)),
+                ('Frigates, patrol', ('FF', 'PC')), ('Amphibious', ('AA',)), ('Support', ('TK', 'AM', 'AN', 'ST', 'CS')),
+                ('Cargo', ('CR',))],
+    'Submarine': [('Ballistic missile (SB)', ('SB',)), ('Nuclear (SN)', ('SN',)), ('Diesel (SS)', ('SS',))],
+    'Air': [('Interceptors', ('INT',)), ('Attack', ('ATK',)), ('Reconnaissance', ('RCN',)),
+            ('Electronic warfare', ('EW',)), ('Early warning', ('AEW',))]}
+KINDS = {'Surface': 'Surface ships', 'Submarine': 'Submarines', 'Air': 'Air units', 'CAP': 'Combat Air Patrol',
+         'Task Forces': 'Task Forces', 'Markers': 'Markers'}
+TYPE_ORDER = [t for pages in TYPE_PAGES.values() for _, ts in pages for t in ts]
+PAGE_SIZE = 16          # more counters than this: split into pages by type
+COLUMNS = 5             # counters per row (75 px each)
+
+
+def unit_type(name):
+    return next((w for w in name.split() if w in TYPE_ORDER), '')
+
+
+def nation(p):
+    if p['side'] == 'Soviet':
+        return 'Soviet Union'
+    first = p['name'].split()[0]
+    return next((n for code, n in NATIONS if code and code == first), 'United States')
+
+
+def ordered(ps):
+    """Type order (carriers first), then name (the last word)."""
+    return sorted(ps, key=lambda p: (TYPE_ORDER.index(unit_type(p['name'])) if unit_type(p['name']) in TYPE_ORDER
+                                     else 99, p['name'].split()[-1]))
+
+
+PALETTE = collections.OrderedDict((t, collections.OrderedDict())
+                                  for t in ('NATO', 'Soviet', 'Game markers', 'Bringing in the French'))
 for p in L.PIECES:
     tab = 'Bringing in the French' if p.get('expansion') else (p['side'] or 'Game markers')
-    PALETTE.setdefault(tab, collections.OrderedDict())
-    group = f"{p['side']} {p['group']}" if p.get('expansion') else p['group']
-    PALETTE[tab].setdefault(group, []).append((p['name'], counter(p), *p['size']))
+    kind = f"{p['side']} {KINDS[p['group']].lower()}" if p.get('expansion') else KINDS[p['group']]
+    PALETTE[tab].setdefault(kind, []).append(p)
 
 # ------------------------------------------------------------------ zones of the main map
 
@@ -284,14 +319,44 @@ for side, (title, image, size) in L.SAD.items():
 x.open(V.P + 'PieceWindow', hidden='false', hotkey='67,520', icon='icon_counters.png', name='Counters', scale=1.0, text='Counters',
        tooltip='The counters and markers (Alt+C)')
 x.open('VASSAL.build.widget.TabWidget', entryName='Counters')
-for tab, groups in PALETTE.items():
+
+
+def page_of(name, ps):
+    """A grid of counters (fixed cells, COLUMNS to a row), in type and name order."""
+    x.open('VASSAL.build.widget.PanelWidget', entryName=name, fixed='true', nColumns=COLUMNS, vert='false', scale=1.0)
+    for p in ordered(ps):
+        x.leaf('VASSAL.build.widget.PieceSlot', counter(p), entryName=p['name'], gpid=0, height=p['size'][1],
+               width=p['size'][0])
+    x.close()
+
+
+def by_type(name, ps):
+    """Pages by type when there are many counters, else one page."""
+    pages = TYPE_PAGES.get(ps[0]['group'])
+    split = [(lab, [p for p in ps if unit_type(p['name']) in ts]) for lab, ts in pages] if pages else []
+    split = [(lab, q) for lab, q in split if q]
+    if len(ps) <= PAGE_SIZE or len(split) < 2:
+        page_of(name, ps)
+        return
+    x.open('VASSAL.build.widget.TabWidget', entryName=name)
+    for lab, q in split:
+        page_of(lab, q)
+    x.close()
+
+
+kind_order = list(KINDS.values())
+for tab, kinds in PALETTE.items():
     x.open('VASSAL.build.widget.TabWidget', entryName=tab)
-    for g in [g for g in GROUPS if g in groups] + [g for g in groups if g not in GROUPS]:
-        x.open('VASSAL.build.widget.PanelWidget', entryName=g, fixed='false', nColumns=10, vertical='false',
-               scale=1.0)
-        for entry, pdef, w, h in groups[g]:
-            x.leaf('VASSAL.build.widget.PieceSlot', pdef, entryName=entry, gpid=0, height=h, width=w)
-        x.close()
+    for kind, ps in sorted(kinds.items(), key=lambda kv: (kv[0].startswith('Soviet'), next(
+            (i for i, k in enumerate(kind_order) if kv[0].lower().endswith(k.lower())), 9))):
+        nations = list(dict.fromkeys(nation(p) for p in ordered(ps)))
+        if ps[0]['group'] in ('Surface', 'Submarine') and len(nations) > 1 and not ps[0].get('expansion'):
+            x.open('VASSAL.build.widget.TabWidget', entryName=kind)
+            for n in dict.fromkeys(n for _, n in NATIONS if n in nations):
+                by_type(n, [p for p in ps if nation(p) == n])
+            x.close()
+        else:
+            by_type(kind, ps)
     x.close()
 x.close()
 x.close()

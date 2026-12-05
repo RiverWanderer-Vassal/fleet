@@ -152,6 +152,7 @@ public class Check extends VassalTest {
     if (custom) movement(gm);
     if (custom) strategic(gm);
     if (custom) detection(gm);
+    palette(gm);
   }
 
   static Class<?> play;
@@ -786,5 +787,50 @@ public class Check extends VassalTest {
     catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
     select();
     for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
+  // ------------------------------------------------------------------ the Counters window
+
+  /** Lays out a component tree that is not on screen (headless): each container, then its children. */
+  static void lay(java.awt.Component c) {
+    if (!(c instanceof java.awt.Container)) return;
+    final java.awt.Container k = (java.awt.Container) c;
+    k.doLayout();
+    for (java.awt.Component d : k.getComponents()) if (d.isVisible()) lay(d);
+  }
+
+  static <T extends java.awt.Component> java.util.List<T> find(java.awt.Component c, Class<T> k, java.util.List<T> out) {
+    if (k.isInstance(c)) out.add(k.cast(c));
+    if (c instanceof java.awt.Container) for (java.awt.Component d : ((java.awt.Container) c).getComponents()) find(d, k, out);
+    return out;
+  }
+
+  /**
+   * The Counters window (Mark, 2026-12-05: easy to read and navigate): tabs by side, kind, nation and type, each
+   * page a grid. Pictures of two pages for a look: out/palette-nato.png and out/palette-soviet.png.
+   */
+  static void palette(GameModule gm) {
+    final VASSAL.build.module.PieceWindow pw = gm.getComponentsOf(VASSAL.build.module.PieceWindow.class).get(0);
+    final javax.swing.JPanel holder = new javax.swing.JPanel(new java.awt.BorderLayout());
+    holder.add(pw.getComponent());
+    pw.getComponent().setVisible(true);
+    holder.setSize(480, 560);
+    final String[][] shots = {{"NATO", "Surface ships", "United Kingdom", "Destroyers", "out/palette-nato.png"},
+                              {"Soviet", "Submarines", "Nuclear (SN)", "", "out/palette-soviet.png"}};
+    for (String[] shot : shots) {
+      javax.swing.JTabbedPane tp = find(holder, javax.swing.JTabbedPane.class, new java.util.ArrayList<>()).get(0);
+      for (int k = 0; k < 4 && !shot[k].isEmpty(); k++) {
+        expect("a tab " + shot[k], tp.indexOfTab(shot[k]) >= 0, true);
+        tp.setSelectedIndex(Math.max(0, tp.indexOfTab(shot[k])));
+        if (k < 3 && !shot[k + 1].isEmpty()) tp = find(tp.getSelectedComponent(), javax.swing.JTabbedPane.class, new java.util.ArrayList<>()).get(0);
+      }
+      lay(holder);
+      lay(holder);
+      final java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(480, 560, java.awt.image.BufferedImage.TYPE_INT_RGB);
+      final java.awt.Graphics2D g = img.createGraphics();
+      holder.printAll(g);
+      g.dispose();
+      try { javax.imageio.ImageIO.write(img, "png", new java.io.File(shot[4])); } catch (java.io.IOException e) { throw new RuntimeException(e); }
+    }
   }
 }
