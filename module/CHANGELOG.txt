@@ -1,3 +1,9 @@
+v0.6.0
+- The Sequence of Play (rule 3.0) on a small card at the top left of the map: Game Turn, phase and what to do,
+  with buttons to move on and Back. The phases follow the game's level (Basic for scenarios 1 to 5, Intermediate
+  for 6 to 9, Advanced without a scenario). In the Action Phase the die decides the first player of each Action
+  Segment, and each player chooses a unit type to activate or passes, on the card or by clicking his own unit;
+  only the choices the rules allow are offered (rule 4.1). Every step is logged. This replaces the Turn button.
 v0.5.0
 - Scenarios: a new game asks for one of the rule book's scenarios 1 to 9 (Introductory 13.1 to 13.5, Intermediate
   15.1 to 15.4) or none. The scenario sets up every unit as its deployment says, and the chat lists each group

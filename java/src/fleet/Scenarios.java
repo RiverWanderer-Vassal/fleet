@@ -140,6 +140,7 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
     if (buttons != null) for (int i = 0; i < buttons.length; i++) if (buttons[i].isSelected()) pick = i;
     buttons = null;
     if (pick > 0) setUp(ALL.get(pick - 1).n);
+    else Play.reset("Advanced", 0);   // no scenario: the full Sequence of Play (rule 3.0, Advanced Game)
   }
 
   /**
@@ -155,6 +156,8 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
     if (s == null) return 0;
     final java.util.Map<String, PieceSlot> slots = new java.util.HashMap<>();
     for (PieceSlot p : gm.getAllDescendantComponentsOf(PieceSlot.class)) slots.putIfAbsent(p.getConfigureName(), p);
+    // Introductory Scenarios use the Basic Game rules, Intermediate Scenarios the Intermediate (13.0, 15.0)
+    Play.reset(s.n <= 5 ? "Basic" : "Intermediate", s.turns);
     gm.getChatter().send("* " + s.label() + ". Set-up as the rule book's deployment; NATO and Soviet groups below.");
     int count = 0;
     for (Group g : s.groups) {

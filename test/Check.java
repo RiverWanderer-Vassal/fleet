@@ -148,6 +148,138 @@ public class Check extends VassalTest {
     expect("custom code loaded from the module", custom, !"false".equals(System.getProperty("expect.custom")));
     if (custom) views(gm);
     if (custom) scenarios(gm);
+    if (custom) sequence(gm);
+  }
+
+  static Class<?> play;
+
+  static boolean act(String action, String arg) {
+    try { return (Boolean) play.getMethod("act", String.class, String.class).invoke(null, action, arg); }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  /** The chat log's text so far. */
+  static String chatText(GameModule gm) {
+    try {
+      final java.lang.reflect.Field f = VASSAL.build.module.Chatter.class.getDeclaredField("doc");
+      f.setAccessible(true);
+      final javax.swing.text.Document d = (javax.swing.text.Document) f.get(gm.getChatter());
+      return d.getText(0, d.getLength());
+    }
+    catch (Exception e) { throw new RuntimeException(e); }
+  }
+
+  /** The top left of the main map, with the Sequence of Play card, to a picture. */
+  static void picture(String file) {
+    try {
+      final int w = 900, h = 500;
+      final java.awt.Rectangle v = map.getView().getVisibleRect();
+      final java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_RGB);
+      final java.awt.Graphics2D g = img.createGraphics();
+      g.translate(-v.x, -v.y);
+      for (int i = 0; i < 3; i++) { map.paintRegion(g, new java.awt.Rectangle(v.x, v.y, w, h), map.getView()); Thread.sleep(300); }
+      g.dispose();
+      javax.imageio.ImageIO.write(img, "png", new java.io.File(file));
+    }
+    catch (Exception e) { throw new RuntimeException(e); }
+  }
+
+  static String lastLog() {
+    try { return (String) play.getField("lastLog").get(null); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  static String prop(GameModule gm, String name) { return gm.getMutableProperty(name).getPropertyValue(); }
+
+  static void rig(int roll) {
+    try {
+      final java.lang.reflect.Field f = play.getDeclaredField("rigged");
+      f.setAccessible(true);
+      ((java.util.Deque<Integer>) f.get(null)).add(roll);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  /**
+   * The Sequence of Play (rule 3.0) and the Action Segments (4.1), on Scenario 1 (Basic Game, 6 Game Turns): the
+   * phases of an AM turn, the die for the first player, unit types offered only while unused and present, passing,
+   * Back (never across a roll), the Night turn's phases, and the game's end.
+   */
+  @SuppressWarnings("unchecked")
+  static void sequence(GameModule gm) {
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      play = sc.getClassLoader().loadClass("fleet.Play");
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    expect("scenario 1 is the Basic Game", prop(gm, "Level"), "Basic");
+    expect("scenario 1 lasts", prop(gm, "Turns"), "6");
+    expect("begin", act("next", ""), true);
+    expect("Game Turn 1 (AM) starts with", prop(gm, "Phase"), "E. Strategic Air Phase");   // A, B, C: Advanced only
+    logged("phase", lastLog(), "E. Strategic Air Phase (rule 3.0 E, 7.0): Allocation Segment");
+    for (int i = 0; i < 3; i++) act("next", "");
+    expect("after the Strategic Detection Segment", prop(gm, "Phase"), "E. Strategic Air Phase");
+    act("next", "");
+    expect("then", prop(gm, "Phase"), "G. CAP Phase");
+    act("next", "");
+    expect("then", prop(gm, "Phase"), "J. Local Detection Phase");
+    rig(3);
+    act("next", "");
+    expect("then", prop(gm, "Phase"), "K. Action Phase");
+    expect("an odd roll: the Soviet player first", prop(gm, "Play").contains("|Soviet|3|"), true);
+    logged("first player", lastLog(), "1st Action Segment: the die rolls 3 (odd), Soviet goes first (4.1).");
+    expect("Soviet has no submarines: may not activate them", act("declare", "Submarine"), false);
+    expect("but may pass with them", act("pass", "Submarine"), true);
+    expect("NATO now chooses", prop(gm, "Play").endsWith("|NATO|"), true);
+    picture("out/play-card.png");
+    expect("NATO activates surface units", act("declare", "Surface"), true);
+    expect("Back undoes the choice", act("back", ""), true);
+    expect("NATO chooses again", prop(gm, "Play").endsWith("|NATO|"), true);
+    act("declare", "Surface");
+    rig(8);
+    expect("NATO done", act("done", ""), true);
+    expect("2nd Action Segment, NATO first (8 is even)", prop(gm, "Play").contains("|2|NATO|8|"), true);
+    expect("Back never goes back across a roll", act("back", ""), false);
+    expect("NATO may not choose surface twice", act("declare", "Surface"), false);
+    act("declare", "Air");
+    act("done", "");
+    expect("Soviet may not choose submarines (passed)", act("declare", "Submarine"), false);
+    act("declare", "Surface");
+    rig(0);
+    act("done", "");
+    expect("3rd Action Segment: 0 is even, NATO first", prop(gm, "Play").contains("|3|NATO|0|"), true);
+    expect("NATO's last type is submarines; it has none", act("declare", "Submarine"), false);
+    act("pass", "Submarine");
+    expect("Soviet's last type is air", act("declare", "Surface"), false);
+    act("declare", "Air");
+    act("done", "");
+    expect("after the Action Phase", prop(gm, "Phase"), "L. Local Detection Removal Phase");
+    act("next", "");
+    expect("then", prop(gm, "Phase"), "M. CAP Landing Phase");
+    act("next", "");
+    expect("Game Turn 2 (PM)", prop(gm, "GameTurn"), "2");
+    expect("a PM turn starts with", prop(gm, "Phase"), "G. CAP Phase");
+    // to the Night turn: G, J, K (three segments, both pass all), L, M
+    for (int t = 2; t <= 3; t++) {
+      act("next", ""); rig(1); act("next", "");
+      for (int seg = 0; seg < 3; seg++) {
+        for (int side = 0; side < 2; side++) {
+          for (String ty : new String[] {"Surface", "Submarine", "Air"}) { if (act("pass", ty)) break; }
+        }
+        rig(1);
+      }
+      act("next", ""); act("next", "");
+      if (t == 2) expect("Game Turn 3 (Night)", prop(gm, "GameTurn"), "3");
+    }
+    expect("a Night turn ends with", prop(gm, "Phase"), "P. Strategic Air Mission Termination Phase");   // O: not Basic
+    act("next", "");
+    expect("then", prop(gm, "Phase"), "Q. Strategic Detection Removal Phase");
+    act("next", "");
+    expect("Game Turn 4 (AM)", prop(gm, "GameTurn"), "4");
+    expect("an AM turn starts with", prop(gm, "Phase"), "E. Strategic Air Phase");
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
   }
 
   /**

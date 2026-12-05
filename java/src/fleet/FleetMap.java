@@ -60,7 +60,12 @@ public class FleetMap extends Map {
     // the buttons stay put in the window: Swing's quick scrolling would copy them across the map
     scroll.getViewport().setScrollMode(javax.swing.JViewport.SIMPLE_SCROLL_MODE);
     addDrawComponent(buttons);
+    addDrawComponent(play);
   }
+
+  /** The Sequence of Play card in the top left corner (Play). */
+  final PlayPanel play = new PlayPanel(this);
+  private Point pressAt;
 
   @Override
   public void addTo(Buildable b) {
@@ -83,18 +88,23 @@ public class FleetMap extends Map {
   @Override
   public void mouseMoved(java.awt.event.MouseEvent e) {
     buttons.hover(e.getPoint());
+    play.hover(e.getPoint());
     super.mouseMoved(e);
   }
 
   @Override
   public void mouseExited(java.awt.event.MouseEvent e) {
     buttons.hover(null);
+    play.hover(null);
     super.mouseExited(e);
   }
 
   @Override
   public void mousePressed(java.awt.event.MouseEvent e) {
-    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && buttons.press(e.getPoint())) { e.consume(); buttonPress = true; return; }
+    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && (buttons.press(e.getPoint()) || play.press(e.getPoint()))) {
+      e.consume(); buttonPress = true; return;
+    }
+    pressAt = e.getPoint();
     super.mousePressed(e);
   }
 
@@ -102,6 +112,12 @@ public class FleetMap extends Map {
   public void mouseReleased(java.awt.event.MouseEvent e) {
     if (buttonPress) { buttonPress = false; e.consume(); return; }
     super.mouseReleased(e);
+    // a click (not a drag) on one's own unit while choosing which unit type to activate: the choices there (4.1)
+    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && pressAt != null && pressAt.distance(e.getPoint()) < 5) {
+      GamePiece p = findPiece(componentToMap(e.getPoint()), VASSAL.counters.PieceFinder.PIECE_IN_STACK);
+      if (p instanceof Stack) p = ((Stack) p).topPiece();
+      if (play.pieceMenu(p, e.getPoint())) e.consume();
+    }
   }
 
   @Override

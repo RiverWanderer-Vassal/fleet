@@ -232,15 +232,22 @@ PHASES = ['A. Political Events (AM)', 'B. Weather (AM)', 'C. Reinforcement (AM)'
           'J. Local Detection', 'K. Action', 'L. Local Detection Removal', 'M. CAP Landing', 'N. Fuel (Night)',
           'O. Repair (Night)', 'P. Strategic Air Mission Termination (Night)',
           'Q. Strategic Detection Removal (Night)']
-x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
-       nexthotkey='84,585', prevhotkey='84,195', reportFormat='* <$PlayerName$> Game Turn $turn$: $level2$',
-       turnButtonHeight=22, turnFormat='Game Turn $level1$: $level2$', tooltip='Game Turn and phase (rule 3.0)')
-x.open(V.P + 'turn.CounterTurnLevel', description='Game Turn', incr=1, loop='false', loopLimit=-1,
-       property='GameTurn', start=1, turnFormat='$value$')
-x.leaf(V.P + 'turn.ListTurnLevel', configFirst='false', configList='false', description='Phase',
-       list=','.join(p.replace(',', '\\,') for p in PHASES), property='Phase', turnFormat='$value$')
-x.close()
-x.close()
+if custom:
+    # the Sequence of Play is the module's own (fleet.Play): the state in global properties, for every computer,
+    # the saved game and a bot; the map's card shows it (fleet.PlayPanel)
+    V.global_properties(x, [('Play', '', 'The Sequence of Play state (fleet.Play)'), ('GameTurn', '1', 'Game Turn'),
+                            ('Phase', '', 'Phase of the Sequence of Play'), ('Level', 'Advanced', 'Game level'),
+                            ('Turns', '0', 'Game length in Game Turns (0: none set)')])
+else:
+    x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
+           nexthotkey='84,585', prevhotkey='84,195', reportFormat='* <$PlayerName$> Game Turn $turn$: $level2$',
+           turnButtonHeight=22, turnFormat='Game Turn $level1$: $level2$', tooltip='Game Turn and phase (rule 3.0)')
+    x.open(V.P + 'turn.CounterTurnLevel', description='Game Turn', incr=1, loop='false', loopLimit=-1,
+           property='GameTurn', start=1, turnFormat='$value$')
+    x.leaf(V.P + 'turn.ListTurnLevel', configFirst='false', configList='false', description='Phase',
+           list=','.join(p.replace(',', '\\,') for p in PHASES), property='Phase', turnFormat='$value$')
+    x.close()
+    x.close()
 x.leaf('VASSAL.build.module.PrototypesContainer')
 
 V.open_map(x, MAP)
