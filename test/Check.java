@@ -141,5 +141,45 @@ public class Check extends VassalTest {
     final boolean custom = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
       .anyMatch(c -> c.getClass().getName().endsWith(".Welcome"));
     expect("custom code loaded from the module", custom, !"false".equals(System.getProperty("expect.custom")));
+    if (custom) views(gm);
+  }
+
+  /**
+   * The three views of the main map (Mark, 2026-12-05: "the board rendering and controls like in CCN-ue and now
+   * waterloo 200"): in each, a counter is found where it is drawn, a board point maps back to itself, and the map
+   * draws. Pictures of each view go to out/view-N.png for a look.
+   */
+  static void views(GameModule gm) {
+    expect("main map is the custom map", map.getClass().getName(), "fleet.FleetMap");
+    expect("the view preference", gm.getPrefs().getOption("Fleet_View") != null, true);
+    place(gm, "CG TALLN", hex(2106));
+    place(gm, "CG FRNZE", hex(2106));
+    final GamePiece p = place(gm, "CG NKLYV", hex(2106));   // the top of a pile of three
+    expect("a pile of three", p.getParent() != null && p.getParent().getPieceCount() == 3, true);
+    final String[] views = {"Flat", "Standing, perspective", "Standing, isometric"};
+    for (int v = 0; v < views.length; v++) {
+      gm.getPrefs().setValue("Fleet_View", views[v]);
+      final Point at = map.mapToComponent(hex(2106));
+      final Point back = map.componentToMap(new Point(at.x + 40, at.y + 40));   // off the counter: the board
+      final Point want = new Point(hex(2106).x + (int) Math.round(40 / map.getZoom()),
+                                   hex(2106).y + (int) Math.round(40 / map.getZoom()));
+      expect(views[v] + ": a board point comes back", v == 0 ? back.distance(want) <= 2 : back.distance(hex(2106)) < 400, true);
+      final GamePiece under = map.findPiece(map.componentToMap(new Point(at.x, at.y - 4)), VASSAL.counters.PieceFinder.PIECE_IN_STACK);
+      expect(views[v] + ": the top counter is found where it is drawn", under == p, true);
+      final java.awt.Dimension d = map.getView().getPreferredSize();
+      expect(views[v] + ": the map has a size", d.width > 100 && d.height > 100, true);
+      try {
+        final int w = 900, h = 700;
+        final java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        final java.awt.Graphics2D g = img.createGraphics();
+        final java.awt.Rectangle r = new java.awt.Rectangle(Math.max(0, at.x - w / 2), Math.max(0, at.y - h / 2), w, h);
+        g.translate(-r.x, -r.y);
+        for (int i = 0; i < 3; i++) { map.paintRegion(g, r, map.getView()); Thread.sleep(300); }
+        g.dispose();
+        javax.imageio.ImageIO.write(img, "png", new java.io.File("out/view-" + v + ".png"));
+      }
+      catch (Exception e) { throw new RuntimeException(e); }
+    }
+    gm.getPrefs().setValue("Fleet_View", views[0]);
   }
 }

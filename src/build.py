@@ -166,7 +166,7 @@ def plain_board(x, name, images, size):
 
 
 
-def furniture(x, zoom_start=4, hexes=True):
+def furniture(x, zoom_start=4, hexes=True, main=False):
     """The map's standard parts and toolbar buttons (Mark, 2026-12-04: the standard buttons where they apply,
     no zoom buttons). Zoom stays on the keys (Ctrl+= and Ctrl+-) and the mouse wheel: a Zoomer whose buttons have
     no text and no icon, which Vassal hides."""
@@ -175,8 +175,9 @@ def furniture(x, zoom_start=4, hexes=True):
     for cls in ('ForwardToKeyBuffer', 'Scroller', 'ForwardToChatter', 'MenuDisplayer', 'MapCenterer',
                 'StackExpander', 'PieceMover', 'KeyBufferer', 'SelectionHighlighters'):
         x.leaf(V.MAPP + cls)
-    x.leaf(V.MAPP + 'HighlightLastMoved', color='255,200,0', enabled='true', thickness=3)
-    x.leaf(V.MAPP + 'Zoomer', inButtonText='', inIconName='', inTooltip='Zoom in', outButtonText='', outIconName='',
+    own = custom and main   # the main map's own classes: FleetMap draws the three views (fleet.LastMoved, fleet.ZoomKeys)
+    x.leaf(f'{PKG}.LastMoved' if own else V.MAPP + 'HighlightLastMoved', color='255,200,0', enabled='true', thickness=3)
+    x.leaf(f'{PKG}.ZoomKeys' if own else V.MAPP + 'Zoomer', inButtonText='', inIconName='', inTooltip='Zoom in', outButtonText='', outIconName='',
            outTooltip='Zoom out', pickButtonText='', pickIconName='', pickTooltip='Select Zoom', zoomInKey='61,130',
            zoomLevels='0.2,0.25,0.35,0.5,0.7,1.0,1.4', zoomOutKey='45,130', zoomPickKey='61,195',
            zoomStart=zoom_start)
@@ -243,9 +244,13 @@ x.close()
 x.leaf('VASSAL.build.module.PrototypesContainer')
 
 V.open_map(x, MAP)
+if custom:
+    # the main map draws the Flat and the two Standing views and has its own buttons (fleet.FleetMap, a Vassal Map)
+    x.lines[-1] = x.lines[-1].replace('<VASSAL.build.module.Map ', f'<{PKG}.FleetMap ', 1)
+    x.stack[-1] = f'{PKG}.FleetMap'
 main_board(x)
-furniture(x)
-x.close('VASSAL.build.module.Map')
+furniture(x, main=True)
+x.close(f'{PKG}.FleetMap' if custom else 'VASSAL.build.module.Map')
 
 for side, (title, image, size) in L.SAD.items():
     V.open_map(x, title, button=f'{side} Strategic Air', icon='icon_air.png', launch='true')
