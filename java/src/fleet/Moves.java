@@ -282,8 +282,19 @@ public final class Moves {
     final Terrain.Mover mover = mover(go);
     final boolean mayFull = Play.SUBMARINE.equals(what) && !st.full && !"pack".equals(startKind);
     final java.util.Map<Integer, Integer> reach = Terrain.reach(start, st.left + (mayFull ? 1 : 0), mover);
-    final Integer d = reach.get(to);
-    if (d == null) return refuse("Not there: " + Terrain.whyNot(start, to, st.left, mover));
+    final Integer any = reach.get(to);
+    if (any == null) return refuse("Not there: " + Terrain.whyNot(start, to, st.left, mover));
+    int d = any;
+    // within the enemy's Detection Zones the unit moves one hex at a time, so that each step is checked (9.2; Mark)
+    final Detection watch = Play.AIR.equals(what) ? null : new Detection(ps.active, what);
+    if (watch != null && d > 1) {
+      final Integer clear = Terrain.reach(start, st.left + (mayFull ? 1 : 0), mover, watch::detects).get(to);
+      if (clear == null) {
+        return refuse("On the way there it would be detected (9.2): within enemy Detection Zones move it one hex at a"
+                      + " time, clicking each hex in turn, so that every step is checked");
+      }
+      d = clear;
+    }
     boolean fullNow = false;
     if (d > st.left) { fullNow = true; st.full = true; st.left += 1; }
     // where the move ends
@@ -323,9 +334,34 @@ public final class Moves {
       log.add(("fiord".equals(Terrain.kind(to)) ? "Entering a fiord" : "Entering pack ice") + " ends the move (5.2, 5.3).");
       st.left = 0;
     }
+    // Detection markers go with their units (9.2), and a step within the enemy's Detection Zones may detect them
+    if (!Play.AIR.equals(what)) carryMarkers(go.get(0), start, to, map, tail, log);
     if (fullNow) {
       log.add(names + " moves at full speed, one hex more than its Movement Allowance: a Strategic Detection marker goes on it (5.3).");
       tail.append(detect(go.get(0)));
+    }
+    if (watch != null && d == 1) {
+      if (Play.SURFACE.equals(what) && Terrain.detectCoast(to) && "Soviet".equals(side)) {
+        final boolean had = strategic(go.get(0));
+        log.add(names + " enters a coastal hex of " + (Terrain.data().norway.contains(to) ? "Norway" : "Great Britain")
+                + (had ? " (it already has a Strategic Detection marker; 9.2)."
+                       : ": it is detected, and a Strategic Detection marker goes on it (9.2)."));
+        tail.append(mark(go.get(0), true));
+      }
+      final int by = watch.by(start, to);
+      if (by >= 0 && Play.SURFACE.equals(what)) {
+        final boolean had = marked(go.get(0));
+        log.add(names + " moves directly from one hex of the Detection Zone of " + other(side) + " units in "
+                + Terrain.place(map, by) + " to another" + (had ? " (it already has a Detection marker; 9.2)."
+                                                               : ": it is detected, and a Local Detection marker goes on it (9.2)."));
+        tail.append(mark(go.get(0), false));
+      }
+      else if (by >= 0) {
+        log.add(names + " moves directly from one hex of the Limited Detection Zone of " + other(side) + " units in "
+                + Terrain.place(map, by) + " to another: if those units have a combined ASW value of 6 or more, it is"
+                + " detected and a Local Detection marker goes on it (9.2). Check the counters: the module does not read"
+                + " ASW values yet.");
+      }
     }
     if (!stayed.isEmpty()) {
       log.add(String.join(", ", stayed) + " stay" + (stayed.size() == 1 ? "s" : "") + " where "
@@ -357,22 +393,121 @@ public final class Moves {
   }
 
   /** A Strategic Detection marker on the submarine (5.3): its side's Detection marker, Strategic face up (9.2). */
-  static Command detect(GamePiece sub) {
+  static Command detect(GamePiece sub) { return mark(sub, true); }
+
+  static final KeyStroke FLIP = KeyStroke.getKeyStroke(KeyEvent.VK_F, InputEvent.CTRL_DOWN_MASK);
+
+  /** The Detection markers of this side in this hex (9.2: a marker is the side's of the unit it is on). */
+  static List<GamePiece> markersIn(int hex, String side) {
+    final List<GamePiece> out = new ArrayList<>();
+    for (GamePiece q : leaves(main())) {
+      if ("Detect".equals(name(q)) && side.equals(side(q)) && Terrain.hexAt(q.getPosition()) == hex) out.add(q);
+    }
+    return out;
+  }
+
+  static boolean marked(GamePiece unit) { return !markersIn(Terrain.hexAt(unit.getPosition()), side(unit)).isEmpty(); }
+
+  static boolean strategic(GamePiece unit) {
+    for (GamePiece q : markersIn(Terrain.hexAt(unit.getPosition()), side(unit))) if (reversed(q)) return true;
+    return false;
+  }
+
+  /**
+   * A Detection marker on the unit: a Local one (front), or a Strategic one (reverse). A unit has one marker at most;
+   * a Local marker becomes Strategic when the unit is detected strategically, and is otherwise not detected again (9.2).
+   */
+  static Command mark(GamePiece unit, boolean strategic) {
     final Map map = main();
-    final KeyStroke flip = KeyStroke.getKeyStroke(KeyEvent.VK_F, InputEvent.CTRL_DOWN_MASK);
-    for (GamePiece q : leaves(map)) {
-      if ("Detect".equals(name(q)) && q.getPosition().equals(sub.getPosition())) {
-        return reversed(q) ? new NullCommand() : q.keyEvent(flip);   // already Strategic: no further effect (5.3)
-      }
+    final List<GamePiece> had = markersIn(Terrain.hexAt(unit.getPosition()), side(unit));
+    if (!had.isEmpty()) {
+      final GamePiece q = had.get(0);
+      return strategic && !reversed(q) ? q.keyEvent(FLIP) : new NullCommand();
     }
     for (PieceSlot s : GameModule.getGameModule().getAllDescendantComponentsOf(PieceSlot.class)) {
-      if ("Detect".equals(s.getConfigureName()) && side(sub).equals(String.valueOf(s.getPiece().getProperty("Side")))) {
+      if ("Detect".equals(s.getConfigureName()) && side(unit).equals(String.valueOf(s.getPiece().getProperty("Side")))) {
         final GamePiece m = PieceCloner.getInstance().clonePiece(s.getPiece());
-        final Command c = map.placeOrMerge(m, sub.getPosition());
-        return c.append(m.keyEvent(flip));
+        final Command c = map.placeOrMerge(m, unit.getPosition());
+        return strategic ? c.append(m.keyEvent(FLIP)) : c;
       }
     }
     return new NullCommand();
+  }
+
+  /**
+   * After a ship or submarine moved from hex `from` to hex `to`: its side's Detection marker left in `from` goes with
+   * it (9.2). Surface units are detected by hex (9.3): if surface units of the side stay behind, both groups stay
+   * detected and the moving one takes a marker of the same face. A submarine takes the marker only if no unit of its
+   * side is left behind; otherwise whose marker it is cannot be told, and the log asks the player.
+   */
+  static void carryMarkers(GamePiece unit, int from, int to, Map map, Command tail, List<String> log) {
+    if (from == to) return;
+    final String side = side(unit);
+    final List<GamePiece> left = markersIn(from, side);
+    if (left.isEmpty() || marked(unit)) return;
+    final GamePiece m = left.get(0);
+    final Point at = unit.getPosition();
+    boolean others = false, surfaceLeft = false;
+    for (GamePiece q : unitsIn(from)) {
+      if (!side.equals(side(q))) continue;
+      others = true;
+      if (Play.SURFACE.equals(what(q))) surfaceLeft = true;
+    }
+    final String face = reversed(m) ? "Strategic" : "Local";
+    if (Play.SURFACE.equals(what(unit))) {
+      if (!surfaceLeft) {
+        tail.append(map.placeOrMerge(m, at));
+        log.add("Its " + face + " Detection marker goes with it (9.2).");
+      }
+      else {
+        final Command c = mark(unit, reversed(m));
+        tail.append(c);
+        log.add("The surface units it left were detected with it: both keep a " + face + " Detection marker (9.3).");
+      }
+    }
+    else if (!others) {
+      tail.append(map.placeOrMerge(m, at));
+      log.add("Its " + face + " Detection marker goes with it (9.2).");
+    }
+    else {
+      log.add("If the Detection marker left behind is this submarine's, move it with the submarine (9.2, 9.3).");
+    }
+  }
+
+  static String other(String side) { return Play.other(side); }
+
+  /**
+   * The enemy's Detection Zones for a unit of this side and kind (9.1): Limited, the hex and the six round it, for
+   * every enemy surface unit and submarine; Extended, the next twelve, for enemy surface units only. A surface unit is
+   * detected by either kind of zone; a submarine only by Limited Detection Zones (and the ASW value of 6, which is
+   * checked by the players for now).
+   */
+  static final class Detection {
+    final java.util.Map<Integer, Integer> zones = new HashMap<>();   // enemy hex -> the reach of its zone
+    final boolean sovietSurface;
+
+    Detection(String side, String what) {
+      sovietSurface = "Soviet".equals(side) && Play.SURFACE.equals(what);
+      for (GamePiece q : leaves(main())) {
+        final String w = what(q);
+        if (side.equals(side(q)) || w == null || Play.AIR.equals(w)) continue;
+        final int h = Terrain.hexAt(q.getPosition());
+        if (!Terrain.onMap(h)) continue;
+        final int r = Play.SURFACE.equals(w) && Play.SURFACE.equals(what) ? 2 : 1;
+        zones.merge(h, r, Math::max);
+      }
+    }
+
+    /** The hex of enemy units whose zone holds both hexes (a step from one to the other detects), or -1. */
+    int by(int a, int b) {
+      for (java.util.Map.Entry<Integer, Integer> e : zones.entrySet()) {
+        if (Terrain.distance(e.getKey(), a) <= e.getValue() && Terrain.distance(e.getKey(), b) <= e.getValue()) return e.getKey();
+      }
+      return -1;
+    }
+
+    /** A step from a to b that detects the unit (a zone, or for a Soviet surface unit the British or Norwegian coast). */
+    boolean detects(int a, int b) { return by(a, b) >= 0 || (sovietSurface && Terrain.detectCoast(b)); }
   }
 
   /** A refused move: the reason on the card and in this player's chat (the caller undoes the move). */
@@ -433,11 +568,26 @@ public final class Moves {
       if (Play.SUBMARINE.equals(ps.type) && "pack".equals(startKind)) left = Math.min(ma, 1);
     }
     final boolean mayFull = Play.SUBMARINE.equals(ps.type) && !full && !"pack".equals(startKind);
-    final java.util.Map<Integer, Integer> r = Terrain.reach(start, left + (mayFull ? 1 : 0), mover(go));
+    final Terrain.Mover mover = mover(go);
+    final Detection watch = Play.AIR.equals(ps.type) ? null : new Detection(ps.active, ps.type);
+    final java.util.Map<Integer, Integer> r = Terrain.reach(start, left + (mayFull ? 1 : 0), mover,
+                                                            watch == null ? null : watch::detects);
+    // the next hexes where a step detects the unit: lit in their own colour, one hex at a time (9.2)
+    if (watch != null && left + (mayFull ? 1 : 0) > 0) {
+      for (int n : Terrain.neighbours(start)) {
+        if (n >= 0 && !r.containsKey(n) && mover.barrier(start, n) == null) r.put(n, -1);
+      }
+    }
     final java.util.Map<Integer, Integer> out = new HashMap<>();
     for (java.util.Map.Entry<Integer, Integer> e : r.entrySet()) {
       final int h = e.getKey();
       if (h == start) continue;
+      if (e.getValue() < 0) {
+        boolean enemy = Terrain.enemyBase(h, ps.active);
+        for (GamePiece q : unitsIn(h)) if (!ps.active.equals(side(q))) enemy = true;
+        if (!enemy) out.put(h, left >= 1 ? 3 : 4);   // 3: one hex, detected there; 4: the same, only at full speed
+        continue;
+      }
       if (Play.AIR.equals(ps.type)) { if (Terrain.friendlyAirfield(h, ps.active)) out.put(h, e.getValue() > left ? 2 : 1); continue; }
       boolean enemy = Terrain.enemyBase(h, ps.active);
       for (GamePiece q : unitsIn(h)) if (!ps.active.equals(side(q))) enemy = true;
@@ -471,12 +621,26 @@ public final class Moves {
   /** For the tests and a bot: drags these pieces to the centre of the hex with this printed number (as a player). */
   public static boolean drag(List<GamePiece> pieces, int printed) {
     final int c = printed / 100, r = printed % 100 + (printed / 100 % 2 == 1 ? 0 : 1);
+    return moveTo(pieces, Terrain.key(c, r));
+  }
+
+  /** May this unit be moved now by this computer (the active side's, of the declared type, not yet activated)? */
+  static boolean movable(GamePiece p) {
+    if (p == null || !acting()) return false;
+    if (p instanceof Stack) p = ((Stack) p).topPiece();
+    if (p == null) return false;
+    final Play.State ps = Play.state();
+    return ps.active.equals(side(p)) && ps.type.equals(what(p)) && Play.may(ps.active) && !State.now().done.contains(p.getId());
+  }
+
+  /** Moves these pieces to the centre of this hex (key), as a drag would: the clicked move (FleetMap), the tests, a bot. */
+  static boolean moveTo(List<GamePiece> pieces, int hex) {
     final Map m = main();
     VASSAL.counters.DragBuffer.getBuffer().clear();
     for (GamePiece p : pieces) VASSAL.counters.DragBuffer.getBuffer().add(p);
     lastRefusal = "";
     for (VASSAL.build.module.map.PieceMover pm : m.getComponentsOf(VASSAL.build.module.map.PieceMover.class)) {
-      final Command cmd = pm.movePieces(m, Terrain.centre(Terrain.key(c, r)));
+      final Command cmd = pm.movePieces(m, Terrain.centre(hex));
       if (cmd != null && !cmd.isNull()) GameModule.getGameModule().sendAndLog(cmd);
       break;
     }

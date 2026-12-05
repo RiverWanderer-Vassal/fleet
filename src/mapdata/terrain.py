@@ -48,6 +48,22 @@ BASES_FRENCH = {'4342': ('port', 'NATO', 'Devonport'), '4440': ('port', 'NATO', 
                 '4744': ('airfield', 'NATO', 'Lann-Bihoue')}
 
 
+_PICTURES = {}
+
+
+def picture(path):
+    """The map picture with every colour within a few steps of one of the map's own colours set to it: the French map's
+    picture has its colours a little off the base map's (its sea is 173,243,255), which left its sea hexes read as land."""
+    if path not in _PICTURES:
+        import numpy as np
+        a = np.asarray(Image.open(path).convert('RGB')).astype(np.int16)
+        for col in (SEA, WHITE, PURPLE, RIDGE, GREY, *LAND, (0, 0, 0)):
+            near = np.abs(a - np.array(col, dtype=np.int16)).sum(axis=2) <= 8
+            a[near] = col
+        _PICTURES[path] = Image.fromarray(a.astype(np.uint8), 'RGB')
+    return _PICTURES[path]
+
+
 def classify(px, c, r):
     x, y = L.hex_centre(c, r)
     n = sea = white = purple = ridge = land = grey = 0
@@ -109,7 +125,7 @@ def land_side(px, a, b):
 
 
 def run(path, zones):
-    px = Image.open(path).convert('RGB').load()
+    px = picture(path).load()
     hexes = {h: classify(px, *h) for h in sorted(zones)}
     walls = set()
     for a in hexes:
@@ -136,9 +152,61 @@ def norway(px, hexes):
     return out
 
 
+# 9.2: a Soviet surface unit entering a coastal hex of Great Britain or Norway is detected (Strategic), "not counting
+# hexes composed entirely of islands" (nor Spitsbergen). Found as the coast and fiord hexes holding land joined to the
+# mainland (a flood fill over every colour but water, from a land hex of Scotland, of Norway and, on the French map, of
+# England), checked by eye on the map picture. Lewis (3334) is joined to Scotland only by its airfield's label, so it
+# is left out by hand; Northern Ireland is in the United Kingdom but not Great Britain, and is not joined by land.
+GB_SEEDS, NORWAY_SEEDS = ('3634', '4136'), ('3718',)
+ISLANDS_JOINED_BY_LABELS = {'3334'}
+
+
+def mainland_coast(path, hexes, seeds):
+    from collections import deque
+    im = picture(path)
+    w, h = im.size
+    px = im.load()
+    def near(p, cols):   # the French map's picture has its colours a few steps off the base map's
+        return any(abs(p[0] - q[0]) + abs(p[1] - q[1]) + abs(p[2] - q[2]) <= 8 for q in cols)
+    waters = (SEA, PURPLE, WHITE, GREY, RIDGE)
+    cache = {}
+
+    def wet(p):
+        if p not in cache:
+            cache[p] = near(p, waters)
+        return cache[p]
+    seen = bytearray(w * h)
+    q = deque()
+    for n in seeds:
+        c, r = L.printed_hex(n)
+        if (c, r) not in hexes or hexes[(c, r)]['t'] != 'land':
+            continue
+        cx, cy = (int(v) for v in L.hex_centre(c, r))
+        for x, y in ((cx + dx, cy + dy) for dx in range(-30, 31, 3) for dy in range(-30, 31, 3)):
+            if near(px[x, y], ((255, 207, 127),)) and not seen[y * w + x]:
+                seen[y * w + x] = 1
+                q.append((x, y))
+    while q:
+        x, y = q.popleft()
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx < w and 0 <= ny < h and not seen[ny * w + nx] and not wet(px[nx, ny]):
+                seen[ny * w + nx] = 1
+                q.append((nx, ny))
+    tan = (255, 207, 127)
+    out = set()
+    for (c, r), v in hexes.items():
+        if v['t'] not in ('coast', 'fiord') or L.hex_number(c, r) in ISLANDS_JOINED_BY_LABELS:
+            continue
+        x, y = L.hex_centre(c, r)
+        if any(near(px[int(x + dx), int(y + dy)], (tan,)) and seen[int(y + dy) * w + int(x + dx)]
+               for dx in range(-50, 51, 2) for dy in range(-46, 47, 2) if abs(dx) * 0.5 + abs(dy) * 0.866 <= 46):
+            out.add((c, r))
+    return out
+
+
 def dataset(path, zones, bases):
     hexes, walls = run(path, zones)
-    px = Image.open(path).convert('RGB').load()
+    px = picture(path).load()
     out = {'hexes': {f'{h[0]},{h[1]}': v for h, v in hexes.items()},
            'walls': sorted(f'{a[0]},{a[1]}|{b[0]},{b[1]}' for a, b in walls), 'bases': {}}
     for n, (kind, side, name) in bases.items():
@@ -146,6 +214,10 @@ def dataset(path, zones, bases):
         out['bases'][f'{c},{r}'] = {'kind': kind, 'side': side, 'name': name}
     out['norway'] = sorted(f'{c},{r}' for c, r in norway(px, hexes)
                            if out['bases'].get(f'{c},{r}', {}).get('side') != 'Soviet')
+    norway_all = set(out['norway'])
+    britain = mainland_coast(path, hexes, GB_SEEDS)
+    norway_main = {h for h in mainland_coast(path, hexes, NORWAY_SEEDS) if f'{h[0]},{h[1]}' in norway_all}
+    out['detect_coast'] = sorted(f'{c},{r}' for c, r in britain | norway_main)
     print(path, len(out['hexes']), 'hexes', len(out['walls']), 'land hexsides', len(out['bases']), 'bases',
           len(out['norway']), 'Norwegian coastal hexes')
     return out
@@ -154,6 +226,13 @@ def dataset(path, zones, bases):
 def main(base_map, french_map):
     out = dataset(base_map, L.ZONES, BASES)
     out['french'] = dataset(french_map, L.ZONES_FRENCH, {**BASES, **BASES_FRENCH})
+    # On the French map the land of Ireland and France and the zone borders join Great Britain to every other coast, so
+    # its British coast is the base map's, and on the expansion's new hexes, those east of Ireland (England and Wales).
+    fr = out['french']
+    new = {tuple(map(int, k.split(','))) for k in fr['hexes']} - {tuple(map(int, k.split(','))) for k in out['hexes']}
+    found = {tuple(map(int, k.split(','))) for k in fr['detect_coast']}
+    fr['detect_coast'] = sorted(set(out['detect_coast']) | {f'{c},{r}' for c, r in found & new if c >= 40})
+    print('French map: Great Britain and Norway coast', sorted(L.hex_number(*map(int, k.split(','))) for k in fr['detect_coast']))
     json.dump(out, open(os.path.join(os.path.dirname(HERE), 'terrain.json'), 'w'), separators=(',', ':'), sort_keys=True)
 
 

@@ -79,7 +79,9 @@ final class PlayPanel implements Drawable {
 
   /** The last move refused, and why (Moves), under the card's text. */
   private static List<String> refusal(FontMetrics fm) {
-    return Moves.lastRefusal.isEmpty() ? new ArrayList<>() : wrap("Not allowed: " + Moves.lastRefusal, fm, WIDTH - 2 * PAD);
+    final List<String> out = new ArrayList<>(wrap(Play.waitingFor(), fm, WIDTH - 2 * PAD));
+    if (!Moves.lastRefusal.isEmpty()) out.addAll(wrap("Not allowed: " + Moves.lastRefusal, fm, WIDTH - 2 * PAD));
+    return out;
   }
 
   @Override public boolean drawAboveCounters() { return true; }

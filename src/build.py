@@ -335,7 +335,8 @@ with open(os.path.join(WORK, 'scenarios.txt'), 'w', encoding='utf-8') as f:
 # the movement data (fleet.Terrain): each hex's terrain, the all-land hexsides, the bases and the Norwegian coastal
 # hexes, for the base map and the French map (src/terrain.json, made by src/mapdata/terrain.py from the map pictures);
 # each unit's Movement Allowance, front and reverse (src/movement.json, read from the counters); and the Task Force
-# Display boxes. Lines: MAP base|french / H c r terrain flags / W c r c r / B c r kind side name / N c r /
+# Display boxes; and the mainland coasts of Great Britain and Norway (9.2). Lines: MAP base|french / H c r terrain
+# flags / W c r c r / B c r kind side name / N c r / D c r /
 # U name front back / T side n c r
 with open(os.path.join(ROOT, 'src', 'terrain.json')) as f:
     TERRAIN = json.load(f)
@@ -352,6 +353,8 @@ for key, data in (('base', TERRAIN), ('french', TERRAIN['french'])):
         mv.append('\t'.join(['B', *h.split(','), b['kind'], b['side'], b['name']]))
     for h in data['norway']:
         mv.append('\t'.join(['N', *h.split(',')]))
+    for h in data['detect_coast']:
+        mv.append('\t'.join(['D', *h.split(',')]))
 for name, v in sorted(MA.items()):
     mv.append('\t'.join(['U', name, str(v[0]), str(v[1]) if len(v) > 1 else '-']))
 for (c, r), n in sorted(L.DISPLAYS.items()):

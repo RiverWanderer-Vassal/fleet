@@ -64,10 +64,14 @@ public class FleetMap extends Map {
     addDrawComponent(reachLayer);
   }
 
-  /** The hexes the units being moved may reach (Moves.reachFor): 1 within the allowance, 2 only at full speed. */
+  /**
+   * The hexes the units being moved may reach (Moves.reachFor): 1 within the allowance, 2 only at full speed; 3 the
+   * next hex, where the step detects the unit (9.2), 4 the same only at full speed.
+   */
   java.util.Map<Integer, Integer> reach = new java.util.HashMap<>();
   static final Color REACH = new Color(40, 160, 70, 70), REACH_FULL = new Color(230, 160, 30, 70),
-                     REACH_EDGE = new Color(20, 110, 40, 160);
+                     REACH_DETECT = new Color(200, 40, 60, 80), REACH_EDGE = new Color(20, 110, 40, 160),
+                     REACH_DETECT_EDGE = new Color(150, 20, 40, 190);
 
   /** Lights the hexes in reach, under the counters, in every view. */
   private final VASSAL.build.module.map.Drawable reachLayer = new VASSAL.build.module.map.Drawable() {
@@ -89,9 +93,12 @@ public class FleetMap extends Map {
             if (i == 0) hex.moveTo(d.x, d.y); else hex.lineTo(d.x, d.y);
           }
           hex.closePath();
-          g.setColor(e.getValue() == 2 ? REACH_FULL : REACH);
+          final int v = e.getValue();
+          g.setColor(v == 2 || v == 4 ? REACH_FULL : REACH);
+          if (v >= 3) g.setColor(REACH_DETECT);
           g.fill(hex);
-          g.setColor(REACH_EDGE);
+          g.setColor(v >= 3 ? REACH_DETECT_EDGE : REACH_EDGE);
+          if (v == 4) { g.setColor(REACH_FULL.darker()); }
           g.draw(hex);
         }
       }
@@ -139,6 +146,23 @@ public class FleetMap extends Map {
   public void mousePressed(java.awt.event.MouseEvent e) {
     if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && (buttons.press(e.getPoint()) || play.press(e.getPoint()))) {
       e.consume(); buttonPress = true; return;
+    }
+    // click to move: with units selected, a click on a lit hex moves them there (one hex at a time where the step is
+    // detected, 9.2); a click on another unit that may move selects it instead
+    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && !reach.isEmpty() && !e.isShiftDown() && !e.isControlDown()
+        && !e.isMetaDown() && !e.isAltDown()) {
+      final Point mp = componentToMap(e.getPoint());
+      final int h = Terrain.hexAt(mp);
+      final GamePiece under = findPiece(mp, VASSAL.counters.PieceFinder.PIECE_IN_STACK);
+      if (reach.containsKey(h) && !Moves.movable(under)) {
+        final java.util.List<GamePiece> sel = new java.util.ArrayList<>(VASSAL.counters.KeyBuffer.getBuffer().asList());
+        Moves.moveTo(sel, h);
+        reach = Moves.reachFor(VASSAL.counters.KeyBuffer.getBuffer().asList());
+        repaint();
+        e.consume();
+        buttonPress = true;   // its release is this click's too
+        return;
+      }
     }
     pressAt = e.getPoint();
     super.mousePressed(e);

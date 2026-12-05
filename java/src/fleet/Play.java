@@ -182,12 +182,39 @@ public final class Play {
     return s == null ? "" : s;
   }
 
-  /** May this computer make the choice that is up to this side? (Solitaire: both sides; observers: none.) */
+  /**
+   * May this computer make the choice that is up to this side? Its own side, and a side no other player holds (one
+   * player taking a side and playing both, as Mark found when the card hid NATO's choices from the Soviet player
+   * alone at his computer); Solitaire or no side taken: both sides; observers: none.
+   */
   static boolean may(String side) {
     final String me = mySide();
     if ("Solitaire".equals(me) || me.isEmpty()) return true;          // solitaire, or no side taken: both sides
     if (!"NATO".equals(me) && !"Soviet".equals(me)) return false;    // an observer
-    return side.isEmpty() || side.equals(me);
+    return side.isEmpty() || side.equals(me) || heldBy(side) == null;
+  }
+
+  /** The name of another player who holds this side, or null if none does. */
+  static String heldBy(String side) {
+    final GameModule gm = GameModule.getGameModule();
+    if (gm == null) return null;
+    final String id = GameModule.getUserId();
+    for (PlayerRoster r : gm.getComponentsOf(PlayerRoster.class)) {
+      for (PlayerRoster.PlayerInfo p : r.getPlayers()) {
+        if (side.equals(p.getSide()) && (id == null || !id.equals(p.playerId))) return p.playerName;
+      }
+    }
+    return null;
+  }
+
+  /** Who the card waits for, when this computer may not make the choice now; empty otherwise. */
+  static String waitingFor() {
+    final List<Choice> cs = choices();
+    if (cs.isEmpty()) return "";
+    for (Choice c : cs) if (may(c.side)) return "";
+    final String side = cs.get(0).side;
+    final String who = heldBy(side);
+    return "Waiting for " + side + (who == null ? "" : " (" + who + ")") + ".";
   }
 
   static String other(String side) { return "NATO".equals(side) ? "Soviet" : "NATO"; }

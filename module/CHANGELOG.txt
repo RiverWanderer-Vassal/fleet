@@ -1,3 +1,15 @@
+v0.7.2
+- The Sequence of Play card offers a side's choices to any player when no other player holds that side: a player
+  who took one side at his computer was left with only Back when it was the other side's turn. When another player
+  holds that side, the card says who it waits for.
+- Click to move: click a unit, then click a lit hex. Within the enemy's Detection Zones (9.1: two hexes round
+  enemy ships, one round enemy submarines) units move one hex at a time: a drag or click that would pass from one
+  hex of an enemy zone to another is refused, and the next hexes where a step is detected are lit red. A step from
+  one hex of an enemy unit's zone to another puts a Local Detection marker on a ship (9.2); for a submarine the
+  chat asks the players to check the enemy's combined ASW value (6 or more), which the module does not read yet.
+  A Soviet ship entering a coastal hex of Great Britain or Norway gets a Strategic Detection marker (9.2).
+- Detection markers go with their units (9.2, 9.3).
+- Fixed: on the map with the Biscay Zone most sea hexes were taken for land, so ships could not move there.
 v0.7.1
 - Fort Austin (UK AM FAUST) moves 2, as printed on its counter (Mark: respect the counter values). Fort Grange
   (FGRGE) keeps 3 (2 damaged): the 2nd Fleet rule book's own picture of that counter (page 4) prints 3.
