@@ -1,3 +1,10 @@
+v0.5.0
+- Scenarios: a new game asks for one of the rule book's scenarios 1 to 9 (Introductory 13.1 to 13.5, Intermediate
+  15.1 to 15.4) or none. The scenario sets up every unit as its deployment says, and the chat lists each group
+  with its rule; where the rule leaves the hex to the player, an open sea hex that keeps the rule is chosen.
+- 15 counters that were missing from the palette, the first of each list in the 2nd Fleet v2.0b set: AA AUSTN,
+  AA KRSKY, SB UKRNA, SN NPNWS, NO SS KYA, NO PC PCS1, NO INT F-16, ATK B1, AEW HELIX, both TF 1 markers, both
+  Commando markers, Armistice and Mine.
 v0.4.0
 - The map's views, as in the Commands & Colors UE modules and Waterloo 200: Flat, Standing (perspective) and
   Standing (isometric). In the standing views the map is tilted away from you and the counters lie on it as on a

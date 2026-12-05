@@ -14,10 +14,13 @@ public class Check extends VassalTest {
 
   public static void main(String[] a) { VassalTest.main(a, Check::run); }
 
-  /** The centre of the hex with the rule book's number CCRR (layout.hex_centre). */
+  /**
+   * The centre of the hex with the rule book's number CCRR (layout.printed_hex, hex_centre): the map prints even
+   * columns half a hex lower than odd ones (Kilpyavr 3806, Reykjavik 1830, Rosyth 3834).
+   */
   static Point hex(int number) {
     final int c = number / 100, r = number % 100;
-    return new Point(64 + c * 96, (int) Math.round(r * 109 + (c % 2 == 1 ? 54.5 : 0)));
+    return new Point(64 + c * 96, (int) Math.round(c % 2 == 1 ? r * 109 + 54.5 : (r + 1) * 109));
   }
 
   static GamePiece slot(GameModule gm, String name) {
@@ -50,7 +53,9 @@ public class Check extends VassalTest {
   }
 
   static void run(GameModule gm) {
-    expect("counters in the palette", gm.getAllDescendantComponentsOf(PieceSlot.class).size(), 353);
+    expect("counters in the palette", gm.getAllDescendantComponentsOf(PieceSlot.class).size(), 368);
+    // the printed hex numbers: an even column's hexes lie half a hex below an odd column's (Kilpyavr's airfield)
+    expect("hex 3806 (Kilpyavr) is where the map prints it", hex(3806), new Point(3712, 763));
     pick(gm, false);
     expect("map is empty at the start", all().size(), 0);
 
@@ -75,7 +80,7 @@ public class Check extends VassalTest {
     expect("base map: the Bay of Biscay is margin", map.locationName(hex(4046)), "the map margin");
 
     // the grid matches the printed hexes: a hex centre snaps to itself, in an even and an odd column
-    for (int h : new int[] {2106, 2119, 3313, 1050}) {
+    for (int h : new int[] {2106, 2119, 3313, 1049, 3806}) {
       expect("hex " + h + " snaps to its centre", map.snapTo(hex(h)).distance(hex(h)) <= 1, true);
     }
 
@@ -85,7 +90,7 @@ public class Check extends VassalTest {
       {"3313", "Norwegian Sea Zone"}, {"2020", "Iceland Zone"}, {"3030", "British Isles Zone"},
       {"1040", "Labrador Sea Zone"}, {"2040", "North Atlantic Zone"},
       {"0507", "NATO Task Force Display, TF3 box 5"}, {"4228", "Kiev Carrier Display"},
-      {"4328", "Kiev Carrier Display"}, {"1050", "Game Turn 12 (Night)"}, {"0000", "the map margin"},
+      {"4328", "Kiev Carrier Display"}, {"1049", "Game Turn 12 (Night)"}, {"0000", "the map margin"},
     };
     for (String[] pl : places) {
       expect("hex " + pl[0] + " is in", map.locationName(hex(Integer.parseInt(pl[0]))), pl[1]);
@@ -142,7 +147,30 @@ public class Check extends VassalTest {
       .anyMatch(c -> c.getClass().getName().endsWith(".Welcome"));
     expect("custom code loaded from the module", custom, !"false".equals(System.getProperty("expect.custom")));
     if (custom) views(gm);
+    if (custom) scenarios(gm);
   }
+
+  /**
+   * The rule book's scenarios (13.1 to 13.5, 15.1 to 15.4): each sets up its counters, all from the palette, and
+   * logs; a sample of places checked against the rule book.
+   */
+  static void scenarios(GameModule gm) {
+    final int[] want = {13, 11, 29, 34, 32, 47, 53, 101, 81};   // counters per scenario, by the rule book's lists
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      for (int n = 1; n <= 9; n++) {
+        for (GamePiece p : map.getPieces()) map.removePiece(p);
+        final int placed = (Integer) sc.getMethod("setUp", int.class).invoke(null, n);
+        expect("scenario " + n + " counters placed", placed, want[n - 1]);
+        expect("scenario " + n + " counters on the map", count(), want[n - 1]);
+      }
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
+  static int count() { return all().size(); }
 
   /**
    * The three views of the main map (Mark, 2026-12-05: "the board rendering and controls like in CCN-ue and now

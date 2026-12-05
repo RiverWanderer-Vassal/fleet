@@ -58,8 +58,16 @@ def hex_centre(col, row):
 
 
 def hex_number(col, row):
-    """The printed hex number (for Mark and the code only, never in player text)."""
-    return f'{col:02d}{row:02d}'
+    """The printed hex number (for Mark and the code only, never in player text). The map prints even columns half a
+    hex lower than odd ones, so an even column's printed row is one less than its row here: Kilpyavr (38, 7) is 3806,
+    Reykjavik (18, 31) is 1830, Rosyth (38, 35) is 3834; odd columns match (Jan Mayen (21, 19) is 2119)."""
+    return f'{col:02d}{row - (0 if col % 2 else 1):02d}'
+
+
+def printed_hex(number):
+    """The (col, row) of a printed hex number CCRR (the inverse of hex_number)."""
+    col, r = divmod(int(number), 100)
+    return col, r + (0 if col % 2 else 1)
 
 
 def hex_corners(col, row):
