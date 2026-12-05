@@ -318,6 +318,7 @@ public final class Play {
 
   private static void run(Choice c) {
     Moves.lastRefusal = "";
+    Moves.attempt = "";
     final State s = state();
     final String was = s.toString();
     final List<String> log = new ArrayList<>();
@@ -326,6 +327,7 @@ public final class Play {
     switch (c.action) {
     case "next":
       if (s.phase >= 0 && "P".equals(PHASES.get(s.phase).id) && Strat.stillOut() != null) {
+        Moves.attempt = "Go on to the next phase";
         Moves.refuse(cap(Strat.stillOut()));   // checkpoint: the displays are empty before the Night goes on (7.5)
         return;
       }
@@ -357,7 +359,7 @@ public final class Play {
     case "done": {
       // at most 12 surface combat units in a hex at the end of the surface Action Segment (6.0)
       final String why = SURFACE.equals(s.type) ? Moves.stacking(s.active) : null;
-      if (why != null) { Moves.refuse(why.substring(0, 1).toUpperCase() + why.substring(1)); return; }
+      if (why != null) { Moves.attempt = "Finish with " + typeWord(s.type) + " units"; Moves.refuse(why.substring(0, 1).toUpperCase() + why.substring(1)); return; }
       Moves.lastRefusal = "";
       log.add(s.active + " has finished with " + typeWord(s.type) + " units (4.1).");
       rolled = afterPlayer(s, log);

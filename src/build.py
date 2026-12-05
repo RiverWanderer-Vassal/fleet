@@ -224,14 +224,15 @@ x.leaf('VASSAL.build.module.BasicCommandEncoder')
 V.documentation(x, about_image=L.ABOUT_IMAGE, title=f'About {NAME}',
                 pdfs=[(L.RULES_PDF, '2nd Fleet rule book (original scan)')] if PDF else ())
 V.roster(x, CFG['sides'])
-V.global_options(x)
+# HTML in the chat: a refused action shows "Not allowed" in bold red (Mark, 2026-12-05); so no "<name>" in reports
+V.global_options(x, chatterHTMLSupport='Always')
 x.leaf('VASSAL.build.module.Chatter')
 x.leaf('VASSAL.build.module.KeyNamer')
 # rule 2.1: one 10-sided die, read 0 to 9 ("0" is 0, and even)
 x.open(V.P + 'DiceButton', addToTotal=0, canDisable='false', disabledIcon='', hotkey='68,520', icon='icon_d10.png',
        keepCount=1, keepDice='false', keepOption='>', lockAdd='false', lockDice='false', lockPlus='false',
        lockSides='false', nDice=1, nSides=10, name='d10', plus=-1, prompt='false', propertyGate='',
-       reportFormat='** d10 ($PlayerSide$): $result$ *** <$PlayerName$>', reportTotal='false', sortDice='false',
+       reportFormat='** d10 ($PlayerSide$): $result$ *** ($PlayerName$)', reportTotal='false', sortDice='false',
        text='d10', tooltip='Roll the 10-sided die, 0 to 9 (Alt+D)')
 x.close()  # open/close: XML.leaf would take "text" as the element's content, leaving the button Vassal's "2d6"
 # rule 3.0: the Sequence of Play
@@ -250,7 +251,7 @@ if custom:
                             ('Strat', '', 'Air units on strategic missions and where they came from (fleet.Strat)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
-           nexthotkey='84,585', prevhotkey='84,195', reportFormat='* <$PlayerName$> Game Turn $turn$: $level2$',
+           nexthotkey='84,585', prevhotkey='84,195', reportFormat='* $PlayerName$: Game Turn $turn$: $level2$',
            turnButtonHeight=22, turnFormat='Game Turn $level1$: $level2$', tooltip='Game Turn and phase (rule 3.0)')
     x.open(V.P + 'turn.CounterTurnLevel', description='Game Turn', incr=1, loop='false', loopLimit=-1,
            property='GameTurn', start=1, turnFormat='$value$')

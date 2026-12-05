@@ -197,6 +197,7 @@ public final class Moves {
    */
   static Command after(List<From> from, Command moved, Map map) {
     lastRefusal = "";
+    attempt = "";
     if (map != main() || from.isEmpty()) return moved;
     Terrain.load();
     final List<From> units = new ArrayList<>();
@@ -206,6 +207,9 @@ public final class Moves {
 
     final int to = Terrain.hexAt(units.get(0).piece.getPosition());
     final boolean toMap = Terrain.onMap(to);
+    final List<GamePiece> tried = new ArrayList<>();
+    for (From f : units) tried.add(f.piece);
+    attempt = "Move " + names(tried) + " to " + (toMap ? Terrain.place(map, to) : Terrain.zone(map, to));
     final List<From> mapMoves = new ArrayList<>();
     for (From f : units) {
       final int h = Terrain.hexAt(f.at);
@@ -513,10 +517,23 @@ public final class Moves {
   /** A refused move: the reason on the card and in this player's chat (the caller undoes the move). */
   static Command refuse(String why) {
     lastRefusal = why + ".";
-    lastLog = "Not allowed: " + lastRefusal;
-    GameModule.getGameModule().getChatter().show("* " + lastLog);
+    lastLog = "Not allowed: " + (attempt.isEmpty() ? "" : attempt + ". ") + lastRefusal;
+    // Mark (2026-12-05): "Not allowed" in bold red, then what was refused and why; and no "UNDO" lines (RulesMover)
+    GameModule.getGameModule().getChatter().show("* <b><span style=\"color:#c0281e\">Not allowed</span></b>: "
+                                                 + html(attempt.isEmpty() ? "" : attempt + ". ") + html(lastRefusal));
     Play.changed();
     return null;
+  }
+
+  /** What the player tried that was refused, for the card and the chat ("Move DD SCOTT to Orland"). */
+  public static String attempt = "";
+
+  static String html(String t) { return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"); }
+
+  static String names(List<GamePiece> ps) {
+    final StringBuilder b = new StringBuilder();
+    for (GamePiece p : ps) b.append(b.length() > 0 ? ", " : "").append(name(p));
+    return b.toString();
   }
 
   /** Back: takes back the last move of this player's turn in the segment. */
@@ -524,7 +541,8 @@ public final class Moves {
     if (!canBack()) return;
     final Object[] b = back.pop();
     final Command was = (Command) b[0];
-    Command u = was.getUndoCommand();
+    // undone without its chat lines, whose undo would print "UNDO: ..." (Mark, 2026-12-05)
+    Command u = RulesMover.quietUndo(was);
     if (u == null) u = new NullCommand();
     u = u.append(Play.set("Moves", (String) b[1]));
     final Command chat = Play.chat("* " + Play.who() + " takes back the last move.");

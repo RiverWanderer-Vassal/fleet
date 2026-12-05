@@ -468,7 +468,15 @@ public class Check extends VassalTest {
     expect("a Local Detection marker on SCOTT", detectAt(3023, "NATO"), 1);
     refused("onto an enemy ship", drag(3024, scott), "never end their move with enemy units (5.2, 6.0)");
     expect("SCOTT stays put after a refusal", at(scott, 3023), true);
+    // Mark (2026-12-05): no "UNDO" lines; "Not allowed" in bold red with what was refused and why
+    final String chat = chatText(gm);
+    expect("no UNDO line in the chat", chat.contains("UNDO"), false);
+    expect("the refusal in the chat says what was refused", chat.contains("Not allowed: Move DD SCOTT to the Norwegian Sea Zone. Ships and submarines never end"), true);
+    expect("the chat shows the formatting, not its tags", chat.contains("<b>") || chat.contains("span"), false);
+    map.centerAt(hex(3023));
+    picture("out/refused.png");
     expect("Back takes back the step", act("back", ""), true);
+    expect("no UNDO lines after Back", chatText(gm).contains("UNDO"), false);
     expect("and its marker", detectAt(3023, "NATO"), 0);
     expect("Back takes back the move", act("back", ""), true);
     expect("SCOTT back where it started", at(scott, 3020), true);

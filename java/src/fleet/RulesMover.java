@@ -26,9 +26,40 @@ public class RulesMover extends PieceMover {
     final Command air = Strat.check(from, c, map);           // the Strategic Air Displays (7.1, 7.5)
     final Command checked = air == null ? null : Moves.after(from, air, map);
     if (checked != null) return checked;
-    final Command undo = c.getUndoCommand();
+    final Command undo = quietUndo(c);   // no "UNDO:" line in the chat for the move's report (Mark, 2026-12-05)
     if (undo != null) undo.execute();
     map.repaint();
     return new NullCommand();
+  }
+
+  /**
+   * The command's undo without its chat lines (their undo would print "UNDO: ..." in the chat): each part's own undo,
+   * last part first, leaving the command itself as it is (it may be in the game's log).
+   */
+  static Command quietUndo(Command c) {
+    final List<Command> parts = new ArrayList<>();
+    flatten(c, parts);
+    Command u = new NullCommand();
+    for (int i = parts.size() - 1; i >= 0; i--) {
+      final Command one = own(parts.get(i));
+      if (one != null) u = u.append(one);
+    }
+    return u;
+  }
+
+  private static void flatten(Command c, List<Command> out) {
+    out.add(c);
+    for (Command s : c.getSubCommands()) flatten(s, out);
+  }
+
+  /** A part's own undo, without its sub-commands' (Command.myUndoCommand); none for a chat line. */
+  private static Command own(Command c) {
+    if (c instanceof VASSAL.build.module.Chatter.DisplayText || c.isNull()) return null;
+    try {
+      final java.lang.reflect.Method m = Command.class.getDeclaredMethod("myUndoCommand");
+      m.setAccessible(true);
+      return (Command) m.invoke(c);
+    }
+    catch (ReflectiveOperationException e) { return null; }
   }
 }

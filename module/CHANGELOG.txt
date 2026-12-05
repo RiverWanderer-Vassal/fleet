@@ -1,3 +1,8 @@
+v0.7.4
+- A refused move or mission no longer prints "* UNDO:" lines in the chat. The Sequence of Play card shows
+  "Not allowed" in bold red, with a short list: what was tried (the move, the mission or the landing) and why it
+  was refused, with the rule number. The chat log gives the same in one line, "Not allowed" in bold red.
+- Back on the card undoes quietly too.
 v0.7.3
 - The Strategic Air Phase step by step (rule 7.0). The card gives each segment's steps and a checkpoint drawn from
   the Strategic Air Displays: in the Allocation Segment the three steps (mission, zone, drag) and how many units are

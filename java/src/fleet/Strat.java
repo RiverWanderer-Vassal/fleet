@@ -211,6 +211,7 @@ public final class Strat {
       if (Play.AIR.equals(Moves.what(f.piece)) && (isDisplay(to) || isDisplay(f.map))) air.add(f);
     }
     if (air.isEmpty() || Play.prop("Play").isEmpty() || Moves.settingUp()) return moved;
+    Moves.lastRefusal = "";
     Terrain.load();
     final java.util.Map<String, String[]> o = origins();
     final List<String> log = new ArrayList<>();
@@ -219,6 +220,10 @@ public final class Strat {
       final String side = Moves.side(u), name = Moves.name(u);
       if (isDisplay(to)) {
         final String[] b = box(to, u.getPosition());
+        Moves.attempt = b == null ? "Put " + name + " on the " + to.getMapName()
+                                  : (MISSIONS.contains(b[1]) ? "Give " + name + " " + (INT.equals(b[1]) ? "an " : "a ") + b[1]
+                                                               + " mission in the " + b[0]
+                                                             : "Put " + name + " in the " + b[0] + "'s \"" + b[1] + "\" box");
         if (b == null) return Moves.refuse("Put an air unit in one of the boxes of the Strategic Air Display (7.1, 7.5)");
         if (!side.equals(displaySide(to))) return Moves.refuse(side + " air units go on the " + side + " Strategic Air Display (7.1)");
         if (MISSIONS.contains(b[1])) {
@@ -270,6 +275,8 @@ public final class Strat {
       else {
         // off a display: in the Allocation Segment, back to where it came from; in the Night, home (7.5)
         final boolean home = inPhase("P", -1);
+        final int dest = Terrain.hexAt(u.getPosition());
+        Moves.attempt = "Land " + name + " at " + (Terrain.onMap(dest) ? Terrain.place(to, dest) : to.locationName(u.getPosition()));
         if (!allocation() && !home) {
           return Moves.refuse("Air units on strategic missions stay on the display until the Strategic Air Mission"
                               + " Termination Phase of the next Night Game Turn (7.1, 7.5); one destroyed in combat is deleted");

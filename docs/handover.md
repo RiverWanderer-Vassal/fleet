@@ -166,6 +166,11 @@ Status on 2026-12-05:
   only by its label, left out by hand; Northern Ireland is not Great Britain; island-only hexes 3314, 3315, 3927
   left out). Fixed: terrain.py read the French map's sea (173,243,255) as land; `picture()` now snaps colours
   within 8 steps to the map's own, and the French dataset has 91 land hexsides (was 67, the base map's).
+- 2026-12-05 (v0.7.4): Mark: "don't bother with the "UNDO" text - better - not allowed in bold red. and a comment
+  list". Refused moves are undone with `RulesMover.quietUndo` (the undo of every part except `Chatter.DisplayText`, so
+  no "* UNDO:" line); Back uses it too. `Moves.attempt` names what was tried (set by `Moves.after`, `Strat.check` and
+  the card's buttons); the card shows "Not allowed" (bold red) then "• attempt." and "• Why: reason". Chat HTML is
+  on (chatterHTMLSupport 'Always'), so player names in reports are now "($PlayerName$)" without angle brackets.
 - 2026-12-05 (v0.7.3): Mark: "Give more step by step help and checkpoints for stratgic air phase." `fleet.Strat`:
   the card's text for phase E's four segments and phase P (`Strat.guide`, used by `Play.where`; lines split on "\n",
   `PlayPanel.wrap` handles them; card 400 wide). Checks in `Strat.check` (called by `RulesMover` before `Moves.after`;
