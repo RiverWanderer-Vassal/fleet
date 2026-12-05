@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-05:
-- **Version:** v0.4.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.5.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -53,7 +53,7 @@ Status on 2026-12-05:
   asks once on the main map at a new game and sets all three maps (`GamePicker.choose`); the others report
   finished. Plain Vassal (--plain) asks for each map. How the French map and zones were made: `src/mapdata/README.md`.
 - **Counters** (palette "Counters", Alt+C): 352 entries; the 28 of the expansion in its own tab (`"expansion": "French"`
-  in `src/pieces.json`). The base 324 entries from 2nd Fleet v2.0b (`src/pieces.json`): NATO and Soviet
+  in `src/pieces.json`). The base 339 entries (324 until v0.5.0, which added the 15 the first extraction missed) from 2nd Fleet v2.0b (`src/pieces.json`): NATO and Soviet
   Surface, Submarine, Air, CAP, Task Forces and Markers; Game markers (turn, time of year, damage...).
   Ctrl+F flips (two faces) or steps (Marines, Damage); Ctrl+D removes (a trigger: report, then delete). All
   logged; moves logged by the map as zone or box names.
@@ -76,7 +76,7 @@ Status on 2026-12-05:
 - Hidden information: Task Forces and the Strategic Air Displays are open (the v2.0b module hid pieces by side).
 - Strategic Air Display boxes (per zone: Recon, Int, Tac Co-ord, Mine, Return to Base...) as named regions.
 - Scenarios: the 10 v2.0b saves (and PL Low/Moderate/High) are set-ups to rebuild as predefined setups.
-- Counter mix: the boxed game has 2 x 192 counters and 260 markers; v2.0b has 324 palette entries. Check against
+- Counter mix: the boxed game has 2 x 192 counters and 260 markers; v2.0b has 339 palette entries. Check against
   the counter manifest in the rule book.
 - The rules engine (sequence of play, detection, combat), designed to the enforcement decision above.
 - The CCN UE on-map buttons from core (asked of the core thread, 2026-12-04).
@@ -98,6 +98,21 @@ Status on 2026-12-05:
   to that counter's own point (`hitCounter`). The Strategic Air Displays stay plain Vassal maps. Checks: `views`
   in Check.java (each view: a board point returns, the top of a pile of three is found where drawn, the map
   draws; pictures out/view-N.png). If core later ships a shared button column, move to it.
-- Next: v0.5.0 the rule book's scenarios as ready set-ups (13.1-13.5, 15.1-15.4, 10 "Dance of the Vampires", PL
-  set-ups); the v2.0b module's saves are a cross-check only (decoded with the !VCSK XOR, piece image and
-  map.gif position per counter); then the palette (v0.6.0) and automation.
+- 2026-12-05 (v0.5.0): scenarios 1-9 (13.1-13.5, 15.1-15.4) as a new-game step (`fleet.Scenarios`, a
+  GameSetupStep after the game question). Source: the rule book scan, pages 25-36 (read from the page pictures;
+  the OCR drops lines). Data: `src/scenarios.py` (groups by deployment rule: `at` a printed hex or a carrier
+  display, or `near`/`zones` + `how` together/any/spread + `clear`); `python3 src/scenarios.py
+  art-private/map.gif` chooses the hexes (open sea from the map's colours, nearest the anchor) and writes
+  `src/scenario_setups.json` (committed, so builds without art place the same); build.py writes `scenarios.txt`
+  into the module with each group's place by name (`PLACES`) or zone. The v2.0b module's saved set-ups were only a
+  cross-check: they break "not stacked" rules (13.2, 13.4) and put carrier aircraft on the Strategic Air
+  Displays. Rule book misprint: 15.2 "3605: MURMANSK" (3605 is Pechenga): set at Murmansk 3805. Spellings that
+  differ from the counters: `scenarios.SPELLING`. Choices made where the rule allows several: "airfields in
+  Norway" = Bodo (F-16s, Nimrod) and Andoya (P-3s); "3720 or 3516" = Orland; "split as desired" = all at the
+  first place named. "Dance of the Vampires" (the v2.0b module's scenario 10) is not in the rule book: left out.
+  The Advanced Game's Preparedness Level set-ups (28.2) are not done yet.
+- Found on the way (v0.5.0): even columns' printed hex numbers are one less than the row here (`layout.hex_number`,
+  `printed_hex`; Check.hex): Kilpyavr 3806, Reykjavik 1830, Rosyth 3834 confirmed on the map picture. Geometry and
+  zones were right; only the numbers for Mark and the code changed. And 15 v2.0b counters (the first PieceSlot of
+  each list) were missing from `src/pieces.json`; added, with their pictures in art-private (and the project's copy).
+- Next: the palette (v0.6.0), then convenience and automation toward a bot.

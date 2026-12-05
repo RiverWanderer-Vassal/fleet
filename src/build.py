@@ -284,7 +284,43 @@ x.close()  # open/close, not leaf: XML.leaf takes "text" as the element's conten
 V.notes(x, icon='icon_notes.png')
 if custom:
     x.leaf(f'{PKG}.Welcome')         # custom component: see java/src/<package>/Welcome.java
+    x.leaf(f'{PKG}.Scenarios')       # the rule book's scenarios, chosen at a new game (src/scenarios.py)
 x.close('VASSAL.launch.BasicModule')
+
+# the scenarios' set-ups (src/scenario_setups.json, made by src/scenarios.py from the map), for fleet.Scenarios:
+# S<TAB>n<TAB>title<TAB>rule<TAB>maps<TAB>turns / G<TAB>side<TAB>rule text<TAB>where<TAB>fixed|choice / U<TAB>name<TAB>x<TAB>y
+PLACES = {3806: 'Kilpyavr', 3605: 'Pechenga', 3805: 'Murmansk', 3705: 'Polyarnyy', 3905: 'Kildenstroy',
+          3313: 'Andoya', 3311: 'Tromso', 3516: 'Bodo', 3720: 'Orland', 1831: 'Keflavik', 1830: 'Reykjavik',
+          3736: 'Holy Loch/Faslane', 3834: 'Rosyth', 3532: 'Wick', 3334: 'Stornoway', 2119: 'Jan Mayen'}
+
+
+def where(units):
+    out = []
+    for u in units:
+        cell = next(((c, r) for c in range(60) for r in range(60) if tuple(map(round, L.hex_centre(c, r))) == (u['x'], u['y'])), None)
+        if cell is None:
+            name = next((n for n in sorted(set(L.DISPLAYS.values())) if n.endswith('Carrier Display')
+                         and abs(sum(L.hex_centre(*h)[0] for h in L.DISPLAYS if L.DISPLAYS[h] == n)
+                                 / sum(1 for h in L.DISPLAYS if L.DISPLAYS[h] == n) - u['x']) < 2), 'its display')
+            place = f'on the {name}'
+        else:
+            number = int(L.hex_number(*cell))
+            place = f'at {PLACES[number]}' if number in PLACES else f'in the {L.ZONES.get(cell, "map margin")}'
+        if place not in out:
+            out.append(place)
+    return ', '.join(out)
+
+
+with open(os.path.join(ROOT, 'src', 'scenario_setups.json')) as f:
+    SETUPS = json.load(f)
+lines = []
+for sc in SETUPS:
+    lines.append('\t'.join(['S', str(sc['n']), sc['title'], sc['rule'], sc['maps'], str(sc['turns'])]))
+    for g in sc['groups']:
+        lines.append('\t'.join(['G', g['side'], g['text'], where(g['units']), 'fixed' if g['fixed'] else 'choice']))
+        lines += ['\t'.join(['U', u['name'], str(u['x']), str(u['y'])]) for u in g['units']]
+with open(os.path.join(WORK, 'scenarios.txt'), 'w', encoding='utf-8') as f:
+    f.write('\n'.join(lines) + '\n')
 
 with open(os.path.join(WORK, 'buildFile.xml'), 'w', encoding='utf-8') as f:
     f.write(x.text())

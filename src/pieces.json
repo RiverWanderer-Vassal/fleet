@@ -1,5 +1,19 @@
 [
  {
+  "name": "AEW HELIX",
+  "side": "Soviet",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "SovAir4.GIF.gif",
+   "SovAir4a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
   "name": "EW T16-E",
   "side": "Soviet",
   "group": "Air",
@@ -231,6 +245,20 @@
   "images": [
    "SovAir18.GIF.gif",
    "SovAir18a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA KRSKY",
+  "side": "Soviet",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "SovSurf1.GIF.gif",
+   "SovSurf1a.GIF.gif"
   ],
   "size": [
    75,
@@ -1078,6 +1106,20 @@
   ]
  },
  {
+  "name": "SB UKRNA",
+  "side": "Soviet",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "SovSub1.GIF.gif",
+   "SovSub1a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
   "name": "SB KSNGV",
   "side": "Soviet",
   "group": "Submarine",
@@ -1512,6 +1554,20 @@
   ]
  },
  {
+  "name": "TF 1",
+  "side": "Soviet",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "SovTF1.GIF.gif",
+   "SovTF1a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
   "name": "TF 2",
   "side": "Soviet",
   "group": "Task Forces",
@@ -1693,6 +1749,19 @@
   ]
  },
  {
+  "name": "Commando",
+  "side": "Soviet",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "SovCommando.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
   "name": "Air Phase",
   "side": "Soviet",
   "group": "Markers",
@@ -1841,6 +1910,20 @@
   ]
  },
  {
+  "name": "NO INT F-16",
+  "side": "NATO",
+  "group": "Air",
+  "us": false,
+  "images": [
+   "NATOAir01.GIF.gif",
+   "NATOAir01a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
   "name": "NO RCN P-3",
   "side": "NATO",
   "group": "Air",
@@ -1956,6 +2039,20 @@
   "us": false,
   "images": [
    "NATOAir10.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "NO PC PCS1",
+  "side": "NATO",
+  "group": "Surface",
+  "us": false,
+  "images": [
+   "NATOSurf01.GIF.gif",
+   "NATOSurf01a.GIF.gif"
   ],
   "size": [
    75,
@@ -2718,6 +2815,20 @@
   ]
  },
  {
+  "name": "NO SS KYA",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": false,
+  "images": [
+   "NATOSub01.GIF.gif",
+   "NATOSub01a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
   "name": "NO SS KAURA",
   "side": "NATO",
   "group": "Submarine",
@@ -2907,6 +3018,20 @@
   "images": [
    "NATOSub15.GIF.gif",
    "NATOSub15a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "TF 1",
+  "side": "NATO",
+  "group": "Task Forces",
+  "us": false,
+  "images": [
+   "NATOTF1.GIF.gif",
+   "NATOTF1a.GIF.gif"
   ],
   "size": [
    75,
@@ -3124,6 +3249,19 @@
   ]
  },
  {
+  "name": "Commando",
+  "side": "NATO",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "NATOCommando.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
+  ]
+ },
+ {
   "name": "Air Phase",
   "side": "NATO",
   "group": "Markers",
@@ -3268,6 +3406,20 @@
   ]
  },
  {
+  "name": "ATK B1",
+  "side": "NATO",
+  "group": "Air",
+  "us": true,
+  "images": [
+   "USAir01.GIF.gif",
+   "USAir01a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
   "name": "RCN P3",
   "side": "NATO",
   "group": "Air",
@@ -3400,6 +3552,20 @@
   "images": [
    "USAir11.GIF.gif",
    "USAir11a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "AA AUSTN",
+  "side": "NATO",
+  "group": "Surface",
+  "us": true,
+  "images": [
+   "USSurf01.GIF.gif",
+   "USSurf01a.GIF.gif"
   ],
   "size": [
    75,
@@ -4317,6 +4483,20 @@
   ]
  },
  {
+  "name": "SN NPNWS",
+  "side": "NATO",
+  "group": "Submarine",
+  "us": true,
+  "images": [
+   "USSub01.GIF.gif",
+   "USSub01a.GIF.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
   "name": "SN PHENX",
   "side": "NATO",
   "group": "Submarine",
@@ -4468,6 +4648,32 @@
   "size": [
    75,
    75
+  ]
+ },
+ {
+  "name": "Mine",
+  "side": "",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "mine.gif"
+  ],
+  "size": [
+   75,
+   75
+  ]
+ },
+ {
+  "name": "Armistice",
+  "side": "",
+  "group": "Markers",
+  "us": false,
+  "images": [
+   "Armis.GIF.gif"
+  ],
+  "size": [
+   50,
+   50
   ]
  },
  {

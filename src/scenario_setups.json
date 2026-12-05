@@ -1,0 +1,2858 @@
+[
+ {
+  "n": 1,
+  "title": "Standing Naval Force Atlantic",
+  "rule": "13.1",
+  "maps": "north",
+  "turns": 6,
+  "groups": [
+   {
+    "side": "NATO",
+    "text": "together in any sea hex within 6 hexes of Trondheim",
+    "fixed": false,
+    "units": [
+     {
+      "name": "DD LUCE",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "WG DD MLDR",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "UK FF ACTVE",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "NE FF PHEIN",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "CA FF OTTWA",
+      "x": 3520,
+      "y": 2289
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "FF HAWES",
+      "x": 2848,
+      "y": 708
+     },
+     {
+      "name": "AA IJIMA",
+      "x": 2848,
+      "y": 708
+     },
+     {
+      "name": "AA OGDEN",
+      "x": 2848,
+      "y": 708
+     },
+     {
+      "name": "AA AUSTN",
+      "x": 2848,
+      "y": 708
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "NO RCN P-3",
+      "x": 3232,
+      "y": 1472
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "together in any sea or drift ice hex within 6 hexes of Jan Mayen",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CG FRNZE",
+      "x": 1984,
+      "y": 2180
+     },
+     {
+      "name": "DD OTTUK",
+      "x": 1984,
+      "y": 2180
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "RCN T16-D",
+      "x": 3712,
+      "y": 763
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": "Sink the Boomers!",
+  "rule": "13.2",
+  "maps": "north",
+  "turns": 9,
+  "groups": [
+   {
+    "side": "Soviet",
+    "text": "any sea or drift ice hexes within 4 hexes of Pechenga, not stacked with any other unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SB KRLSK",
+      "x": 3424,
+      "y": 600
+     },
+     {
+      "name": "SB DNSKY",
+      "x": 3520,
+      "y": 545
+     },
+     {
+      "name": "SB UKRNA",
+      "x": 3328,
+      "y": 545
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea or drift ice hexes in the Barents Sea Zone, not stacked with any other unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SS MGNIT",
+      "x": 3040,
+      "y": 272
+     },
+     {
+      "name": "SN PPSLV",
+      "x": 2944,
+      "y": 218
+     },
+     {
+      "name": "SN ABLGN",
+      "x": 2944,
+      "y": 327
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "RCN T95-F",
+      "x": 3712,
+      "y": 763
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "RCN I38",
+      "x": 3520,
+      "y": 654
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea or drift ice hexes within 4 hexes of Longyearbyen, not stacked with any other unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN NPNWS",
+      "x": 2080,
+      "y": 818
+     },
+     {
+      "name": "SN LAJLA",
+      "x": 1888,
+      "y": 818
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "NO RCN P-3",
+      "x": 3232,
+      "y": 1472
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "title": "Into the Jaws of the Backfire",
+  "rule": "13.3",
+  "maps": "north",
+  "turns": 7,
+  "groups": [
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT M23",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "INT M25",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T26",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T16-C",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "EW T16-E",
+      "x": 3712,
+      "y": 763
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea or drift ice hexes in the Norwegian Sea or Greenland Sea Zones, with the AA units if wished, not necessarily together",
+    "fixed": false,
+    "units": [
+     {
+      "name": "UK CV ILTRS",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK CV INVCL",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK DD LVRPL",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK DD YORK",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK DD GLSGW",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK DD BRSTL",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK FF ACTVE",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK FF LONDON",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK FF BOXER",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK FF ARROW",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK FF ANDRM",
+      "x": 3040,
+      "y": 2234
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Iltrs",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK INT HAR",
+      "x": 640,
+      "y": 2834
+     },
+     {
+      "name": "UK AEW SKNG",
+      "x": 640,
+      "y": 2834
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Invcl",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK INT HAR",
+      "x": 256,
+      "y": 2834
+     },
+     {
+      "name": "UK AEW SKNG",
+      "x": 256,
+      "y": 2834
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK AA INTPD",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK AA ELK",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK AA NRLND",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK AA SLNCT",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK AA STRIS",
+      "x": 3040,
+      "y": 2234
+     },
+     {
+      "name": "UK AA SBDVR",
+      "x": 3040,
+      "y": 2234
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "AA BWOOD",
+      "x": 2272,
+      "y": 1580
+     },
+     {
+      "name": "AA IJIMA",
+      "x": 2272,
+      "y": 1580
+     },
+     {
+      "name": "AA OGDEN",
+      "x": 2272,
+      "y": 1580
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "title": "Damn the Torpedos!",
+  "rule": "13.4",
+  "maps": "south",
+  "turns": 10,
+  "groups": [
+   {
+    "side": "NATO",
+    "text": "any sea hexes in the Labrador Sea or North Atlantic Zones, with the CR units if wished, not necessarily together",
+    "fixed": false,
+    "units": [
+     {
+      "name": "DD SPNCE",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "DD RDGRS",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "DD CNOLY",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "DD MSBRG",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "FF PAGE",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "FF JAMES",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "FF HAWES",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "FF BGLEY",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "FF GARY",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "FF KNOX",
+      "x": 2464,
+      "y": 3870
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CR BUYER",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "CR BAY",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "CR TCLDO",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "CR EAGLE",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "CR TCLBA",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "CR BAUGH",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "CR LUMUS",
+      "x": 2464,
+      "y": 3870
+     },
+     {
+      "name": "CR HAUGE",
+      "x": 2464,
+      "y": 3870
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CR KOCAK",
+      "x": 1600,
+      "y": 4142
+     },
+     {
+      "name": "CR MTEOR",
+      "x": 1600,
+      "y": 4142
+     },
+     {
+      "name": "CR CGNUS",
+      "x": 1600,
+      "y": 4142
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CR ALTAR",
+      "x": 640,
+      "y": 4687
+     },
+     {
+      "name": "CR PLLUX",
+      "x": 640,
+      "y": 4687
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "RCN P3",
+      "x": 1792,
+      "y": 3488
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "together in any sea or coastal hex within 3 hexes of Holy Loch/Faslane",
+    "fixed": false,
+    "units": [
+     {
+      "name": "UK DD GLSGW",
+      "x": 3520,
+      "y": 4033
+     },
+     {
+      "name": "UK DD BRMHM",
+      "x": 3520,
+      "y": 4033
+     },
+     {
+      "name": "UK FF NRFLK",
+      "x": 3520,
+      "y": 4033
+     },
+     {
+      "name": "UK FF BOXER",
+      "x": 3520,
+      "y": 4033
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any hexes adjacent to Vago or Keflavik, not stacked with any other unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN PPSLV",
+      "x": 2752,
+      "y": 3270
+     },
+     {
+      "name": "SN IKNEV",
+      "x": 2848,
+      "y": 3216
+     },
+     {
+      "name": "SN LNSKY",
+      "x": 2944,
+      "y": 3270
+     },
+     {
+      "name": "SN VFGNR",
+      "x": 1888,
+      "y": 3542
+     },
+     {
+      "name": "SS MGNIT",
+      "x": 1792,
+      "y": 3597
+     },
+     {
+      "name": "SS MTSKY",
+      "x": 1696,
+      "y": 3434
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "title": "The Big Stick",
+  "rule": "13.5",
+  "maps": "north",
+  "turns": 6,
+  "groups": [
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CV RSVLT",
+      "x": 2080,
+      "y": 2126
+     },
+     {
+      "name": "CG VNCNS",
+      "x": 2080,
+      "y": 2126
+     },
+     {
+      "name": "CG SCLNA",
+      "x": 2080,
+      "y": 2126
+     },
+     {
+      "name": "DD SPNCE",
+      "x": 2080,
+      "y": 2126
+     },
+     {
+      "name": "DD LUCE",
+      "x": 2080,
+      "y": 2126
+     },
+     {
+      "name": "DD MSBRG",
+      "x": 2080,
+      "y": 2126
+     },
+     {
+      "name": "FF JAMES",
+      "x": 2080,
+      "y": 2126
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Rsvlt",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT F-14",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-14",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-18",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-18",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "ATK A-6",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "EW EA6",
+      "x": 256,
+      "y": 2398
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea or drift ice hex or hexes in the Barents Sea Zone (they may split up, and stack with the AA or CR units)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CV KIEV",
+      "x": 3040,
+      "y": 490
+     },
+     {
+      "name": "CV BAKU",
+      "x": 3040,
+      "y": 490
+     },
+     {
+      "name": "CG TULA",
+      "x": 3040,
+      "y": 490
+     },
+     {
+      "name": "CG FRNZE",
+      "x": 3040,
+      "y": 490
+     },
+     {
+      "name": "CG KURSK",
+      "x": 3040,
+      "y": 490
+     },
+     {
+      "name": "DD OTTUK",
+      "x": 3040,
+      "y": 490
+     },
+     {
+      "name": "DD OBRSV",
+      "x": 3040,
+      "y": 490
+     },
+     {
+      "name": "DD SPRNV",
+      "x": 3040,
+      "y": 490
+     },
+     {
+      "name": "DD UDLOY",
+      "x": 3040,
+      "y": 490
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "on the carrier Kiev",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT Y36",
+      "x": 4096,
+      "y": 3052
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "on the carrier Baku",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT Y36",
+      "x": 4480,
+      "y": 3052
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "AA CSHKY",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "AA OBSKY",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "AA KRSKY",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "AA PCHOR",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "AA BELOY",
+      "x": 3136,
+      "y": 1199
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CR YAUZA",
+      "x": 2848,
+      "y": 164
+     },
+     {
+      "name": "CR LDNEV",
+      "x": 2848,
+      "y": 164
+     },
+     {
+      "name": "CR IRBIT",
+      "x": 2848,
+      "y": 164
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "title": "Into the Norwegian Sea",
+  "rule": "15.1",
+  "maps": "north",
+  "turns": 6,
+  "groups": [
+   {
+    "side": "NATO",
+    "text": "any sea or drift ice hexes within 3 hexes of Bjornoya (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN OLYPA",
+      "x": 2560,
+      "y": 872
+     },
+     {
+      "name": "SN LAJLA",
+      "x": 2560,
+      "y": 872
+     },
+     {
+      "name": "UK SN TFGLR",
+      "x": 2560,
+      "y": 872
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "together in any sea hex within 3 hexes of Trondheim",
+    "fixed": false,
+    "units": [
+     {
+      "name": "UK CV ILTRS",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "UK DD BRMHM",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "UK DD GLSGW",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "UK FF ARROW",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "UK FF BOXER",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "UK FF BTAXE",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "UK FF MNRVA",
+      "x": 3520,
+      "y": 2289
+     },
+     {
+      "name": "UK FF ANDRM",
+      "x": 3520,
+      "y": 2289
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Iltrs",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK INT HAR",
+      "x": 640,
+      "y": 2834
+     },
+     {
+      "name": "UK AEW SKNG",
+      "x": 640,
+      "y": 2834
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea hex within 3 hexes of Tromso",
+    "fixed": false,
+    "units": [
+     {
+      "name": "NO SS KAURA",
+      "x": 3136,
+      "y": 1199
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "NO FF BERGN",
+      "x": 3232,
+      "y": 1254
+     },
+     {
+      "name": "NO FF STVGR",
+      "x": 3232,
+      "y": 1254
+     },
+     {
+      "name": "NO PC PCS1",
+      "x": 3232,
+      "y": 1254
+     },
+     {
+      "name": "NO PC PCS2",
+      "x": 3232,
+      "y": 1254
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "airfields in Norway (any; here Bodo)",
+    "fixed": true,
+    "units": [
+     {
+      "name": "NO INT F-16",
+      "x": 3424,
+      "y": 1798
+     },
+     {
+      "name": "NO INT F-16",
+      "x": 3424,
+      "y": 1798
+     },
+     {
+      "name": "UK RCN NIM",
+      "x": 3424,
+      "y": 1798
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "airfields in Norway (any; here Andoya)",
+    "fixed": true,
+    "units": [
+     {
+      "name": "NO RCN P-3",
+      "x": 3232,
+      "y": 1472
+     },
+     {
+      "name": "NO RCN P-3",
+      "x": 3232,
+      "y": 1472
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea or drift ice hexes in the Greenland Sea Zone, not stacked with or adjacent to any NATO unit (they may stack together)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN PPSLV",
+      "x": 1888,
+      "y": 1472
+     },
+     {
+      "name": "SS MGNIT",
+      "x": 1888,
+      "y": 1472
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "together in any sea hex within 2 hexes of Pechenga",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN FKZLV",
+      "x": 3424,
+      "y": 600
+     },
+     {
+      "name": "SN VFGNR",
+      "x": 3424,
+      "y": 600
+     },
+     {
+      "name": "SN MKALN",
+      "x": 3424,
+      "y": 600
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "SN VOLGA",
+      "x": 3616,
+      "y": 600
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "RCN T16-D",
+      "x": 3520,
+      "y": 654
+     },
+     {
+      "name": "RCN T95-F",
+      "x": 3520,
+      "y": 654
+     },
+     {
+      "name": "RCN I38",
+      "x": 3520,
+      "y": 654
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CV KIEV",
+      "x": 3712,
+      "y": 654
+     },
+     {
+      "name": "CG FRNZE",
+      "x": 3712,
+      "y": 654
+     },
+     {
+      "name": "CG TULA",
+      "x": 3712,
+      "y": 654
+     },
+     {
+      "name": "CG SVTPL",
+      "x": 3712,
+      "y": 654
+     },
+     {
+      "name": "CG NKLYV",
+      "x": 3712,
+      "y": 654
+     },
+     {
+      "name": "DD OTCHY",
+      "x": 3712,
+      "y": 654
+     },
+     {
+      "name": "DD UDLOY",
+      "x": 3712,
+      "y": 654
+     },
+     {
+      "name": "FF MNSHK",
+      "x": 3712,
+      "y": 654
+     },
+     {
+      "name": "FF GRMKY",
+      "x": 3712,
+      "y": 654
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "on the carrier Kiev",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT Y36",
+      "x": 4096,
+      "y": 3052
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT M23",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "INT S27",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T16-C",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T16-C",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "EW T16-E",
+      "x": 3712,
+      "y": 763
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "title": "In Harm's Way",
+  "rule": "15.2",
+  "maps": "north",
+  "turns": 6,
+  "groups": [
+   {
+    "side": "Soviet",
+    "text": "the rule book misprints the hex number of Murmansk as that of Pechenga",
+    "fixed": true,
+    "units": [
+     {
+      "name": "SB KLSKY",
+      "x": 3712,
+      "y": 654
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "SB VLGDA",
+      "x": 3424,
+      "y": 600
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "SB KLMYA",
+      "x": 3616,
+      "y": 490
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "SB DNSKY",
+      "x": 3616,
+      "y": 600
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "SB KRLSK",
+      "x": 3520,
+      "y": 545
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea or drift ice hexes within 3 hexes of Bjornoya, not stacked with any other unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN FKZLV",
+      "x": 2560,
+      "y": 872
+     },
+     {
+      "name": "SN YGAGR",
+      "x": 2560,
+      "y": 981
+     },
+     {
+      "name": "SN DON",
+      "x": 2656,
+      "y": 818
+     },
+     {
+      "name": "SN PPSLV",
+      "x": 2656,
+      "y": 1036
+     },
+     {
+      "name": "SS VLDMR",
+      "x": 2752,
+      "y": 872
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "together in any sea or drift ice hex within 3 hexes of Pechenga",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CV KIEV",
+      "x": 3424,
+      "y": 600
+     },
+     {
+      "name": "CG NKHMV",
+      "x": 3424,
+      "y": 600
+     },
+     {
+      "name": "DD SPRNV",
+      "x": 3424,
+      "y": 600
+     },
+     {
+      "name": "DD UDLOY",
+      "x": 3424,
+      "y": 600
+     },
+     {
+      "name": "FF GRZIN",
+      "x": 3424,
+      "y": 600
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "on the carrier Kiev",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT Y36",
+      "x": 4096,
+      "y": 3052
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT M23",
+      "x": 3808,
+      "y": 600
+     },
+     {
+      "name": "RCN T16-D",
+      "x": 3808,
+      "y": 600
+     },
+     {
+      "name": "RCN T95-F",
+      "x": 3808,
+      "y": 600
+     },
+     {
+      "name": "RCN I38",
+      "x": 3808,
+      "y": 600
+     },
+     {
+      "name": "RCN B12",
+      "x": 3808,
+      "y": 600
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "ATK T26",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T16-C",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "INT M25",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "INT S27",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "EW T16-E",
+      "x": 3712,
+      "y": 763
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea or drift ice hex in the Barents Sea Zone, not stacked with or adjacent to any Soviet unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "UK SN TFGLR",
+      "x": 2848,
+      "y": 272
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea or drift ice hexes within 3 hexes of Jan Mayen, not stacked with any other unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN POGY",
+      "x": 1984,
+      "y": 2180
+     },
+     {
+      "name": "SN LAJLA",
+      "x": 2080,
+      "y": 2016
+     },
+     {
+      "name": "SN NPNWS",
+      "x": 2080,
+      "y": 2234
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "together in any sea hex within 3 hexes of Andoya",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CA DD HURON",
+      "x": 3136,
+      "y": 1417
+     },
+     {
+      "name": "WG DD MLDR",
+      "x": 3136,
+      "y": 1417
+     },
+     {
+      "name": "UK FF BOXER",
+      "x": 3136,
+      "y": 1417
+     },
+     {
+      "name": "FF JAMES",
+      "x": 3136,
+      "y": 1417
+     },
+     {
+      "name": "NE FF WDEWT",
+      "x": 3136,
+      "y": 1417
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "together in any sea or drift ice hex within 3 hexes of Jan Mayen",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CV RSVLT",
+      "x": 1888,
+      "y": 2016
+     },
+     {
+      "name": "CG VRGNA",
+      "x": 1888,
+      "y": 2016
+     },
+     {
+      "name": "CG SCLNA",
+      "x": 1888,
+      "y": 2016
+     },
+     {
+      "name": "DD CNOLY",
+      "x": 1888,
+      "y": 2016
+     },
+     {
+      "name": "DD MSBRG",
+      "x": 1888,
+      "y": 2016
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Rsvlt",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT F-14",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-14",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-18",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-18",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "ATK A-6",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "EW EA6",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "RCN S3",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "AEW E2",
+      "x": 256,
+      "y": 2398
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "airfields in Norway (any; here Bodo)",
+    "fixed": true,
+    "units": [
+     {
+      "name": "NO INT F-16",
+      "x": 3424,
+      "y": 1798
+     },
+     {
+      "name": "NO INT F-16",
+      "x": 3424,
+      "y": 1798
+     },
+     {
+      "name": "UK RCN NIM",
+      "x": 3424,
+      "y": 1798
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "airfields in Norway (any; here Andoya)",
+    "fixed": true,
+    "units": [
+     {
+      "name": "NO RCN P-3",
+      "x": 3232,
+      "y": 1472
+     },
+     {
+      "name": "NO RCN P-3",
+      "x": 3232,
+      "y": 1472
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "title": "The Battle of the Gap",
+  "rule": "15.3",
+  "maps": "both",
+  "turns": 9,
+  "groups": [
+   {
+    "side": "NATO",
+    "text": "any sea or drift ice hexes in the British Isles or Iceland Zone (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "UK SN TFGLR",
+      "x": 2752,
+      "y": 3270
+     },
+     {
+      "name": "SN OLYPA",
+      "x": 2752,
+      "y": 3270
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea or drift ice hexes in the Iceland, British Isles, North Atlantic or Labrador Sea Zone (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN WHALE",
+      "x": 2368,
+      "y": 3706
+     },
+     {
+      "name": "UK SN CONQR",
+      "x": 2368,
+      "y": 3706
+     },
+     {
+      "name": "UK SN TALNT",
+      "x": 2368,
+      "y": 3706
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK CV INVCL",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK DD YORK",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK FF BDSWD",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK FF MNRVA",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK FF ARROW",
+      "x": 3616,
+      "y": 3978
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Invcl",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK INT HAR",
+      "x": 256,
+      "y": 2834
+     },
+     {
+      "name": "UK AEW SKNG",
+      "x": 256,
+      "y": 2834
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "together in any sea hex within 3 hexes of Kirkwall",
+    "fixed": false,
+    "units": [
+     {
+      "name": "UK CV ILTRS",
+      "x": 3328,
+      "y": 3379
+     },
+     {
+      "name": "UK DD BRMHM",
+      "x": 3328,
+      "y": 3379
+     },
+     {
+      "name": "UK FF ANDRM",
+      "x": 3328,
+      "y": 3379
+     },
+     {
+      "name": "UK FF BOXER",
+      "x": 3328,
+      "y": 3379
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Iltrs",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK INT HAR",
+      "x": 640,
+      "y": 2834
+     },
+     {
+      "name": "UK AEW SKNG",
+      "x": 640,
+      "y": 2834
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "together in any sea hex in the Labrador Sea Zone (they may stack with other NATO units)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CV RSVLT",
+      "x": 1024,
+      "y": 3924
+     },
+     {
+      "name": "CG VRGNA",
+      "x": 1024,
+      "y": 3924
+     },
+     {
+      "name": "DD RDGRS",
+      "x": 1024,
+      "y": 3924
+     },
+     {
+      "name": "DD CNOLY",
+      "x": 1024,
+      "y": 3924
+     },
+     {
+      "name": "FF BGLEY",
+      "x": 1024,
+      "y": 3924
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Rsvlt",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT F-14",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-14",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-18",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-18",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "ATK A-6",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "EW EA6",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "RCN S3",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "AEW E2",
+      "x": 256,
+      "y": 2398
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea hexes in the Labrador Sea or North Atlantic Zone (they may be in different hexes, and stack with other NATO units)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "FF KNOX",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "FF TRIPE",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "FF JAMES",
+      "x": 2176,
+      "y": 4469
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CR BUYER",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "CR HAUGE",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "CR BAUGH",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "CR TCLDO",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "CR BAY",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "CR EAGLE",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "CR TCLBA",
+      "x": 2176,
+      "y": 4469
+     },
+     {
+      "name": "CR LUMUS",
+      "x": 2176,
+      "y": 4469
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CR KOCAK",
+      "x": 1408,
+      "y": 4469
+     },
+     {
+      "name": "CR CGNUS",
+      "x": 1408,
+      "y": 4469
+     },
+     {
+      "name": "CR MTEOR",
+      "x": 1408,
+      "y": 4469
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CR ALTAR",
+      "x": 736,
+      "y": 4524
+     },
+     {
+      "name": "CR PLLUX",
+      "x": 736,
+      "y": 4524
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "together in any sea or drift ice hex in the Iceland, British Isles, North Atlantic or Labrador Sea Zone (they may stack with other NATO units)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CA DD HURON",
+      "x": 2752,
+      "y": 3815
+     },
+     {
+      "name": "DD MSBRG",
+      "x": 2752,
+      "y": 3815
+     },
+     {
+      "name": "WG DD MLDR",
+      "x": 2752,
+      "y": 3815
+     },
+     {
+      "name": "UK FF SCYLA",
+      "x": 2752,
+      "y": 3815
+     },
+     {
+      "name": "NE FF KRNTR",
+      "x": 2752,
+      "y": 3815
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "Orland or Bodo (here Orland)",
+    "fixed": true,
+    "units": [
+     {
+      "name": "NO INT F-16",
+      "x": 3616,
+      "y": 2234
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT F-15",
+      "x": 1792,
+      "y": 3488
+     },
+     {
+      "name": "RCN P3",
+      "x": 1792,
+      "y": 3488
+     },
+     {
+      "name": "RCN P3",
+      "x": 1792,
+      "y": 3488
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK INT TOR",
+      "x": 3424,
+      "y": 3542
+     },
+     {
+      "name": "UK ATK BUC",
+      "x": 3424,
+      "y": 3542
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK RCN NIM",
+      "x": 3232,
+      "y": 3760
+     },
+     {
+      "name": "UK RCN NIM",
+      "x": 3232,
+      "y": 3760
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea or drift ice hexes in the Norwegian Sea or Greenland Sea Zone, not stacked with or adjacent to any NATO unit (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN VOLGA",
+      "x": 2848,
+      "y": 2234
+     },
+     {
+      "name": "SN PPSLV",
+      "x": 2848,
+      "y": 2234
+     },
+     {
+      "name": "SN FKZLV",
+      "x": 2848,
+      "y": 2234
+     },
+     {
+      "name": "SN MKALN",
+      "x": 2848,
+      "y": 2234
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea hexes in the British Isles Zone, not stacked with or adjacent to any NATO unit (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN LNSKY",
+      "x": 3040,
+      "y": 2998
+     },
+     {
+      "name": "SS CCHER",
+      "x": 3040,
+      "y": 2998
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea hexes in the North Atlantic Zone, not stacked with or adjacent to any NATO unit (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN IKNEV",
+      "x": 2560,
+      "y": 4033
+     },
+     {
+      "name": "SS MTSKY",
+      "x": 2560,
+      "y": 4033
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea hexes in the Labrador Sea Zone, not stacked with or adjacent to any NATO unit (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN ABLGN",
+      "x": 1024,
+      "y": 3379
+     },
+     {
+      "name": "SS KVSKY",
+      "x": 1024,
+      "y": 3379
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea or drift ice hex on either map, not stacked with or adjacent to any NATO unit (it may stack with other Soviet units)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN OKA",
+      "x": 2368,
+      "y": 2834
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "together in any sea hex within 5 hexes of Tromso",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CV BAKU",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "CG KURSK",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "CG ZOZLY",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "CG VRYAG",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "DD OSMTR",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "DD SPRNV",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "DD OBRSV",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "FF DZHSK",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "FF GRZIN",
+      "x": 3136,
+      "y": 1199
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "on the carrier Baku",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT Y36",
+      "x": 4480,
+      "y": 3052
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "together in any sea hex within 8 hexes of Bodo",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CV KIEV",
+      "x": 3328,
+      "y": 1853
+     },
+     {
+      "name": "CG FRNZE",
+      "x": 3328,
+      "y": 1853
+     },
+     {
+      "name": "CG TULA",
+      "x": 3328,
+      "y": 1853
+     },
+     {
+      "name": "CG SVTPL",
+      "x": 3328,
+      "y": 1853
+     },
+     {
+      "name": "CG NKLYV",
+      "x": 3328,
+      "y": 1853
+     },
+     {
+      "name": "DD UDLOY",
+      "x": 3328,
+      "y": 1853
+     },
+     {
+      "name": "FF GRMKY",
+      "x": 3328,
+      "y": 1853
+     },
+     {
+      "name": "FF MNSHK",
+      "x": 3328,
+      "y": 1853
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "on the carrier Kiev",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT Y36",
+      "x": 4096,
+      "y": 3052
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "RCN T16-D",
+      "x": 3616,
+      "y": 600
+     },
+     {
+      "name": "RCN T95-D",
+      "x": 3616,
+      "y": 600
+     },
+     {
+      "name": "RCN T95-F",
+      "x": 3616,
+      "y": 600
+     },
+     {
+      "name": "RCN I38",
+      "x": 3616,
+      "y": 600
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT M25",
+      "x": 3520,
+      "y": 654
+     },
+     {
+      "name": "INT S24",
+      "x": 3520,
+      "y": 654
+     },
+     {
+      "name": "ATK T26",
+      "x": 3520,
+      "y": 654
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT S27",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T16-C",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T16-G",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "EW T16-E",
+      "x": 3712,
+      "y": 763
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "title": "NATO Resurgent",
+  "rule": "15.4",
+  "maps": "both",
+  "turns": 9,
+  "groups": [
+   {
+    "side": "Soviet",
+    "text": "any sea hexes in the Norwegian Sea Zone, not stacked with any other unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN IKNEV",
+      "x": 2848,
+      "y": 2234
+     },
+     {
+      "name": "SN MKALN",
+      "x": 2752,
+      "y": 2180
+     },
+     {
+      "name": "SN LNSKY",
+      "x": 2752,
+      "y": 2289
+     },
+     {
+      "name": "SS MGNIT",
+      "x": 2848,
+      "y": 2126
+     },
+     {
+      "name": "SS CCHER",
+      "x": 2848,
+      "y": 2344
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "any sea or drift ice hexes in the Iceland Zone, not stacked with any other unit",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN VOLGA",
+      "x": 2176,
+      "y": 2725
+     },
+     {
+      "name": "SN PPSLV",
+      "x": 2080,
+      "y": 2670
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "together in any sea hex within 4 hexes of Tromso",
+    "fixed": false,
+    "units": [
+     {
+      "name": "CV KIEV",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "CG FRNZE",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "CG TULA",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "CG SVTPL",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "DD OSMTR",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "DD UDLOY",
+      "x": 3136,
+      "y": 1199
+     },
+     {
+      "name": "FF GRZIN",
+      "x": 3136,
+      "y": 1199
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "on the carrier Kiev",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT Y36",
+      "x": 4096,
+      "y": 3052
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "RCN T16-D",
+      "x": 3520,
+      "y": 654
+     },
+     {
+      "name": "RCN T95-D",
+      "x": 3520,
+      "y": 654
+     },
+     {
+      "name": "RCN T95-F",
+      "x": 3520,
+      "y": 654
+     },
+     {
+      "name": "RCN I38",
+      "x": 3520,
+      "y": 654
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT S24",
+      "x": 3616,
+      "y": 600
+     },
+     {
+      "name": "ATK T26",
+      "x": 3616,
+      "y": 600
+     },
+     {
+      "name": "EW T16-E",
+      "x": 3616,
+      "y": 600
+     }
+    ]
+   },
+   {
+    "side": "Soviet",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT M25",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T16-C",
+      "x": 3712,
+      "y": 763
+     },
+     {
+      "name": "ATK T16-G",
+      "x": 3712,
+      "y": 763
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea hexes within 2 hexes of Vago, not stacked with or adjacent to any Soviet unit (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "SN OLYPA",
+      "x": 2752,
+      "y": 3270
+     },
+     {
+      "name": "SN JACK",
+      "x": 2752,
+      "y": 3270
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "any sea hexes within 2 hexes of Sumburgh (they may share a hex)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "UK SN CONQR",
+      "x": 3424,
+      "y": 3106
+     },
+     {
+      "name": "UK SN TFGLR",
+      "x": 3424,
+      "y": 3106
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK AA INTPD",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK AA STRIS",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK AA SLNCT",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK AA SBDVR",
+      "x": 3616,
+      "y": 3978
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "Holy Loch/Faslane or Rosyth, split as wished (here Holy Loch/Faslane)",
+    "fixed": true,
+    "units": [
+     {
+      "name": "DD MSBRG",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "CA DD HURON",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "WG DD MLDR",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "NE FF KRNTR",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK CV INVCL",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK DD BRMHM",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK DD YORK",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK FF BDSWD",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK FF ANDRM",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK FF MNRVA",
+      "x": 3616,
+      "y": 3978
+     },
+     {
+      "name": "UK FF ARROW",
+      "x": 3616,
+      "y": 3978
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Invcl",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK INT HAR",
+      "x": 256,
+      "y": 2834
+     },
+     {
+      "name": "UK AEW SKNG",
+      "x": 256,
+      "y": 2834
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK AA ELK",
+      "x": 3712,
+      "y": 3815
+     },
+     {
+      "name": "UK AA NRLND",
+      "x": 3712,
+      "y": 3815
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "Reykjavik or any one hex in the North Atlantic Zone, split as wished (here Reykjavik)",
+    "fixed": true,
+    "units": [
+     {
+      "name": "CV RSVLT",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "CG VRGNA",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "CG VNCNS",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "DD RDGRS",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "DD CNOLY",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "FF BGLEY",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "FF KNOX",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "FF GARY",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "FF JAMES",
+      "x": 1792,
+      "y": 3379
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "on the carrier Rsvlt",
+    "fixed": true,
+    "units": [
+     {
+      "name": "INT F-14",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-14",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-18",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "INT F-18",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "ATK A-6",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "EW EA6",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "RCN S3",
+      "x": 256,
+      "y": 2398
+     },
+     {
+      "name": "AEW E2",
+      "x": 256,
+      "y": 2398
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "AA IJIMA",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "AA OGDEN",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "AA SGNAW",
+      "x": 1792,
+      "y": 3379
+     },
+     {
+      "name": "AA GNTWN",
+      "x": 1792,
+      "y": 3379
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "together in any sea hex in the North Atlantic Zone (they may stack with other NATO units)",
+    "fixed": false,
+    "units": [
+     {
+      "name": "AA BWOOD",
+      "x": 2560,
+      "y": 4033
+     },
+     {
+      "name": "AA AUSTN",
+      "x": 2560,
+      "y": 4033
+     },
+     {
+      "name": "AA NWPRT",
+      "x": 2560,
+      "y": 4033
+     },
+     {
+      "name": "AA FFSHR",
+      "x": 2560,
+      "y": 4033
+     },
+     {
+      "name": "AA ALAMO",
+      "x": 2560,
+      "y": 4033
+     },
+     {
+      "name": "AA HRCTY",
+      "x": 2560,
+      "y": 4033
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK INT PHN",
+      "x": 3424,
+      "y": 3542
+     },
+     {
+      "name": "UK INT TOR",
+      "x": 3424,
+      "y": 3542
+     },
+     {
+      "name": "UK ATK BUC",
+      "x": 3424,
+      "y": 3542
+     }
+    ]
+   },
+   {
+    "side": "NATO",
+    "text": "",
+    "fixed": true,
+    "units": [
+     {
+      "name": "UK RCN NIM",
+      "x": 3232,
+      "y": 3760
+     },
+     {
+      "name": "UK RCN NIM",
+      "x": 3232,
+      "y": 3760
+     },
+     {
+      "name": "UK RCN NIM",
+      "x": 3232,
+      "y": 3760
+     }
+    ]
+   }
+  ]
+ }
+]
