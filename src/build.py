@@ -159,6 +159,11 @@ def plain_board(x, name, images, size):
     for bname, image in ((name, images[0]), (f'{name} {L.FRENCH}', images[1])):
         x.open(V.BP + 'Board', image=image, name=bname, reversible='false', color='', width=0, height=0)
         x.open(V.BP + 'board.ZonedGrid')
+        # each box of the display a place of its own, "<zone>: <box>" (7.1, 7.5); the rest the display itself
+        for zone, box, (bx, by, bw, bh) in L.sad_boxes(image):
+            x.leaf(V.BP + 'board.mapgrid.Zone', highlightProperty='', locationFormat='$name$', name=f'{zone}: {box}',
+                   path=path([(bx, by), (bx + bw, by), (bx + bw, by + bh), (bx, by + bh)]), useHighlight='false',
+                   useParentGrid='false')
         x.leaf(V.BP + 'board.mapgrid.Zone', highlightProperty='', locationFormat='$name$', name=name,
                path=path([(0, 0), (size[0], 0), size, (0, size[1])]), useHighlight='false', useParentGrid='false')
         x.close()
@@ -167,7 +172,7 @@ def plain_board(x, name, images, size):
 
 
 
-def furniture(x, zoom_start=4, hexes=True, main=False):
+def furniture(x, zoom_start=4, hexes=True, main=False, checked=False):
     """The map's standard parts and toolbar buttons (Mark, 2026-12-04: the standard buttons where they apply,
     no zoom buttons). Zoom stays on the keys (Ctrl+= and Ctrl+-) and the mouse wheel: a Zoomer whose buttons have
     no text and no icon, which Vassal hides."""
@@ -176,8 +181,9 @@ def furniture(x, zoom_start=4, hexes=True, main=False):
     own = custom and main   # the main map's own classes: FleetMap draws the three views (fleet.LastMoved, fleet.ZoomKeys)
     for cls in ('ForwardToKeyBuffer', 'Scroller', 'ForwardToChatter', 'MenuDisplayer', 'MapCenterer',
                 'StackExpander', 'PieceMover', 'KeyBufferer', 'SelectionHighlighters'):
-        # the main map's mover checks each move by the rules (fleet.RulesMover, rule 5.0)
-        x.leaf(f'{PKG}.RulesMover' if own and cls == 'PieceMover' else V.MAPP + cls)
+        # the main map's mover checks each move by the rules (fleet.RulesMover, rule 5.0), and so do the Strategic Air
+    # Displays' (7.1, 7.5)
+        x.leaf(f'{PKG}.RulesMover' if custom and (main or checked) and cls == 'PieceMover' else V.MAPP + cls)
     x.leaf(f'{PKG}.LastMoved' if own else V.MAPP + 'HighlightLastMoved', color='255,200,0', enabled='true', thickness=3)
     x.leaf(f'{PKG}.ZoomKeys' if own else V.MAPP + 'Zoomer', inButtonText='', inIconName='', inTooltip='Zoom in', outButtonText='', outIconName='',
            outTooltip='Zoom out', pickButtonText='', pickIconName='', pickTooltip='Select Zoom', zoomInKey='61,130',
@@ -240,7 +246,8 @@ if custom:
     V.global_properties(x, [('Play', '', 'The Sequence of Play state (fleet.Play)'), ('GameTurn', '1', 'Game Turn'),
                             ('Phase', '', 'Phase of the Sequence of Play'), ('Level', 'Advanced', 'Game level'),
                             ('Turns', '0', 'Game length in Game Turns (0: none set)'),
-                            ('Moves', '', 'The units activated in this Action Segment (fleet.Moves)')])
+                            ('Moves', '', 'The units activated in this Action Segment (fleet.Moves)'),
+                            ('Strat', '', 'Air units on strategic missions and where they came from (fleet.Strat)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
            nexthotkey='84,585', prevhotkey='84,195', reportFormat='* <$PlayerName$> Game Turn $turn$: $level2$',
@@ -265,7 +272,7 @@ x.close(f'{PKG}.FleetMap' if custom else 'VASSAL.build.module.Map')
 for side, (title, image, size) in L.SAD.items():
     V.open_map(x, title, button=f'{side} Strategic Air', icon='icon_air.png', launch='true')
     plain_board(x, title, (image, L.SAD_FRENCH[side]), size)
-    furniture(x, zoom_start=4, hexes=False)
+    furniture(x, zoom_start=4, hexes=False, checked=True)
     x.close('VASSAL.build.module.Map')
 
 x.open(V.P + 'PieceWindow', hidden='false', hotkey='67,520', icon='icon_counters.png', name='Counters', scale=1.0, text='Counters',
@@ -357,6 +364,14 @@ for key, data in (('base', TERRAIN), ('french', TERRAIN['french'])):
         mv.append('\t'.join(['D', *h.split(',')]))
 for name, v in sorted(MA.items()):
     mv.append('\t'.join(['U', name, str(v[0]), str(v[1]) if len(v) > 1 else '-']))
+# the Strategic Air Displays (fleet.Strat): each box, by side and map (base|french), and the zones next to each other
+for side, (_, image, _) in L.SAD.items():
+    for variant, img in (('base', image), ('french', L.SAD_FRENCH[side])):
+        for zone, box, (bx, by, bw, bh) in L.sad_boxes(img):
+            mv.append('\t'.join(['S', side, variant, zone, box, str(bx), str(by), str(bw), str(bh)]))
+for variant, links in (('base', L.ZONE_LINKS), ('french', L.ZONE_LINKS_FRENCH)):
+    for a, b in links:
+        mv.append('\t'.join(['Z', variant, a, b]))
 for (c, r), n in sorted(L.DISPLAYS.items()):
     m = re.match(r'(NATO|Soviet) Task Force Display, TF(\d) box', n)
     if m:

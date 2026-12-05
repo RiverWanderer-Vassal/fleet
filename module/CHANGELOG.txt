@@ -1,3 +1,17 @@
+v0.7.3
+- The Strategic Air Phase step by step (rule 7.0). The card gives each segment's steps and a checkpoint drawn from
+  the Strategic Air Displays: in the Allocation Segment the three steps (mission, zone, drag) and how many units are
+  on missions; in the Interception Segment the zones with Air-to-Air Combat; in the Bounce Segment who may bounce
+  whom; in the Strategic Detection Segment each side's reconnaissance and the enemy surface stacks and submarines
+  in its zone. In the Night's Termination Phase, the units still to land; Next phase waits until the displays are
+  empty.
+- Every box of the Strategic Air Displays has its name. Giving a unit a mission is checked: only in the Allocation
+  Segment, on its side's display, missions the Strategic Air Mission Eligibility Chart allows (Mining is off), and
+  within its range from the zone of its airfield or carrier (7.1). A unit can be taken back during the Allocation
+  Segment. The Return to Base box is checked (7.5), and a unit lands in the Night at an airfield of the zone it
+  started from, or on its carrier.
+- At the end of the Bounce Segment the interceptors go to their Return to Base boxes, and at the end of the
+  Strategic Detection Segment the reconnaissance units, as the rules say (7.2, 7.3).
 v0.7.2
 - The Sequence of Play card offers a side's choices to any player when no other player holds that side: a player
   who took one side at his computer was left with only Back when it was the other side's turn. When another player

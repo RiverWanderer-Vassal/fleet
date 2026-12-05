@@ -217,6 +217,8 @@ public final class Play {
     return "Waiting for " + side + (who == null ? "" : " (" + who + ")") + ".";
   }
 
+  static String cap(String t) { return t.isEmpty() ? t : t.substring(0, 1).toUpperCase() + t.substring(1); }
+
   static String other(String side) { return "NATO".equals(side) ? "Soviet" : "NATO"; }
 
   // ------------------------------------------------------------------ what the players can do now
@@ -280,7 +282,10 @@ public final class Play {
     if (over(s)) return "The game is over after " + n + " Game Turns: score the scenario's victory conditions.";
     if (s.phase < 0) return turn + ": ready to begin.";
     final Phase p = PHASES.get(s.phase);
-    if (!"K".equals(p.id)) return turn + ", " + p.title() + " (rule " + p.rule + "): " + p.steps[s.step];
+    if (!"K".equals(p.id)) {
+      final String guide = Strat.guide();   // the Strategic Air Phase and the Termination Phase, step by step (7.0)
+      return turn + ", " + p.title() + " (rule " + p.rule + "): " + (guide != null ? guide : p.steps[s.step]);
+    }
     final String seg = SEGMENT[s.segment] + " Action Segment, " + s.first + " first (die " + s.roll + ")";
     final String what = s.step == 1 || s.step == 3 ? s.active + " chooses a unit type to activate, or passes (4.1)."
                         : s.active + " activates " + typeWord(s.type) + " units: move and attack with each unit or stack "
@@ -317,8 +322,18 @@ public final class Play {
     final String was = s.toString();
     final List<String> log = new ArrayList<>();
     boolean rolled = false;
+    Command auto = new NullCommand();
     switch (c.action) {
     case "next":
+      if (s.phase >= 0 && "P".equals(PHASES.get(s.phase).id) && Strat.stillOut() != null) {
+        Moves.refuse(cap(Strat.stillOut()));   // checkpoint: the displays are empty before the Night goes on (7.5)
+        return;
+      }
+      if (s.phase >= 0 && "E".equals(PHASES.get(s.phase).id) && (s.step == 2 || s.step == 3)) {
+        // the rules' own moves: interceptors (7.2), then reconnaissance units (7.3), to Return to Base
+        auto = Strat.toBase(s.step == 2 ? Strat.INT : Strat.RECON, log);
+        if (!auto.isNull()) rolled = true;   // Back does not go back across them
+      }
       if (s.phase >= 0 && s.step < PHASES.get(s.phase).steps.length - 1) {
         s.step++;
         log.add(PHASES.get(s.phase).steps[s.step]);
@@ -356,6 +371,7 @@ public final class Play {
     cmd = cmd.append(set("Phase", s.phase < 0 ? "" : PHASES.get(s.phase).title()));
     for (String line : log) cmd = cmd.append(chat("* " + line));
     cmd.execute();
+    cmd = auto.append(cmd);   // the pieces' moves were made as they were built
     GameModule.getGameModule().sendAndLog(cmd);
     if (rolled) back.clear(); else back.push(was);
     lastLog = String.join("\n", log);
@@ -429,7 +445,7 @@ public final class Play {
     Command cmd = set("Play", to);
     cmd = cmd.append(set("GameTurn", String.valueOf(s.turn)));
     cmd = cmd.append(set("Phase", s.phase < 0 ? "" : PHASES.get(s.phase).title()));
-    cmd = cmd.append(chat("* " + who() + " takes back the last step of the Sequence of Play: now " + where().replace(": ready", " ready")));
+    cmd = cmd.append(chat("* " + who() + " takes back the last step of the Sequence of Play: now " + where().replace(": ready", " ready").replace("\n", " ")));
     cmd.execute();
     GameModule.getGameModule().sendAndLog(cmd);
     changed();

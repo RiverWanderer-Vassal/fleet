@@ -41,6 +41,10 @@ public final class Terrain {
   private static Data base, french;
   static final java.util.Map<String, int[]> MA = new HashMap<>();             // unit name -> {front, reverse (-1 none)}
   static final java.util.Map<String, List<Integer>> TF_BOXES = new HashMap<>(); // "NATO 3" -> its display boxes
+  /** "NATO|base" -> the Strategic Air Display's boxes: {zone, box, Rectangle} (7.1, 7.5). */
+  static final java.util.Map<String, List<Object[]>> SAD_BOXES = new HashMap<>();
+  /** "base" or "french" -> the zones next to each other (the Strategic Air Display's "1 Zone" boxes). */
+  static final java.util.Map<String, List<String[]>> ZONE_LINKS = new HashMap<>();
 
   static int key(int c, int r) { return c * 1000 + r; }
   static int col(int key) { return key / 1000; }
@@ -72,6 +76,11 @@ public final class Terrain {
         case "N": d.norway.add(key(Integer.parseInt(f[1]), Integer.parseInt(f[2]))); break;
         case "D": d.detectCoast.add(key(Integer.parseInt(f[1]), Integer.parseInt(f[2]))); break;
         case "U": MA.put(f[1], new int[] {Integer.parseInt(f[2]), "-".equals(f[3]) ? -1 : Integer.parseInt(f[3])}); break;
+        case "S": SAD_BOXES.computeIfAbsent(f[1] + "|" + f[2], x -> new ArrayList<>())
+                    .add(new Object[] {f[3], f[4], new java.awt.Rectangle(Integer.parseInt(f[5]), Integer.parseInt(f[6]),
+                                                                        Integer.parseInt(f[7]), Integer.parseInt(f[8]))});
+                  break;
+        case "Z": ZONE_LINKS.computeIfAbsent(f[1], x -> new ArrayList<>()).add(new String[] {f[2], f[3]}); break;
         case "T": TF_BOXES.computeIfAbsent(f[1] + " " + f[2], x -> new ArrayList<>())
                     .add(key(Integer.parseInt(f[3]), Integer.parseInt(f[4]))); break;
         default: break;
@@ -87,11 +96,16 @@ public final class Terrain {
   /** The data of the board now on the main map (the base map or the map with the Biscay Zone). */
   static Data data() {
     load();
+    return isFrench() ? french : base;
+  }
+
+  /** Is this game played with "Bringing in the French" (the board with the Biscay Zone)? */
+  static boolean isFrench() {
     final Map m = Moves.main();
     if (m != null) {
-      for (Board b : m.getBoards()) if (b.getName() != null && b.getName().endsWith(" with the Biscay Zone")) return french;
+      for (Board b : m.getBoards()) if (b.getName() != null && b.getName().endsWith(" with the Biscay Zone")) return true;
     }
-    return base;
+    return false;
   }
 
   // ------------------------------------------------------------------ hex geometry
