@@ -149,6 +149,7 @@ public class Check extends VassalTest {
     if (custom) views(gm);
     if (custom) scenarios(gm);
     if (custom) sequence(gm);
+    if (custom) movement(gm);
   }
 
   static Class<?> play;
@@ -342,4 +343,155 @@ public class Check extends VassalTest {
     }
     gm.getPrefs().setValue("Fleet_View", views[0]);
   }
+  // ------------------------------------------------------------------ movement (rule 5.0, 6.0)
+
+  static Class<?> moves;
+
+  /** Drags these pieces to the hex with this printed number, as a player would (fleet.Moves.drag); true if allowed. */
+  static boolean drag(int printed, GamePiece... pieces) {
+    try {
+      final boolean ok = (Boolean) moves.getMethod("drag", java.util.List.class, int.class).invoke(null, java.util.Arrays.asList(pieces), printed);
+      System.out.println("  drag to " + printed + ": " + (ok ? movesLog() : "refused: " + refusal()));
+      return ok;
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  static String refusal() {
+    try { return (String) moves.getField("lastRefusal").get(null); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  static String movesLog() {
+    try { return (String) moves.getField("lastLog").get(null); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  static boolean at(GamePiece p, int printed) { return p.getMap() == map && p.getPosition().equals(hex(printed)); }
+
+  /** Refused, and why (the reason holds want). */
+  static void refused(String what, boolean allowed, String want) {
+    expect(what + ": refused", allowed, false);
+    logged(what + ": the reason", refusal(), want);
+  }
+
+  /**
+   * Movement (5.0) and stacking (6.0) in the Action Phase of Scenario 1's first Game Turn: only the active side's
+   * declared type moves, units dragged along that cannot move stay, the Movement Allowance (5.1) and what is left
+   * of it, all-land hexsides (the rule book's own example, 3720 to 3820), land, enemy units and bases, fiords, the
+   * last move taken back, a Group's twelve-ship limit at the end, aircraft between friendly airfields, four
+   * fighters at an airfield, submarines one at a time, full speed and its Strategic Detection marker, pack ice.
+   */
+  @SuppressWarnings("unchecked")
+  static void movement(GameModule gm) {
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      moves = sc.getClassLoader().loadClass("fleet.Moves");
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    pick(gm, false);
+    final GamePiece scott = place(gm, "DD SCOTT", hex(3020));
+    final GamePiece npnws = place(gm, "SN NPNWS", hex(3020));
+    final GamePiece tula = place(gm, "CG TULA", hex(3024));
+    // setting up: before the first phase counters move freely
+    expect("setting up: a counter moves freely", drag(3016, tula), true);
+    expect("back for the set-up", drag(3024, tula), true);
+    try {
+      final java.lang.reflect.Field f = play.getDeclaredField("rigged");
+      f.setAccessible(true);
+      ((java.util.Deque<Integer>) f.get(null)).clear();   // rolls left over from the sequence checks
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    act("next", "");
+    for (int i = 0; i < 12 && !"K. Action Phase".equals(prop(gm, "Phase")); i++) { rig(2); act("next", ""); }
+    expect("to the Action Phase", prop(gm, "Phase"), "K. Action Phase");
+    expect("NATO first (2 is even)", prop(gm, "Play").contains("|NATO|2|"), true);
+    refused("before choosing a type", drag(3021, scott), "Units move only when activated, in the Action Phase (4.2)");
+    act("declare", "Surface");
+    // the hexes SCOTT may reach, lit on the map (a picture for a look: out/reach.png)
+    try {
+      final java.lang.reflect.Method rf = moves.getDeclaredMethod("reachFor", java.util.Collection.class);
+      rf.setAccessible(true);
+      final java.util.Map<?, ?> r = (java.util.Map<?, ?>) rf.invoke(null, java.util.Arrays.asList(scott));
+      expect("SCOTT may reach the hexes within 4, less the enemy's", r.size() > 40 && r.size() < 61, true);
+      final java.util.Map<?, ?> rs = (java.util.Map<?, ?>) rf.invoke(null, java.util.Arrays.asList(tula));
+      expect("nothing lit for a Soviet unit now", rs.size(), 0);
+      final java.lang.reflect.Field lit = map.getClass().getDeclaredField("reach");
+      lit.setAccessible(true);
+      lit.set(map, r);
+      map.centerAt(hex(3020));
+      picture("out/reach.png");
+      lit.set(map, new java.util.HashMap<Integer, Integer>());
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+
+    // a stack dragged: the destroyer moves; the submarine stays (only surface units now)
+    expect("NATO surface: SCOTT with the submarine dragged along", drag(3023, scott, npnws), true);
+    expect("SCOTT moved", at(scott, 3023), true);
+    expect("NPNWS stayed", at(npnws, 3020), true);
+    logged("the move's log", movesLog(), "NATO moves DD SCOTT 3 hexes within the Norwegian Sea Zone (1 of 4 left; 5.1)");
+    logged("the submarine's log", movesLog(), "SN NPNWS stays where it was: only NATO's surface units move now (4.1, 4.2).");
+    refused("past the allowance", drag(3020, scott), "it is 3 hexes away by sea; the Movement Allowance left is 1 (5.1)");
+    refused("onto an enemy ship", drag(3024, scott), "never end their move with enemy units (5.2, 6.0)");
+    expect("SCOTT stays put after a refusal", at(scott, 3023), true);
+    expect("Back takes back the move", act("back", ""), true);
+    expect("SCOTT back where it started", at(scott, 3020), true);
+    refused("Soviet units wait", drag(3025, tula), "It is NATO's turn to activate units: Soviet units wait (4.1)");
+    refused("a submarine on its own", drag(3021, npnws), "NATO activated surface units in this Action Segment: only those move (4.1)");
+    expect("SCOTT 1 hex", drag(3021, scott), true);
+    expect("SCOTT moves on with what is left", drag(3022, scott), true);
+    logged("what is left", movesLog(), "(2 of 4 left; 5.1)");
+    final GamePiece knox = place(gm, "FF KNOX", hex(3720));
+    expect("KNOX: Orland to 3820 goes round by Trondheim (the rule book's example, 5.2)", drag(3820, knox), true);
+    logged("two hexes", movesLog(), "NATO moves FF KNOX 2 hexes from Orland to the coast next to Orland");
+    expect("SCOTT was activated before KNOX", drag(3021, scott), false);
+    logged("already activated", refusal(), "DD SCOTT has already been activated in this Action Segment (4.2)");
+    final GamePiece stein = place(gm, "FF STEIN", hex(3212));
+    refused("into land", drag(3413, stein), "Not there");
+    expect("into a fiord", drag(3312, stein), true);
+    logged("the fiord stops it", movesLog(), "Entering a fiord ends the move (5.2, 5.3).");
+    refused("no further after a fiord", drag(3212, stein), "Movement Allowance left is 0");
+    final GamePiece page = place(gm, "FF PAGE", hex(3505));
+    refused("into an enemy base", drag(3605, page), "never end their move there (5.5)");
+    // twelve surface combat units at most at the end of the segment (6.0)
+    final String[] ffs = {"FF CARR", "FF ELROD", "FF FORD", "FF DAVIS", "FF SIDES", "FF CLARK", "FF DAVID", "FF GARY",
+                          "FF HAWES", "FF TRIPE", "FF JAMES", "FF BGLEY", "DD BYRD"};
+    GamePiece last = null;
+    for (String f : ffs) last = place(gm, f, hex(3017));
+    expect("13 in a hex: not done", act("done", "") && !refusal().isEmpty(), true);
+    logged("why", refusal(), "13 surface combat units in the Norwegian Sea Zone: at most 12 may end the surface Action Segment in a hex (6.0)");
+    expect("one moves on", drag(3016, last), true);
+    rig(2);
+    expect("then done", act("done", ""), true);
+    expect("Soviet's turn", prop(gm, "Play").endsWith("|Soviet|"), true);
+    act("pass", "Surface");
+    expect("2nd Action Segment, NATO first", prop(gm, "Play").contains("|2|NATO|2|"), true);
+
+    // aircraft: from a friendly airfield to a friendly airfield within range; four fighters at most (5.4, 6.0)
+    final GamePiece f16 = place(gm, "NO INT F-16", hex(3516));
+    expect("NATO activates air units", act("declare", "Air"), true);
+    refused("an air unit ends on an airfield", drag(3020, f16), "Air units end their activation on a friendly airfield (5.4)");
+    expect("Bodo to Orland", drag(3720, f16), true);
+    final GamePiece[] four = {place(gm, "INT F-14", hex(3516)), place(gm, "INT F-15", hex(3516)),
+                              place(gm, "UK INT PHN", hex(3516)), place(gm, "UK INT TOR", hex(3516))};
+    refused("five fighters at Orland", drag(3720, four), "At most four INT and ATK units at an airfield at any time (6.0)");
+    rig(4);
+    act("done", "");
+    act("pass", "Submarine");
+    // submarines: one at a time; full speed adds a hex and a Strategic Detection marker; pack ice (5.3)
+    act("declare", "Submarine");
+    final GamePiece otus = place(gm, "UK SS OTUS", hex(1606));
+    final GamePiece phenx = place(gm, "SN PHENX", hex(3020));
+    refused("two submarines together", drag(3021, npnws, phenx), "Submarines are activated one at a time (4.3)");
+    refused("a diesel submarine never enters pack ice", drag(1605, otus), "diesel submarines (SS) never enter pack ice (5.3)");
+    expect("NPNWS at full speed: 4 hexes", drag(3016, npnws), true);
+    logged("full speed", movesLog(), "moves at full speed, one hex more than its Movement Allowance: a Strategic Detection marker goes on it (5.3).");
+    boolean marker = false;
+    for (GamePiece p : all()) if ("Detect".equals(p.getName()) && p.getPosition().equals(npnws.getPosition())) marker = "2".equals(String.valueOf(p.getProperty("Face_Level")));
+    expect("a Strategic Detection marker on NPNWS", marker, true);
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
 }

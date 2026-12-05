@@ -1,0 +1,1216 @@
+{
+"AA ALAMO": [
+3,
+2
+],
+"AA AUSTN": [
+3,
+2
+],
+"AA BELOY": [
+2,
+1
+],
+"AA BWOOD": [
+3,
+2
+],
+"AA CSHKY": [
+2,
+1
+],
+"AA FFSHR": [
+3,
+2
+],
+"AA GNTWN": [
+3,
+2
+],
+"AA HRCTY": [
+3,
+2
+],
+"AA IJIMA": [
+3,
+2
+],
+"AA KRSKY": [
+2,
+1
+],
+"AA NWPRT": [
+3,
+2
+],
+"AA OBSKY": [
+2,
+1
+],
+"AA OGDEN": [
+3,
+2
+],
+"AA PCHOR": [
+2,
+1
+],
+"AA SGNAW": [
+3,
+2
+],
+"AEW E2": [
+24,
+24
+],
+"AEW HELIX": [
+8,
+8
+],
+"AM BUTTE": [
+3,
+2
+],
+"AM KISKA": [
+3,
+2
+],
+"AM RYBKV": [
+2,
+1
+],
+"AM VENTA": [
+2,
+1
+],
+"AN VLYUY": [
+2,
+1
+],
+"ATK A-6": [
+24,
+24
+],
+"ATK B1": [
+160,
+160
+],
+"ATK T16-C": [
+60,
+60
+],
+"ATK T16-G": [
+60,
+60
+],
+"ATK T26": [
+90,
+90
+],
+"ATK T30": [
+150,
+150
+],
+"BB IOWA": [
+4,
+3
+],
+"CA DD HURON": [
+4,
+3
+],
+"CA DD IROQS": [
+4,
+3
+],
+"CA FF NPGON": [
+4,
+3
+],
+"CA FF OTTWA": [
+4,
+3
+],
+"CA FF SGNAY": [
+4,
+3
+],
+"CG BELNP": [
+4,
+3
+],
+"CG BHILL": [
+4,
+3
+],
+"CG CLBRT": [
+4,
+3
+],
+"CG FRNZE": [
+4,
+3
+],
+"CG JDARC": [
+4,
+3
+],
+"CG KRSDT": [
+4,
+3
+],
+"CG KURSK": [
+4,
+3
+],
+"CG LEAHY": [
+4,
+3
+],
+"CG NKHMV": [
+4,
+3
+],
+"CG NKLYV": [
+4,
+3
+],
+"CG SCLNA": [
+4,
+3
+],
+"CG SVTPL": [
+4,
+3
+],
+"CG TALLN": [
+4,
+3
+],
+"CG TMSHK": [
+4,
+3
+],
+"CG TULA": [
+4,
+3
+],
+"CG VNCNS": [
+4,
+3
+],
+"CG VRGNA": [
+4,
+3
+],
+"CG VRYAG": [
+4,
+3
+],
+"CG ZOZLY": [
+4,
+3
+],
+"CL ORVDY": [
+4,
+3
+],
+"CR ALTAR": [
+4
+],
+"CR BAUGH": [
+2
+],
+"CR BAY": [
+2
+],
+"CR BUYER": [
+2
+],
+"CR CGNUS": [
+3
+],
+"CR EAGLE": [
+2
+],
+"CR HAUGE": [
+2
+],
+"CR IRBIT": [
+2
+],
+"CR KOCAK": [
+3
+],
+"CR LDNEV": [
+2
+],
+"CR LUMUS": [
+2
+],
+"CR MTEOR": [
+3
+],
+"CR PLLUX": [
+4
+],
+"CR TCLBA": [
+2
+],
+"CR TCLDO": [
+2
+],
+"CR UFA": [
+2
+],
+"CR YAUZA": [
+2
+],
+"CS CHLKN": [
+2,
+1
+],
+"CS CMDEN": [
+3,
+2
+],
+"CS GSNOV": [
+2,
+1
+],
+"CS MLWKE": [
+3,
+2
+],
+"CV BAKU": [
+4,
+3
+],
+"CV CRSEA": [
+4,
+3
+],
+"CV INDPN": [
+4,
+3
+],
+"CV KIEV": [
+4,
+3
+],
+"CV KRML": [
+4,
+3
+],
+"CV RSVLT": [
+4,
+3
+],
+"DD BURKE": [
+4,
+3
+],
+"DD BYRD": [
+4,
+3
+],
+"DD CNOLY": [
+4,
+3
+],
+"DD DGRSE": [
+4,
+3
+],
+"DD DUQNE": [
+4,
+4
+],
+"DD GBDOR": [
+4,
+3
+],
+"DD GLSTR": [
+4,
+3
+],
+"DD JBART": [
+4,
+3
+],
+"DD KKRYM": [
+5,
+4
+],
+"DD LUCE": [
+4,
+3
+],
+"DD MSBRG": [
+4,
+3
+],
+"DD OBRSV": [
+5,
+4
+],
+"DD OSMTR": [
+4,
+3
+],
+"DD OTCHY": [
+4,
+3
+],
+"DD OTTUK": [
+4,
+3
+],
+"DD PQUET": [
+4,
+3
+],
+"DD PRMGT": [
+4,
+3
+],
+"DD RDGRS": [
+4,
+3
+],
+"DD SCOTT": [
+4,
+3
+],
+"DD SDRZY": [
+5,
+4
+],
+"DD SMTLV": [
+5,
+4
+],
+"DD SPNCE": [
+4,
+3
+],
+"DD SPRNV": [
+4,
+3
+],
+"DD STRNY": [
+5,
+4
+],
+"DD TATNL": [
+4,
+3
+],
+"DD UDLOY": [
+4,
+3
+],
+"DD UKRNY": [
+5,
+4
+],
+"DD VIENE": [
+4,
+3
+],
+"DD VSYLV": [
+4,
+3
+],
+"DD ZGCHY": [
+4,
+3
+],
+"EW EA6": [
+24,
+24
+],
+"EW T16-E": [
+60,
+60
+],
+"FF AMTST": [
+4,
+3
+],
+"FF AVNGR": [
+4,
+3
+],
+"FF BGLEY": [
+4,
+3
+],
+"FF BOUAN": [
+3,
+2
+],
+"FF BRAVE": [
+4,
+3
+],
+"FF BSHKY": [
+4,
+3
+],
+"FF BSMNY": [
+4,
+3
+],
+"FF CARR": [
+4,
+3
+],
+"FF CHARY": [
+4,
+3
+],
+"FF CLARK": [
+4,
+3
+],
+"FF DAVID": [
+4,
+3
+],
+"FF DAVIS": [
+4,
+3
+],
+"FF DCING": [
+3,
+2
+],
+"FF DORVS": [
+3,
+2
+],
+"FF DZHSK": [
+4,
+3
+],
+"FF ELROD": [
+4,
+3
+],
+"FF FORD": [
+4,
+3
+],
+"FF GARY": [
+4,
+3
+],
+"FF GNVNY": [
+4,
+3
+],
+"FF GORI": [
+4,
+3
+],
+"FF GRMKY": [
+4,
+3
+],
+"FF GRVAL": [
+4,
+3
+],
+"FF GRZIN": [
+4,
+3
+],
+"FF HAWES": [
+4,
+3
+],
+"FF INVLE": [
+3,
+2
+],
+"FF JAMES": [
+4,
+3
+],
+"FF KNOX": [
+4,
+3
+],
+"FF MLHER": [
+3,
+2
+],
+"FF MNSHK": [
+4,
+3
+],
+"FF NKTMY": [
+4,
+3
+],
+"FF ORLVY": [
+4,
+3
+],
+"FF PAGE": [
+4,
+3
+],
+"FF SIDES": [
+4,
+3
+],
+"FF SILNY": [
+4,
+3
+],
+"FF STEIN": [
+4,
+3
+],
+"FF SVRPY": [
+4,
+3
+],
+"FF TRIPE": [
+4,
+3
+],
+"INT F-111": [
+50,
+50
+],
+"INT F-14": [
+18,
+18
+],
+"INT F-15": [
+28,
+28
+],
+"INT F-16": [
+20,
+20
+],
+"INT F-18": [
+16,
+16
+],
+"INT M23": [
+18,
+18
+],
+"INT M25": [
+26,
+26
+],
+"INT M29": [
+16,
+16
+],
+"INT M31": [
+32,
+32
+],
+"INT S24": [
+38,
+38
+],
+"INT S27": [
+24,
+24
+],
+"INT Y36": [
+12,
+12
+],
+"NE DD DERUY": [
+4,
+3
+],
+"NE FF BNKRT": [
+4,
+3
+],
+"NE FF BTRES": [
+4,
+3
+],
+"NE FF EVSTN": [
+4,
+3
+],
+"NE FF KRNTR": [
+4,
+3
+],
+"NE FF PHEIN": [
+4,
+3
+],
+"NE FF VGALN": [
+4,
+3
+],
+"NE FF WDEWT": [
+4,
+3
+],
+"NE RCN P-3": [
+70
+],
+"NO FF BERGN": [
+3,
+2
+],
+"NO FF NRVIK": [
+3,
+2
+],
+"NO FF OSLO": [
+3,
+2
+],
+"NO FF STVGR": [
+3,
+2
+],
+"NO INT F-16": [
+20,
+20
+],
+"NO PC PCS1": [
+5,
+5
+],
+"NO PC PCS2": [
+5,
+5
+],
+"NO PC PCS3": [
+5,
+5
+],
+"NO RCN P-3": [
+70,
+70
+],
+"NO SS KAURA": [
+1,
+1
+],
+"NO SS KUNNA": [
+1,
+1
+],
+"NO SS KYA": [
+1,
+1
+],
+"NO SS SKLNA": [
+1,
+1
+],
+"NO SS STADT": [
+1,
+1
+],
+"NO SS STORD": [
+1,
+1
+],
+"NO SS ULA": [
+1,
+1
+],
+"RCN ATL": [
+70,
+70
+],
+"RCN B12": [
+36,
+36
+],
+"RCN I38": [
+60,
+60
+],
+"RCN NIM": [
+70,
+70
+],
+"RCN P3": [
+70
+],
+"RCN S3": [
+40,
+40
+],
+"RCN T16-D": [
+60,
+60
+],
+"RCN T95-D": [
+160,
+160
+],
+"RCN T95-F": [
+160,
+160
+],
+"SB DNSKY": [
+2,
+1
+],
+"SB KLMYA": [
+2,
+1
+],
+"SB KLSKY": [
+2,
+1
+],
+"SB KRLSK": [
+2,
+1
+],
+"SB KSNGV": [
+2,
+1
+],
+"SB UKRNA": [
+2,
+1
+],
+"SB VLGDA": [
+2,
+1
+],
+"SN ABLGN": [
+3,
+2
+],
+"SN AMUR": [
+2,
+1
+],
+"SN CASAB": [
+3,
+2
+],
+"SN DESNA": [
+2,
+1
+],
+"SN DNEPR": [
+2,
+1
+],
+"SN DON": [
+3,
+2
+],
+"SN FDZHR": [
+3,
+2
+],
+"SN FKZLV": [
+3,
+2
+],
+"SN GATO": [
+2,
+2
+],
+"SN GROTN": [
+3,
+2
+],
+"SN GVROV": [
+3,
+2
+],
+"SN IKNEV": [
+3,
+2
+],
+"SN JACK": [
+2,
+1
+],
+"SN LAJLA": [
+3,
+2
+],
+"SN LENA": [
+2,
+1
+],
+"SN LNSKY": [
+3,
+2
+],
+"SN LPCMB": [
+1,
+1
+],
+"SN MKALN": [
+3,
+2
+],
+"SN NPNWS": [
+3,
+2
+],
+"SN OKA": [
+2,
+1
+],
+"SN OLYPA": [
+3,
+2
+],
+"SN PHENX": [
+3,
+2
+],
+"SN POGY": [
+2,
+1
+],
+"SN POPOV": [
+3,
+2
+],
+"SN PPSLV": [
+4,
+3
+],
+"SN SAPHR": [
+3,
+2
+],
+"SN SNOOK": [
+2,
+1
+],
+"SN TUNNY": [
+2,
+1
+],
+"SN VCHKV": [
+3,
+2
+],
+"SN VFGNR": [
+3,
+2
+],
+"SN VOLGA": [
+3,
+2
+],
+"SN WHALE": [
+2,
+1
+],
+"SN YGAGR": [
+3,
+2
+],
+"SS CCHER": [
+1,
+1
+],
+"SS CHSKY": [
+1,
+1
+],
+"SS KVSKY": [
+1,
+1
+],
+"SS LIVNY": [
+1,
+1
+],
+"SS LPRYA": [
+1,
+1
+],
+"SS MGNIT": [
+1,
+1
+],
+"SS MTSKY": [
+1,
+1
+],
+"SS PSYCH": [
+1,
+1
+],
+"SS SEVRS": [
+1,
+1
+],
+"SS SGRCH": [
+1,
+1
+],
+"SS ULVSK": [
+1,
+1
+],
+"SS VLDMR": [
+1,
+1
+],
+"SS YLETS": [
+1,
+1
+],
+"SS YRSKY": [
+1,
+1
+],
+"ST DIXON": [
+3,
+2
+],
+"ST KLKYN": [
+2,
+1
+],
+"ST VDYEV": [
+2,
+1
+],
+"TK CNSTO": [
+3,
+2
+],
+"TK ILIM": [
+2,
+1
+],
+"TK IRKUT": [
+2,
+1
+],
+"TK KAISR": [
+3,
+2
+],
+"TK KOIDA": [
+2,
+1
+],
+"TK WLMET": [
+3,
+2
+],
+"UK AA ELK": [
+3,
+2
+],
+"UK AA INTPD": [
+3,
+2
+],
+"UK AA NRLND": [
+3,
+2
+],
+"UK AA SBDVR": [
+3,
+2
+],
+"UK AA SLNCT": [
+3,
+2
+],
+"UK AA STRIS": [
+3,
+2
+],
+"UK AEW SKNG": [
+8
+],
+"UK AM FAUST": [
+3,
+2
+],
+"UK AM FGRGE": [
+3,
+2
+],
+"UK AM RGENT": [
+3,
+2
+],
+"UK ATK BUC": [
+36,
+36
+],
+"UK CV ILTRS": [
+4,
+3
+],
+"UK CV INVCL": [
+4,
+3
+],
+"UK DD BRMHM": [
+4,
+3
+],
+"UK DD BRSTL": [
+4,
+3
+],
+"UK DD GLSGW": [
+4,
+3
+],
+"UK DD LVRPL": [
+4,
+3
+],
+"UK DD MNCTR": [
+4,
+3
+],
+"UK DD YORK": [
+4,
+3
+],
+"UK EW CAN": [
+14,
+14
+],
+"UK FF ACTVE": [
+4,
+3
+],
+"UK FF ANDRM": [
+4,
+3
+],
+"UK FF ARROW": [
+4,
+3
+],
+"UK FF BDSWD": [
+4,
+3
+],
+"UK FF BOXER": [
+4,
+3
+],
+"UK FF BTAXE": [
+4,
+3
+],
+"UK FF CMBIA": [
+4,
+3
+],
+"UK FF LONDON": [
+4,
+3
+],
+"UK FF MNRVA": [
+4,
+3
+],
+"UK FF NRFLK": [
+4,
+3
+],
+"UK FF PHEBE": [
+4,
+3
+],
+"UK FF SCYLA": [
+4,
+3
+],
+"UK FF SHFLD": [
+4
+],
+"UK INT HAR": [
+10,
+10
+],
+"UK INT PHN": [
+24,
+24
+],
+"UK INT TOR": [
+24,
+24
+],
+"UK RCN NIM": [
+70
+],
+"UK SN CONQR": [
+2,
+1
+],
+"UK SN SPRTN": [
+2,
+1
+],
+"UK SN SUPRB": [
+2,
+1
+],
+"UK SN TALNT": [
+3,
+2
+],
+"UK SN TFGLR": [
+3,
+2
+],
+"UK SN WRSPT": [
+2,
+1
+],
+"UK SS OTUS": [
+1,
+1
+],
+"UK SS UPHLD": [
+1,
+1
+],
+"UK TK BAYLF": [
+3,
+2
+],
+"UK TK OLNA": [
+3,
+2
+],
+"UK TK OLWEN": [
+3,
+2
+],
+"UL TK BLRVR": [
+3,
+2
+],
+"WG DD MLDR": [
+4,
+3
+]
+}

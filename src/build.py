@@ -14,6 +14,7 @@ This file is the module. Edit it (and layout.py), rebuild, never hand-edit build
 import collections
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -172,10 +173,11 @@ def furniture(x, zoom_start=4, hexes=True, main=False):
     no text and no icon, which Vassal hides."""
     x.leaf(V.MAPP + 'StackMetrics', bottom=40, color='', disabled='false', downDistance=-6, exSepX=10, exSepY=16,
            unexSepX=6, unexSepY=8, top=38)
+    own = custom and main   # the main map's own classes: FleetMap draws the three views (fleet.LastMoved, fleet.ZoomKeys)
     for cls in ('ForwardToKeyBuffer', 'Scroller', 'ForwardToChatter', 'MenuDisplayer', 'MapCenterer',
                 'StackExpander', 'PieceMover', 'KeyBufferer', 'SelectionHighlighters'):
-        x.leaf(V.MAPP + cls)
-    own = custom and main   # the main map's own classes: FleetMap draws the three views (fleet.LastMoved, fleet.ZoomKeys)
+        # the main map's mover checks each move by the rules (fleet.RulesMover, rule 5.0)
+        x.leaf(f'{PKG}.RulesMover' if own and cls == 'PieceMover' else V.MAPP + cls)
     x.leaf(f'{PKG}.LastMoved' if own else V.MAPP + 'HighlightLastMoved', color='255,200,0', enabled='true', thickness=3)
     x.leaf(f'{PKG}.ZoomKeys' if own else V.MAPP + 'Zoomer', inButtonText='', inIconName='', inTooltip='Zoom in', outButtonText='', outIconName='',
            outTooltip='Zoom out', pickButtonText='', pickIconName='', pickTooltip='Select Zoom', zoomInKey='61,130',
@@ -237,7 +239,8 @@ if custom:
     # the saved game and a bot; the map's card shows it (fleet.PlayPanel)
     V.global_properties(x, [('Play', '', 'The Sequence of Play state (fleet.Play)'), ('GameTurn', '1', 'Game Turn'),
                             ('Phase', '', 'Phase of the Sequence of Play'), ('Level', 'Advanced', 'Game level'),
-                            ('Turns', '0', 'Game length in Game Turns (0: none set)')])
+                            ('Turns', '0', 'Game length in Game Turns (0: none set)'),
+                            ('Moves', '', 'The units activated in this Action Segment (fleet.Moves)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
            nexthotkey='84,585', prevhotkey='84,195', reportFormat='* <$PlayerName$> Game Turn $turn$: $level2$',
@@ -328,6 +331,35 @@ for sc in SETUPS:
         lines += ['\t'.join(['U', u['name'], str(u['x']), str(u['y'])]) for u in g['units']]
 with open(os.path.join(WORK, 'scenarios.txt'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines) + '\n')
+
+# the movement data (fleet.Terrain): each hex's terrain, the all-land hexsides, the bases and the Norwegian coastal
+# hexes, for the base map and the French map (src/terrain.json, made by src/mapdata/terrain.py from the map pictures);
+# each unit's Movement Allowance, front and reverse (src/movement.json, read from the counters); and the Task Force
+# Display boxes. Lines: MAP base|french / H c r terrain flags / W c r c r / B c r kind side name / N c r /
+# U name front back / T side n c r
+with open(os.path.join(ROOT, 'src', 'terrain.json')) as f:
+    TERRAIN = json.load(f)
+with open(os.path.join(ROOT, 'src', 'movement.json')) as f:
+    MA = json.load(f)
+mv = []
+for key, data in (('base', TERRAIN), ('french', TERRAIN['french'])):
+    mv.append(f'MAP\t{key}')
+    for h, v in sorted(data['hexes'].items()):
+        mv.append('\t'.join(['H', *h.split(','), v['t'], ('d' if v.get('drift') else '') + ('r' if v.get('ridge') else '')]))
+    for w in data['walls']:
+        mv.append('\t'.join(['W', *w.replace('|', ',').split(',')]))
+    for h, b in sorted(data['bases'].items()):
+        mv.append('\t'.join(['B', *h.split(','), b['kind'], b['side'], b['name']]))
+    for h in data['norway']:
+        mv.append('\t'.join(['N', *h.split(',')]))
+for name, v in sorted(MA.items()):
+    mv.append('\t'.join(['U', name, str(v[0]), str(v[1]) if len(v) > 1 else '-']))
+for (c, r), n in sorted(L.DISPLAYS.items()):
+    m = re.match(r'(NATO|Soviet) Task Force Display, TF(\d) box', n)
+    if m:
+        mv.append('\t'.join(['T', m.group(1), m.group(2), str(c), str(r)]))
+with open(os.path.join(WORK, 'movement.txt'), 'w', encoding='utf-8') as f:
+    f.write('\n'.join(mv) + '\n')
 
 with open(os.path.join(WORK, 'buildFile.xml'), 'w', encoding='utf-8') as f:
     f.write(x.text())

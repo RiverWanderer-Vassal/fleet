@@ -126,4 +126,28 @@ Status on 2026-12-05:
   first-player die (the scan of Mark's rule book has "GM rolls all dice" pencilled in; the printed rule has the
   NATO player roll). Back: the last steps, never across a roll (coordinator's undo design). Tests: `sequence` in
   Check.java (Play.rigged sets the die; Play.lastLog holds the last step's log).
-- Next: movement (v0.7.0: activated units, movement allowance, terrain, stacking 6.0), then combat (v0.8.0).
+- 2026-12-05 (v0.7.0): movement (4.2 to 6.0). `fleet.RulesMover` (the main map's PieceMover) runs `fleet.Moves.after`
+  on every drag; a refused move is undone, the reason goes on the card (`Moves.lastRefusal`) and in this player's chat.
+  Activation state in global property `Moves` (segment key | units done | current activation | hexes left | full
+  speed); `Moves.back` holds the moves of this player's turn (Back takes them back first, then Play's steps). The
+  card's "Done" refuses while a hex has more than 12 surface combat units (6.0). `Moves.reachFor` lights the reachable
+  hexes on press (`FleetMap.reach`, drawn in every view). Tests: `movement` in Check.java (`Moves.drag(pieces,
+  printed hex)` drags as a player).
+  - Data: `src/movement.json`, each unit's Movement Allowance front/reverse, read from the counter pictures (the
+    top-left number; 176 by a small OCR, 133 by eye) and checked against the project's data sheets (FLEET Orig
+    Values.xlsx): 5 differ. The French FF INVLE, BOUAN and MLHER print 3 (sheet 4): the counters win. UK AM FGRGE
+    and FAUST: the v2.0b counters print 2/2, but the rule book's own picture of the FGRGE counter (page 4) and the
+    sheet give 3/2: we use 3/2 (the original counter). `src/terrain.json` from `src/mapdata/terrain.py` (run on
+    map.gif and map-french.png): each hex sea/coast/fiord (the map's purple)/land/pack (white beyond the limit of
+    permanent ice), drift ice and ridges marked; all-land hexsides (the rule book's example 3720 to 3820 is one);
+    the 39 bases (+7 on the French map) listed by hand from the symbols (flag = landing strip, plane = airfield,
+    anchor = port; no port/airfield symbols on this redrawn map); the Norwegian coastal hexes (mainland coast and
+    its islands, North Cape to south of Bergen; Svalbard, Jan Mayen and Pechenga left out: our reading of 5.2).
+  - Readings: an air unit's drag must end on a friendly airfield (no attacks yet); carrier aircraft cannot leave
+    their display until combat comes; a drag is a move that ends there (no ending on enemy units or bases, even
+    with allowance left); full speed is taken when a submarine is dragged one hex beyond its allowance (logged);
+    a Local Detection marker already on it is turned to Strategic. Drift ice counts as sea and ridges are ignored
+    (Basic and Intermediate, 5.0 note); the Advanced Game's drift ice (16.2) is not checked yet. Outside the Action
+    Phase, units cannot move hex to hex; moves to and from displays are free (Task Forces, CAP, reinforcements).
+- Next: combat (v0.8.0), with air units attacking on the way and carrier aircraft flying from their carriers;
+  Detection markers carried along with their units.
