@@ -150,5 +150,21 @@ Status on 2026-12-05:
     a Local Detection marker already on it is turned to Strategic. Drift ice counts as sea and ridges are ignored
     (Basic and Intermediate, 5.0 note); the Advanced Game's drift ice (16.2) is not checked yet. Outside the Action
     Phase, units cannot move hex to hex; moves to and from displays are free (Task Forces, CAP, reinforcements).
-- Next: combat (v0.8.0), with air units attacking on the way and carrier aircraft flying from their carriers;
-  Detection markers carried along with their units.
+- 2026-12-05 (v0.7.2): Mark was stuck in scenario 1 with only Back on the card: his computer held the Soviet side,
+  so `Play.may` hid NATO's choices. Now a side no other player holds (`Play.heldBy`, from the PlayerRoster) can be
+  played from any computer, and the card says who it waits for (`Play.waitingFor`). Mark asked for click to move,
+  one hex at a time when the route passes within detection range of the enemy: `FleetMap.mousePressed` moves the
+  selected units to a clicked lit hex (`Moves.moveTo`); `Moves.Detection` holds the enemy's zones (9.1: 2 hexes round
+  enemy surface units for a surface mover, 1 round enemy submarines, and only Limited zones for a submarine mover).
+  A move of more than one hex must have a route with no detecting step (a step between two hexes of the same enemy
+  hex's zone, or a Soviet surface unit entering `Terrain.detectCoast`); a one-hex step is always allowed and checked:
+  Local marker on a surface unit; for a submarine a log line asks the players to check ASW 6 (ASW values not read
+  yet: comes with combat). `Moves.carryMarkers` moves the side's Detection marker with a unit leaving its hex
+  (surface: a copy if surface units stay, 9.3; submarine: only if no unit of its side stays, else a log line).
+  Reach lighting: 3/4 = the next hexes where a step detects (red). Coasts for 9.2 in `src/terrain.json`
+  `detect_coast` (terrain.py `mainland_coast`: flood fill of land joined to Scotland/England/Norway; Lewis joined
+  only by its label, left out by hand; Northern Ireland is not Great Britain; island-only hexes 3314, 3315, 3927
+  left out). Fixed: terrain.py read the French map's sea (173,243,255) as land; `picture()` now snaps colours
+  within 8 steps to the map's own, and the French dataset has 91 land hexsides (was 67, the base map's).
+- Next: combat (v0.8.0), with air units attacking on the way and carrier aircraft flying from their
+  carriers, and the ASW values (also for detecting submarines, 9.2).

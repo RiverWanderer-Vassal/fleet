@@ -381,6 +381,22 @@ public class Check extends VassalTest {
    * fighters at an airfield, submarines one at a time, full speed and its Strategic Detection marker, pack ice.
    */
   @SuppressWarnings("unchecked")
+  /** The Detection marker of this side in the hex: 0 none, 1 Local, 2 Strategic. */
+  static int detectAt(int printed, String side) {
+    for (GamePiece p : all()) {
+      if ("Detect".equals(p.getName()) && side.equals(p.getProperty("Side")) && p.getPosition().equals(hex(printed))) {
+        return "2".equals(String.valueOf(p.getProperty("Face_Level"))) ? 2 : 1;
+      }
+    }
+    return 0;
+  }
+
+  /** The Terrain key of a printed hex number. */
+  static int hexKey(int printed) {
+    final int c = printed / 100, r = printed % 100 + (c % 2 == 1 ? 0 : 1);
+    return c * 1000 + r;
+  }
+
   static void movement(GameModule gm) {
     try {
       final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
@@ -427,15 +443,32 @@ public class Check extends VassalTest {
     }
     catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
 
+    // TULA's Detection Zones reach two hexes (9.1): a drag that would pass from one of their hexes to another is
+    // refused, and the unit moves into them one hex at a time (9.2)
+    refused("through the Soviet ship's Detection Zone in one drag", drag(3023, scott, npnws), "On the way there it would be detected (9.2)");
     // a stack dragged: the destroyer moves; the submarine stays (only surface units now)
-    expect("NATO surface: SCOTT with the submarine dragged along", drag(3023, scott, npnws), true);
-    expect("SCOTT moved", at(scott, 3023), true);
+    expect("NATO surface: SCOTT with the submarine dragged along", drag(3022, scott, npnws), true);
+    expect("SCOTT moved", at(scott, 3022), true);
     expect("NPNWS stayed", at(npnws, 3020), true);
-    logged("the move's log", movesLog(), "NATO moves DD SCOTT 3 hexes within the Norwegian Sea Zone (1 of 4 left; 5.1)");
+    logged("the move's log", movesLog(), "NATO moves DD SCOTT 2 hexes within the Norwegian Sea Zone (2 of 4 left; 5.1)");
     logged("the submarine's log", movesLog(), "SN NPNWS stays where it was: only NATO's surface units move now (4.1, 4.2).");
-    refused("past the allowance", drag(3020, scott), "it is 3 hexes away by sea; the Movement Allowance left is 1 (5.1)");
+    expect("into the zone from outside: not detected", detectAt(3022, "NATO"), 0);
+    try {
+      final java.lang.reflect.Method rf = moves.getDeclaredMethod("reachFor", java.util.Collection.class);
+      rf.setAccessible(true);
+      final java.util.Map<?, ?> r = (java.util.Map<?, ?>) rf.invoke(null, java.util.Arrays.asList(scott));
+      expect("the next hex in the zone is lit as a detected step", r.get(hexKey(3023)), 3);
+      expect("back out of the zone: lit as an ordinary move", r.get(hexKey(3021)), 1);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    refused("past the allowance", drag(3019, scott), "it is 3 hexes away by sea; the Movement Allowance left is 2 (5.1)");
+    expect("one hex, from one hex of TULA's zone to another", drag(3023, scott), true);
+    logged("detected", movesLog(), "DD SCOTT moves directly from one hex of the Detection Zone of Soviet units in the Norwegian Sea Zone to another: it is detected, and a Local Detection marker goes on it (9.2).");
+    expect("a Local Detection marker on SCOTT", detectAt(3023, "NATO"), 1);
     refused("onto an enemy ship", drag(3024, scott), "never end their move with enemy units (5.2, 6.0)");
     expect("SCOTT stays put after a refusal", at(scott, 3023), true);
+    expect("Back takes back the step", act("back", ""), true);
+    expect("and its marker", detectAt(3023, "NATO"), 0);
     expect("Back takes back the move", act("back", ""), true);
     expect("SCOTT back where it started", at(scott, 3020), true);
     refused("Soviet units wait", drag(3025, tula), "It is NATO's turn to activate units: Soviet units wait (4.1)");
@@ -466,7 +499,14 @@ public class Check extends VassalTest {
     rig(2);
     expect("then done", act("done", ""), true);
     expect("Soviet's turn", prop(gm, "Play").endsWith("|Soviet|"), true);
-    act("pass", "Surface");
+    // a Soviet ship entering a coastal hex of Norway or Great Britain is detected (Strategic, 9.2)
+    act("declare", "Surface");
+    final GamePiece kirov = place(gm, "CG TULA", hex(3826));
+    refused("two hexes to the Norwegian coast", drag(3725, kirov), "On the way there it would be detected (9.2)");
+    expect("one hex into a Norwegian coastal hex", drag(3825, kirov), true);
+    logged("Strategic", movesLog(), "CG TULA enters a coastal hex of Norway: it is detected, and a Strategic Detection marker goes on it (9.2).");
+    expect("a Strategic Detection marker on it", detectAt(3825, "Soviet"), 2);
+    act("done", "");
     expect("2nd Action Segment, NATO first", prop(gm, "Play").contains("|2|NATO|2|"), true);
 
     // aircraft: from a friendly airfield to a friendly airfield within range; four fighters at most (5.4, 6.0)

@@ -34,7 +34,7 @@ public final class Terrain {
   /** One map's movement data. */
   static final class Data {
     final java.util.Map<Integer, String> kind = new HashMap<>();   // hex key -> sea, coast, fiord, land, pack
-    final Set<Integer> drift = new HashSet<>(), walls = new HashSet<>(), norway = new HashSet<>();
+    final Set<Integer> drift = new HashSet<>(), walls = new HashSet<>(), norway = new HashSet<>(), detectCoast = new HashSet<>();
     final java.util.Map<Integer, String[]> bases = new HashMap<>();  // hex key -> {kind, side, name}
   }
 
@@ -70,6 +70,7 @@ public final class Terrain {
           break;
         case "B": d.bases.put(key(Integer.parseInt(f[1]), Integer.parseInt(f[2])), new String[] {f[3], f[4], f[5]}); break;
         case "N": d.norway.add(key(Integer.parseInt(f[1]), Integer.parseInt(f[2]))); break;
+        case "D": d.detectCoast.add(key(Integer.parseInt(f[1]), Integer.parseInt(f[2]))); break;
         case "U": MA.put(f[1], new int[] {Integer.parseInt(f[2]), "-".equals(f[3]) ? -1 : Integer.parseInt(f[3])}); break;
         case "T": TF_BOXES.computeIfAbsent(f[1] + " " + f[2], x -> new ArrayList<>())
                     .add(key(Integer.parseInt(f[3]), Integer.parseInt(f[4]))); break;
@@ -135,6 +136,12 @@ public final class Terrain {
     return false;
   }
 
+  /**
+   * A coastal hex of Great Britain or Norway, not one made up only of islands, nor Spitsbergen (9.2: a Soviet surface
+   * unit entering one is detected).
+   */
+  static boolean detectCoast(int k) { return data().detectCoast.contains(k); }
+
   /** A friendly airfield for this side (5.4, 5.5: NATO air units may use any NATO airfield; never a landing strip). */
   static boolean friendlyAirfield(int k, String side) {
     final String[] b = base(k);
@@ -179,7 +186,10 @@ public final class Terrain {
   }
 
   /** The hexes reachable from hex `from` in at most `ma` hexes, each with its distance (breadth first). */
-  static java.util.Map<Integer, Integer> reach(int from, int ma, Mover m) {
+  static java.util.Map<Integer, Integer> reach(int from, int ma, Mover m) { return reach(from, ma, m, null); }
+
+  /** As {@link #reach(int, int, Mover)}, never taking a step from a hex to the next that `blocked` refuses. */
+  static java.util.Map<Integer, Integer> reach(int from, int ma, Mover m, java.util.function.BiPredicate<Integer, Integer> blocked) {
     final java.util.Map<Integer, Integer> d = new HashMap<>();
     d.put(from, 0);
     final Deque<Integer> q = new ArrayDeque<>();
@@ -189,7 +199,7 @@ public final class Terrain {
       final int dh = d.get(h);
       if (dh >= ma || (h != from && m.stops(h))) continue;
       for (int n : neighbours(h)) {
-        if (n < 0 || d.containsKey(n) || m.barrier(h, n) != null) continue;
+        if (n < 0 || d.containsKey(n) || m.barrier(h, n) != null || (blocked != null && blocked.test(h, n))) continue;
         d.put(n, dh + 1);
         q.add(n);
       }
