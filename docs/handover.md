@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
-Status on 2026-12-04:
-- **Version:** v0.3.1 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+Status on 2026-12-05:
+- **Version:** v0.4.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -86,3 +86,18 @@ Status on 2026-12-04:
 - The "Compleat 2nd Fleet.pdf" in the Upgrade + Expansion module: not yet read (may hold the expansion rules).
 - Then 3rd, 5th, 6th and 7th Fleet.
 - Who made the v2.0b module art: not named in the module; credit them if found.
+
+- 2026-12-05 (v0.4.0): Mark: "I'm still not seeing the board rendering and contorls like in CCN-ue and now waterloo
+  200. fix that too." Core has no shared button column yet, so Waterloo 200's classes were ported (game code, not
+  core): `FleetMap` (the main map, a Vassal Map: Flat, Standing perspective, Standing isometric; pref `Fleet_View`,
+  camera `Fleet_Elevation`, tab "2nd Fleet"; `View`), `Tilt` (W200's camera, unchanged but the package), `Buttons`
+  (zoom in/out, whole map, view in turn, Save Image, #comment line), `ZoomKeys` (no toolbar zoom buttons; the
+  map's own wheel: plain pans, Shift across, Ctrl/Cmd zooms about the pointer, Alt raises the camera) and
+  `LastMoved`. Our reading for a counter game: in the standing views counters lie flat on the tilted board with a
+  card edge (`FleetMap.CARD` 9 map units), each stack a pile offset as in the flat view; a click on a counter maps
+  to that counter's own point (`hitCounter`). The Strategic Air Displays stay plain Vassal maps. Checks: `views`
+  in Check.java (each view: a board point returns, the top of a pile of three is found where drawn, the map
+  draws; pictures out/view-N.png). If core later ships a shared button column, move to it.
+- Next: v0.5.0 the rule book's scenarios as ready set-ups (13.1-13.5, 15.1-15.4, 10 "Dance of the Vampires", PL
+  set-ups); the v2.0b module's saves are a cross-check only (decoded with the !VCSK XOR, piece image and
+  map.gif position per counter); then the palette (v0.6.0) and automation.

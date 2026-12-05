@@ -1,3 +1,12 @@
+v0.4.0
+- The map's views, as in the Commands & Colors UE modules and Waterloo 200: Flat, Standing (perspective) and
+  Standing (isometric). In the standing views the map is tilted away from you and the counters lie on it as on a
+  table, each stack a pile. Change the view at any time with the View button on the map or in Preferences
+  (2nd Fleet); Alt (Option) + mouse wheel raises or lowers the camera.
+- Buttons down the map's right edge: zoom in, zoom out, the whole map, the view, save a picture, and add a
+  comment to the game's log.
+- The mouse wheel moves the map (Shift: across); Ctrl or Cmd + wheel, or two fingers on a trackpad, zooms smoothly
+  about the pointer.
 v0.3.1
 - Toolbar buttons each have an icon beside their text, so no button's first letter is cut off (seen on the Mac).
 - The die button reads "d10" (it read "2d6").
