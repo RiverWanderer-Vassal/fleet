@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-05:
-- **Version:** v0.5.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.6.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -115,4 +115,15 @@ Status on 2026-12-05:
   `printed_hex`; Check.hex): Kilpyavr 3806, Reykjavik 1830, Rosyth 3834 confirmed on the map picture. Geometry and
   zones were right; only the numbers for Mark and the code changed. And 15 v2.0b counters (the first PieceSlot of
   each list) were missing from `src/pieces.json`; added, with their pictures in art-private (and the project's copy).
-- Next: the palette (v0.6.0), then convenience and automation toward a bot.
+- 2026-12-05 (v0.6.0): Mark: "Facilitating the sequence of play, movement and combat rules?" Step 1, the Sequence
+  of Play: `fleet.Play` (state in global properties `Play` (encoded, see Play.State), `GameTurn`, `Phase`,
+  `Level`, `Turns`; the custom build drops the TurnTracker) and `fleet.PlayPanel` (a card at the map's top left;
+  Mark dislikes prompts in a top bar, so it is small, and a click on one's own unit offers the unit-type choice
+  there). Phases by level from rule 3.0 (A, B, C, F Advanced; O Intermediate+; D, H, I, N and the Mine Segment are
+  optional rules, off). Our readings: Introductory scenarios use the Basic Game, Intermediate scenarios the
+  Intermediate rules (13.0, 15.0); "all Game Turns are day" there changes darkness only, so the AM strategic
+  cycle and Night terminal cycle still run; a pass uses up a unit type (4.5 example). The module rolls the
+  first-player die (the scan of Mark's rule book has "GM rolls all dice" pencilled in; the printed rule has the
+  NATO player roll). Back: the last steps, never across a roll (coordinator's undo design). Tests: `sequence` in
+  Check.java (Play.rigged sets the die; Play.lastLog holds the last step's log).
+- Next: movement (v0.7.0: activated units, movement allowance, terrain, stacking 6.0), then combat (v0.8.0).
