@@ -3,6 +3,19 @@ v0.7.4
   "Not allowed" in bold red, with a short list: what was tried (the move, the mission or the landing) and why it
   was refused, with the rule number. The chat log gives the same in one line, "Not allowed" in bold red.
 - Back on the card undoes quietly too.
+- Detection is tracked by the module for every ship and submarine (9.0), and the Detection markers follow it. Markers
+  move with their units; a detected stack that splits stays detected in every part. Undetected ships that end an
+  Action Segment with detected ships are detected too (9.3).
+- Click to detect in the Strategic Detection Segment: select an enemy stack or submarine in a zone where you have
+  Reconnaissance units and click its button on the card. For a submarine the module rolls the die and you click the
+  table's result. The unit that detected goes to its Return to Base box (9.2).
+- The markers come off as the rules say: Local ones in the Local Detection Removal Phase unless the unit is still in
+  an enemy Detection Zone, Strategic ones in the Night (9.5). The Local Detection Phase puts Local markers on enemy
+  ships in your Detection Zones (9.2). Where a submarine's detection hangs on ASW values, the card has a button.
+- The tracks: the Game Turn marker moves along the Game Turn Track, the Armistice marker starts an Advanced Game in
+  its Start box, and the Action Segment markers go on the Actions track and come off at the end of the Action
+  Phase (4.5, 28.3).
+- Games saved with v0.7.3 load: the Detection markers on the map are read as the units' status.
 v0.7.3
 - The Strategic Air Phase step by step (rule 7.0). The card gives each segment's steps and a checkpoint drawn from
   the Strategic Air Displays: in the Allocation Segment the three steps (mission, zone, drag) and how many units are

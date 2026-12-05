@@ -338,33 +338,33 @@ public final class Moves {
       log.add(("fiord".equals(Terrain.kind(to)) ? "Entering a fiord" : "Entering pack ice") + " ends the move (5.2, 5.3).");
       st.left = 0;
     }
-    // Detection markers go with their units (9.2), and a step within the enemy's Detection Zones may detect them
-    if (!Play.AIR.equals(what)) carryMarkers(go.get(0), start, to, map, tail, log);
+    // Detection markers go with their units (9.2; Detect keeps them in step), and a step within the enemy's
+    // Detection Zones may detect them
     if (fullNow) {
       log.add(names + " moves at full speed, one hex more than its Movement Allowance: a Strategic Detection marker goes on it (5.3).");
-      tail.append(detect(go.get(0)));
+      tail.append(Detect.mark(go, Detect.STRAT));
     }
     if (watch != null && d == 1) {
       if (Play.SURFACE.equals(what) && Terrain.detectCoast(to) && "Soviet".equals(side)) {
-        final boolean had = strategic(go.get(0));
+        final boolean had = Detect.STRAT.equals(Detect.level(go.get(0)));
         log.add(names + " enters a coastal hex of " + (Terrain.data().norway.contains(to) ? "Norway" : "Great Britain")
                 + (had ? " (it already has a Strategic Detection marker; 9.2)."
                        : ": it is detected, and a Strategic Detection marker goes on it (9.2)."));
-        tail.append(mark(go.get(0), true));
+        tail.append(Detect.mark(go, Detect.STRAT));
       }
       final int by = watch.by(start, to);
       if (by >= 0 && Play.SURFACE.equals(what)) {
-        final boolean had = marked(go.get(0));
+        final boolean had = Detect.detected(go.get(0));
         log.add(names + " moves directly from one hex of the Detection Zone of " + other(side) + " units in "
                 + Terrain.place(map, by) + " to another" + (had ? " (it already has a Detection marker; 9.2)."
                                                                : ": it is detected, and a Local Detection marker goes on it (9.2)."));
-        tail.append(mark(go.get(0), false));
+        tail.append(Detect.mark(go, Detect.LOCAL));
       }
       else if (by >= 0) {
         log.add(names + " moves directly from one hex of the Limited Detection Zone of " + other(side) + " units in "
                 + Terrain.place(map, by) + " to another: if those units have a combined ASW value of 6 or more, it is"
-                + " detected and a Local Detection marker goes on it (9.2). Check the counters: the module does not read"
-                + " ASW values yet.");
+                + " detected and a Local Detection marker goes on it (9.2): if so, select it and click \"Detect it\" on the"
+                + " card (the module does not read ASW values yet).");
       }
     }
     if (!stayed.isEmpty()) {
@@ -372,6 +372,7 @@ public final class Moves {
               + (stayed.size() == 1 ? "it was" : "they were") + ": only " + side + "'s " + Play.typeWord(what)
               + " units move now (4.1, 4.2).");
     }
+    tail.append(Detect.sync());   // the markers of the units that moved, and of those left behind (9.2, 9.3)
     tail.append(Play.set("Moves", st.toString()));
     for (String l : log) {
       final Command chat = Play.chat("* " + l);
@@ -396,87 +397,7 @@ public final class Moves {
     return m;
   }
 
-  /** A Strategic Detection marker on the submarine (5.3): its side's Detection marker, Strategic face up (9.2). */
-  static Command detect(GamePiece sub) { return mark(sub, true); }
-
   static final KeyStroke FLIP = KeyStroke.getKeyStroke(KeyEvent.VK_F, InputEvent.CTRL_DOWN_MASK);
-
-  /** The Detection markers of this side in this hex (9.2: a marker is the side's of the unit it is on). */
-  static List<GamePiece> markersIn(int hex, String side) {
-    final List<GamePiece> out = new ArrayList<>();
-    for (GamePiece q : leaves(main())) {
-      if ("Detect".equals(name(q)) && side.equals(side(q)) && Terrain.hexAt(q.getPosition()) == hex) out.add(q);
-    }
-    return out;
-  }
-
-  static boolean marked(GamePiece unit) { return !markersIn(Terrain.hexAt(unit.getPosition()), side(unit)).isEmpty(); }
-
-  static boolean strategic(GamePiece unit) {
-    for (GamePiece q : markersIn(Terrain.hexAt(unit.getPosition()), side(unit))) if (reversed(q)) return true;
-    return false;
-  }
-
-  /**
-   * A Detection marker on the unit: a Local one (front), or a Strategic one (reverse). A unit has one marker at most;
-   * a Local marker becomes Strategic when the unit is detected strategically, and is otherwise not detected again (9.2).
-   */
-  static Command mark(GamePiece unit, boolean strategic) {
-    final Map map = main();
-    final List<GamePiece> had = markersIn(Terrain.hexAt(unit.getPosition()), side(unit));
-    if (!had.isEmpty()) {
-      final GamePiece q = had.get(0);
-      return strategic && !reversed(q) ? q.keyEvent(FLIP) : new NullCommand();
-    }
-    for (PieceSlot s : GameModule.getGameModule().getAllDescendantComponentsOf(PieceSlot.class)) {
-      if ("Detect".equals(s.getConfigureName()) && side(unit).equals(String.valueOf(s.getPiece().getProperty("Side")))) {
-        final GamePiece m = PieceCloner.getInstance().clonePiece(s.getPiece());
-        final Command c = map.placeOrMerge(m, unit.getPosition());
-        return strategic ? c.append(m.keyEvent(FLIP)) : c;
-      }
-    }
-    return new NullCommand();
-  }
-
-  /**
-   * After a ship or submarine moved from hex `from` to hex `to`: its side's Detection marker left in `from` goes with
-   * it (9.2). Surface units are detected by hex (9.3): if surface units of the side stay behind, both groups stay
-   * detected and the moving one takes a marker of the same face. A submarine takes the marker only if no unit of its
-   * side is left behind; otherwise whose marker it is cannot be told, and the log asks the player.
-   */
-  static void carryMarkers(GamePiece unit, int from, int to, Map map, Command tail, List<String> log) {
-    if (from == to) return;
-    final String side = side(unit);
-    final List<GamePiece> left = markersIn(from, side);
-    if (left.isEmpty() || marked(unit)) return;
-    final GamePiece m = left.get(0);
-    final Point at = unit.getPosition();
-    boolean others = false, surfaceLeft = false;
-    for (GamePiece q : unitsIn(from)) {
-      if (!side.equals(side(q))) continue;
-      others = true;
-      if (Play.SURFACE.equals(what(q))) surfaceLeft = true;
-    }
-    final String face = reversed(m) ? "Strategic" : "Local";
-    if (Play.SURFACE.equals(what(unit))) {
-      if (!surfaceLeft) {
-        tail.append(map.placeOrMerge(m, at));
-        log.add("Its " + face + " Detection marker goes with it (9.2).");
-      }
-      else {
-        final Command c = mark(unit, reversed(m));
-        tail.append(c);
-        log.add("The surface units it left were detected with it: both keep a " + face + " Detection marker (9.3).");
-      }
-    }
-    else if (!others) {
-      tail.append(map.placeOrMerge(m, at));
-      log.add("Its " + face + " Detection marker goes with it (9.2).");
-    }
-    else {
-      log.add("If the Detection marker left behind is this submarine's, move it with the submarine (9.2, 9.3).");
-    }
-  }
 
   static String other(String side) { return Play.other(side); }
 

@@ -67,14 +67,16 @@ def counter(p):
     # Ctrl+D reports first, then removes (a report after the removal no longer knows the place)
     traits = [trigger('Remove', (KEY_DELETE, 130), [(KEY_REPORT_RM, 195), (KEY_DELETE, 195)], 'Remove'),
               report([(KEY_REPORT_RM, 195)], f'{who} removes $PieceName$ from $CurrentZone$', 'Report removal')]
-    if len(imgs) == 2:
+    # Detection markers are the module's (fleet.Detect): it turns them and logs why, so no Flip menu or report
+    managed = p['name'] == 'Detect'
+    if len(imgs) == 2 and not managed:
         traits.append(report([KEY_FLIP], f'{who} flips $oldPieceName$ in $CurrentZone$ (now $Face$)', 'Report flip'))
     elif len(imgs) > 2:
         traits.append(report([KEY_FLIP], f'{who} changes $oldPieceName$ in $CurrentZone$ to step $Face_Level$ '
                              f'of {len(imgs)}', 'Report step'))
     traits.append(delete('', (KEY_DELETE, 195)))
     if len(imgs) == 2:
-        traits.append(layer('Face', imgs, ['', ''], flip_cmd='Flip', flip_key=KEY_FLIP))
+        traits.append(layer('Face', imgs, ['', ''], flip_cmd='' if managed else 'Flip', flip_key=KEY_FLIP))
         traits.append(calc_prop('Face', '{Face_Level==1 ? "front" : "reverse side"}'))
     elif len(imgs) > 2:
         traits.append(layer('Face', imgs, [''] * len(imgs), flip_cmd='Next step', flip_key=KEY_FLIP))
@@ -248,7 +250,10 @@ if custom:
                             ('Phase', '', 'Phase of the Sequence of Play'), ('Level', 'Advanced', 'Game level'),
                             ('Turns', '0', 'Game length in Game Turns (0: none set)'),
                             ('Moves', '', 'The units activated in this Action Segment (fleet.Moves)'),
-                            ('Strat', '', 'Air units on strategic missions and where they came from (fleet.Strat)')])
+                            ('Strat', '', 'Air units on strategic missions and where they came from (fleet.Strat)'),
+                            ('Detected', '', 'Each ship and submarine detected, Local or Strategic (fleet.Detect)'),
+                            ('SubTry', '', 'A submarine detection roll waiting for its result (fleet.Detect)'),
+                            ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
            nexthotkey='84,585', prevhotkey='84,195', reportFormat='* $PlayerName$: Game Turn $turn$: $level2$',
@@ -377,6 +382,10 @@ for (c, r), n in sorted(L.DISPLAYS.items()):
     m = re.match(r'(NATO|Soviet) Task Force Display, TF(\d) box', n)
     if m:
         mv.append('\t'.join(['T', m.group(1), m.group(2), str(c), str(r)]))
+# the tracks (fleet.Tracks): Game Turn, Actions, Armistice, Time of Year, Soviet Strategy
+for (c, r), n in sorted(L.DISPLAYS.items()):
+    if re.match(r'(Game Turn \d|Actions: |Armistice Track|Time of Year|Soviet Strategy Track)', n):
+        mv.append('\t'.join(['K', n, str(c), str(r)]))
 with open(os.path.join(WORK, 'movement.txt'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(mv) + '\n')
 

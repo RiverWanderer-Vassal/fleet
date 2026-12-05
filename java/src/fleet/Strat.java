@@ -354,6 +354,20 @@ public final class Strat {
     return c;
   }
 
+  /** One air unit on a Reconnaissance mission that detected (or tried to) goes to its Return to Base box (9.2, 7.5). */
+  static Command home(GamePiece a, List<String> log) {
+    final Map m = a.getMap();
+    if (!isDisplay(m)) return new NullCommand();
+    final String[] b = box(m, a.getPosition());
+    if (b == null) return new NullCommand();
+    final String[] from = origins().get(a.getId());
+    final String rtb = rtbBox(from == null ? 0 : distance(from[0], b[0]));
+    final Point at = centre(displaySide(m), b[0], rtb);
+    if (at == null) return new NullCommand();
+    log.add(Moves.name(a) + " goes to the \"" + rtb + "\" box of the " + b[0] + " (9.2, 7.5).");
+    return m.placeOrMerge(a, at);
+  }
+
   /** What still holds the Night's Next phase: units on the displays (7.5), or null. */
   static String stillOut() {
     final List<String> out = new ArrayList<>();
@@ -462,6 +476,10 @@ public final class Strat {
              + "\nEach Reconnaissance unit may put a Strategic Detection marker on one enemy surface unit or stack in"
              + " its zone, or try for one enemy submarine there (Submarine Detection Table; never in pack ice; not by"
              + " INT or ATK units, nor by the Soviet Tu-16D and Tu-95D)."
+             + "\nClick to detect: select an enemy stack or submarine on the map in a zone where you have"
+             + " Reconnaissance units, then click its button on this card. The unit that detected goes to its Return to"
+             + " Base box."
+             + (Detect.hint() != null ? "\n" + Detect.hint() : "")
              + "\nCheckpoint: " + (lines.isEmpty() ? "no Reconnaissance units on the displays." : String.join("; ", lines) + ".")
              + "\nNext phase puts every Reconnaissance unit in its Return to Base box (7.3).";
     default:
