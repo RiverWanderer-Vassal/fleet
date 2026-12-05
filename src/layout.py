@@ -29,6 +29,42 @@ FRENCH = 'with the Biscay Zone'          # board names: '<base board name> with 
 MAP_IMAGE_FRENCH = 'map-french.png'
 SAD_FRENCH = {'NATO': 'SA-NATO-Biscay.gif', 'Soviet': 'SA-SOV-Biscay.gif'}
 
+# The Strategic Air Displays' zone blocks (7.1, 7.5): the top left corner of each block's black frame (its title
+# row is 59 high, then three rows of three 80-pixel boxes), measured on each picture. Boxes, by row: Recon, Int,
+# 3 Zones; Tac Co-ord, Mine, 2 Zones; Occupy, 1 Zone, and the "Return to Base" label (not a box).
+_SV, _BA, _GS, _NS, _IC, _BI, _LS, _NA, _BZ = (
+    'Svalbard Zone', 'Barents Sea Zone', 'Greenland Sea Zone', 'Norwegian Sea Zone', 'Iceland Zone',
+    'British Isles Zone', 'Labrador Sea Zone', 'North Atlantic Zone', 'Biscay Zone')
+SAD_BLOCKS = {
+    'SA-NATO.gif': {_SV: (240, 81), _BA: (640, 81), _GS: (239, 480), _NS: (639, 481), _IC: (239, 882),
+                    _BI: (641, 881), _LS: (241, 1280), _NA: (642, 1281)},
+    'SA-SOV.gif': {_SV: (242, 81), _BA: (641, 81), _GS: (242, 479), _NS: (642, 477), _IC: (242, 880),
+                   _BI: (640, 879), _LS: (240, 1277), _NA: (642, 1280)},
+    'SA-NATO-Biscay.gif': {_SV: (48, 80), _BA: (448, 80), _GS: (47, 479), _NS: (447, 480), _IC: (47, 881),
+                           _BI: (449, 880), _LS: (49, 1279), _NA: (450, 1280), _BZ: (763, 1281)},
+    'SA-SOV-Biscay.gif': {_SV: (57, 90), _BA: (456, 90), _GS: (57, 488), _NS: (457, 486), _IC: (57, 889),
+                          _BI: (455, 888), _LS: (55, 1286), _NA: (457, 1289), _BZ: (769, 1289)},
+}
+SAD_BOXES = [('Reconnaissance', 0, 0), ('Interception', 1, 0), ('Return to Base, 3 Zones', 2, 0),
+             ('Tactical Coordination', 0, 1), ('Mining', 1, 1), ('Return to Base, 2 Zones', 2, 1),
+             ('Return to Base, Occupy', 0, 2), ('Return to Base, 1 Zone', 1, 2)]
+
+
+def sad_boxes(image):
+    """(zone, box name, (x, y, w, h)) for every box of a Strategic Air Display picture."""
+    out = []
+    for zone, (x0, y0) in SAD_BLOCKS[image].items():
+        for box, c, r in SAD_BOXES:
+            out.append((zone, box, (x0 + 80 * c, y0 + 59 + 80 * r, 80, 80)))
+    return out
+
+
+# The zones next to each other: each block's "1 Zone" initials on the Strategic Air Display (the lines between the
+# blocks leave out Iceland to North Atlantic); its "2 Zones" and "3 Zones" initials agree. The Biscay Zone joins the British Isles and North Atlantic.
+ZONE_LINKS = [(_SV, _BA), (_SV, _GS), (_BA, _GS), (_BA, _NS), (_GS, _NS), (_GS, _IC), (_NS, _IC), (_NS, _BI),
+              (_IC, _BI), (_IC, _LS), (_IC, _NA), (_BI, _NA), (_LS, _NA)]
+ZONE_LINKS_FRENCH = ZONE_LINKS + [(_BZ, _BI), (_BZ, _NA)]
+
 COUNTER = 75              # ship, air and submarine counters; markers are 50
 SIDES = ['NATO', 'Soviet']
 SIDE_COLOURS = {'NATO': (0, 128, 0), 'Soviet': (220, 30, 30), '': (90, 90, 90)}

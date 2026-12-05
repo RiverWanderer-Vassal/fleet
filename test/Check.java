@@ -150,6 +150,7 @@ public class Check extends VassalTest {
     if (custom) scenarios(gm);
     if (custom) sequence(gm);
     if (custom) movement(gm);
+    if (custom) strategic(gm);
   }
 
   static Class<?> play;
@@ -380,7 +381,6 @@ public class Check extends VassalTest {
    * last move taken back, a Group's twelve-ship limit at the end, aircraft between friendly airfields, four
    * fighters at an airfield, submarines one at a time, full speed and its Strategic Detection marker, pack ice.
    */
-  @SuppressWarnings("unchecked")
   /** The Detection marker of this side in the hex: 0 none, 1 Local, 2 Strategic. */
   static int detectAt(int printed, String side) {
     for (GamePiece p : all()) {
@@ -397,6 +397,7 @@ public class Check extends VassalTest {
     return c * 1000 + r;
   }
 
+  @SuppressWarnings("unchecked")
   static void movement(GameModule gm) {
     try {
       final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
@@ -534,4 +535,124 @@ public class Check extends VassalTest {
     for (GamePiece p : map.getPieces()) map.removePiece(p);
   }
 
+
+  // ------------------------------------------------------------------ the Strategic Air Phase (7.0)
+
+  static Class<?> strat;
+
+  static VASSAL.build.module.Map display(GameModule gm, String side) {
+    for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) {
+      if (m.getMapName().equals(side + " Strategic Air Display")) return m;
+    }
+    throw new RuntimeException("no display " + side);
+  }
+
+  static Point boxCentre(String side, String zone, String box) {
+    try {
+      final java.lang.reflect.Method m = strat.getDeclaredMethod("centre", String.class, String.class, String.class);
+      m.setAccessible(true);
+      return (Point) m.invoke(null, side, zone, box);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  /** Drags pieces to a point of a map, as a player would (that map's mover: fleet.RulesMover); true if allowed. */
+  static boolean dragTo(VASSAL.build.module.Map m, Point p, GamePiece... pieces) {
+    VASSAL.counters.DragBuffer.getBuffer().clear();
+    for (GamePiece g : pieces) VASSAL.counters.DragBuffer.getBuffer().add(g);
+    try { moves.getField("lastRefusal").set(null, ""); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    for (VASSAL.build.module.map.PieceMover pm : m.getComponentsOf(VASSAL.build.module.map.PieceMover.class)) {
+      final VASSAL.command.Command c = pm.movePieces(m, p);
+      if (c != null && !c.isNull()) GameModule.getGameModule().sendAndLog(c);
+      break;
+    }
+    VASSAL.counters.DragBuffer.getBuffer().clear();
+    final boolean ok = refusal().isEmpty();
+    System.out.println("  drag to " + m.getMapName() + " " + m.locationName(p) + ": " + (ok ? movesLog() : "refused: " + refusal()));
+    return ok;
+  }
+
+  static boolean toBox(GameModule gm, String side, String zone, String box, GamePiece... pieces) {
+    return dragTo(display(gm, side), boxCentre(side, zone, box), pieces);
+  }
+
+  static String where(GamePiece p) { return p.getMap() == null ? "" : p.getMap().locationName(p.getPosition()); }
+
+  static String card() {
+    try { return (String) play.getMethod("where").invoke(null); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  /** Acts on until this phase (passing in the Action Phases). */
+  static void until(GameModule gm, String phase) {
+    for (int i = 0; i < 200 && !prop(gm, "Phase").startsWith(phase); i++) {
+      if (!act("next", "") && !act("pass", "Surface") && !act("pass", "Submarine") && !act("pass", "Air")) act("done", "");
+    }
+    expect("on to " + phase, prop(gm, "Phase").startsWith(phase), true);
+  }
+
+  /**
+   * The Strategic Air Phase on Scenario 1's first AM Game Turn (Basic Game): missions only in the Allocation Segment,
+   * the eligibility chart and the zone range (7.1); the card's guide in each segment (Air-to-Air Combat, bounces,
+   * reconnaissance and its targets); the interceptors and reconnaissance units to their Return to Base boxes (7.2,
+   * 7.3); the units staying out until the Night's Termination Phase, landing in their own zone, and its checkpoint (7.5).
+   */
+  static void strategic(GameModule gm) {
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      strat = sc.getClassLoader().loadClass("fleet.Strat");
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    final GamePiece f16 = place(gm, "NO INT F-16", hex(3313));     // Andoya, Norwegian Sea Zone
+    final GamePiece p3 = place(gm, "NO RCN P-3", hex(3313));
+    final GamePiece m31 = place(gm, "INT M31", hex(3805));         // Murmansk, Barents Sea Zone
+    final GamePiece t95 = place(gm, "RCN T95-D", hex(3805));
+    place(gm, "DD SCOTT", hex(3020));                               // a NATO ship in the Norwegian Sea Zone
+    act("next", "");
+    expect("Game Turn 1 begins with the Strategic Air Phase (Basic Game)", prop(gm, "Phase"), "E. Strategic Air Phase");
+    logged("the card's allocation guide", card(), "Allocation Segment (7.1)");
+    map.centerAt(hex(3313));
+    picture("out/strat-card.png");
+    final String NS = "Norwegian Sea Zone";
+    refused("an F-16 (20) flies only in its own zone", toBox(gm, "NATO", "Iceland Zone", "Interception", f16),
+            "flies missions only in the zone of its base (Movement Allowance 20, 7.1): the Iceland Zone is 1 zone from the Norwegian Sea Zone");
+    refused("an INT unit never coordinates", toBox(gm, "NATO", NS, "Tactical Coordination", f16),
+            "An INT unit never flies Tactical Coordination missions (7.1, Strategic Air Mission Eligibility Chart): Reconnaissance or Interception");
+    refused("on the Soviet display", toBox(gm, "Soviet", NS, "Interception", f16), "NATO air units go on the NATO Strategic Air Display (7.1)");
+    refused("mining is off", toBox(gm, "NATO", NS, "Mining", p3), "Mining missions are an optional rule");
+    expect("F-16 intercepts in its zone", toBox(gm, "NATO", NS, "Interception", f16), true);
+    logged("logged", movesLog(), "NATO puts NO INT F-16 on an Interception mission in the Norwegian Sea Zone, its own zone (7.1).");
+    expect("P-3 (70) one zone away", toBox(gm, "NATO", "Barents Sea Zone", "Tactical Coordination", p3), true);
+    expect("M31 (32) one zone away", toBox(gm, "Soviet", NS, "Interception", m31), true);
+    expect("T95-D reconnoitres", toBox(gm, "Soviet", NS, "Reconnaissance", t95), true);
+    expect("taken back in the Allocation Segment", dragTo(map, hex(3313), p3), true);
+    expect("and given its mission again", toBox(gm, "NATO", "Barents Sea Zone", "Tactical Coordination", p3), true);
+    act("next", "");
+    refused("not yet home", dragTo(map, hex(3313), f16), "Air units on strategic missions stay on the display");
+    logged("one Air-to-Air Combat", card(), "the Norwegian Sea Zone (NATO 1, Soviet 1)");
+    refused("missions only in the Allocation Segment", toBox(gm, "NATO", NS, "Reconnaissance", f16), "only in the Allocation Segment");
+    act("next", "");
+    logged("NATO may bounce the reconnaissance unit", card(), "NATO's interceptors in the Norwegian Sea Zone may bounce the Soviet 1 unit on other missions there");
+    act("next", "");
+    expect("F-16 back to base, its own zone", where(f16), NS + ": Return to Base, Occupy");
+    expect("M31 back to base, one zone", where(m31), NS + ": Return to Base, 1 Zone");
+    picture("out/strat-detect.png");
+    logged("the card lists the reconnaissance", card(), "Soviet: 1 unit in the Norwegian Sea Zone (NATO there: 1 surface stack, 0 submarines)");
+    act("next", "");
+    expect("T95-D back to base", where(t95), NS + ": Return to Base, 1 Zone");
+    expect("the P-3 stays on its mission", where(p3), "Barents Sea Zone: Tactical Coordination");
+    until(gm, "P.");
+    expect("not done while units are out", act("next", "") && !refusal().isEmpty(), true);
+    logged("checkpoint", refusal(), "still on the Strategic Air Displays");
+    refused("home to its own zone", dragTo(map, hex(1831), f16), "returns to an airfield in the Norwegian Sea Zone, the zone it started from (7.5)");
+    expect("F-16 lands at Andoya", dragTo(map, hex(3313), f16), true);
+    expect("P-3 lands at Andoya", dragTo(map, hex(3313), p3), true);
+    expect("M31 lands at Murmansk", dragTo(map, hex(3805), m31), true);
+    expect("T95-D lands at Murmansk", dragTo(map, hex(3805), t95), true);
+    expect("then the Night goes on", act("next", ""), true);
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
 }

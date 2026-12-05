@@ -166,5 +166,20 @@ Status on 2026-12-05:
   only by its label, left out by hand; Northern Ireland is not Great Britain; island-only hexes 3314, 3315, 3927
   left out). Fixed: terrain.py read the French map's sea (173,243,255) as land; `picture()` now snaps colours
   within 8 steps to the map's own, and the French dataset has 91 land hexsides (was 67, the base map's).
+- 2026-12-05 (v0.7.3): Mark: "Give more step by step help and checkpoints for stratgic air phase." `fleet.Strat`:
+  the card's text for phase E's four segments and phase P (`Strat.guide`, used by `Play.where`; lines split on "\n",
+  `PlayPanel.wrap` handles them; card 400 wide). Checks in `Strat.check` (called by `RulesMover` before `Moves.after`;
+  the displays now use `fleet.RulesMover` too): missions only in the Allocation Segment, own side's display,
+  eligibility (`Strat.ELIGIBLE`, from the series Master Charts and Tables: the 2nd Fleet map's chart is not in our
+  files; it agrees with the rule book's 7.1 examples), range by Movement Allowance (7.1) from the zone of the
+  airfield or carrier (`CARRIERS`: display name -> CV code; a carrier in a Task Force box takes its TF marker's
+  zone), Soviet land-based air never in the Biscay Zone (French rule 4), the Return to Base box by distance (7.5),
+  and landing in phase P (or taking back in Allocation) at a friendly airfield of the origin zone or the carrier's
+  display. Origins in global property `Strat` (id=zone~airfield|display). Each display box is a Vassal Zone
+  "<zone>: <box>" (`layout.SAD_BLOCKS`, measured on the four pictures; `sad_boxes`); zone distances from
+  `layout.ZONE_LINKS` (each block's "1 Zone" initials: Iceland is next to North Atlantic though no line is drawn).
+  Automatic: interceptors to RTB at the end of Bounce, recon at the end of Strategic Detection (`Strat.toBase`;
+  Back is cleared there). Phase P's Next phase refuses while units are on the displays. Not yet: secrecy, the
+  combat and Bounce rolls, the Submarine Detection Table. Tests: `strategic` in Check.java.
 - Next: combat (v0.8.0), with air units attacking on the way and carrier aircraft flying from their
   carriers, and the ASW values (also for detecting submarines, 9.2).

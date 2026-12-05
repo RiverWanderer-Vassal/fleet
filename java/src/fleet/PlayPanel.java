@@ -26,7 +26,7 @@ import java.util.List;
 final class PlayPanel implements Drawable {
   static final Color FACE = new Color(255, 250, 235, 230), EDGE = new Color(0x8c7a52), INK = new Color(0x2a1d0a),
                      KEY = new Color(0xb0402a);
-  static final int WIDTH = 340, PAD = 8, BTN_H = 22, GAP = 5;
+  static final int WIDTH = 400, PAD = 8, BTN_H = 22, GAP = 5;
 
   private final FleetMap map;
   private final List<Rectangle> hits = new ArrayList<>();
@@ -41,6 +41,11 @@ final class PlayPanel implements Drawable {
 
   /** The words wrapped to the width (Wrap, never truncate). */
   static List<String> wrap(String text, FontMetrics fm, int width) {
+    if (text.contains("\n")) {   // one paragraph per line: steps and checkpoints each on their own
+      final List<String> out = new ArrayList<>();
+      for (String para : text.split("\n")) out.addAll(wrap(para, fm, width));
+      return out;
+    }
     final List<String> out = new ArrayList<>();
     StringBuilder line = new StringBuilder();
     for (String w : text.split(" ")) {
