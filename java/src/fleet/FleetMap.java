@@ -62,6 +62,7 @@ public class FleetMap extends Map {
     addDrawComponent(buttons);
     addDrawComponent(play);
     addDrawComponent(reachLayer);
+    addDrawComponent(hexLabel);
   }
 
   /**
@@ -125,6 +126,8 @@ public class FleetMap extends Map {
 
   /** The map's buttons down its right edge (zoom, whole map, view, picture, comment). */
   final Buttons buttons = new Buttons(this);
+  /** The printed hex number shown when the pointer rests on a hex (HexLabel). */
+  final HexLabel hexLabel = new HexLabel(this);
   /** The last press was on one of the map's buttons (its release is theirs too). */
   private boolean buttonPress;
 
@@ -132,6 +135,7 @@ public class FleetMap extends Map {
   public void mouseMoved(java.awt.event.MouseEvent e) {
     buttons.hover(e.getPoint());
     play.hover(e.getPoint());
+    hexLabel.moved(e.getPoint());
     super.mouseMoved(e);
   }
 
@@ -139,11 +143,13 @@ public class FleetMap extends Map {
   public void mouseExited(java.awt.event.MouseEvent e) {
     buttons.hover(null);
     play.hover(null);
+    hexLabel.moved(null);
     super.mouseExited(e);
   }
 
   @Override
   public void mousePressed(java.awt.event.MouseEvent e) {
+    hexLabel.moved(null);
     if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && (buttons.press(e.getPoint()) || play.press(e.getPoint()))) {
       e.consume(); buttonPress = true; return;
     }

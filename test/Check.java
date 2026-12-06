@@ -350,6 +350,49 @@ public class Check extends VassalTest {
       catch (Exception e) { throw new RuntimeException(e); }
     }
     gm.getPrefs().setValue("Fleet_View", views[0]);
+    hexLabel(gm);
+  }
+
+  /** The printed hex number shown when the pointer rests on a hex, not on a counter (Mark, 2026-12-06). */
+  static void hexLabel(GameModule gm) {
+    try {
+      final java.lang.reflect.Field lf = map.getClass().getDeclaredField("hexLabel");
+      lf.setAccessible(true);
+      final Object label = lf.get(map);
+      final Class<?> lc = label.getClass();
+      final java.lang.reflect.Method printed = lc.getDeclaredMethod("printed", int.class);
+      final java.lang.reflect.Method hexAt = lc.getDeclaredMethod("hexAt", Point.class);
+      final java.lang.reflect.Method place = lc.getDeclaredMethod("place", int.class, int.class);
+      printed.setAccessible(true); hexAt.setAccessible(true); place.setAccessible(true);
+      final java.lang.reflect.Method terrainHex = lc.getClassLoader().loadClass("fleet.Terrain").getDeclaredMethod("hexAt", Point.class);
+      terrainHex.setAccessible(true);
+      for (int n : new int[] {2119, 3806, 1830, 3834, 2106, 2107}) {
+        final Point c = hex(n);
+        final int k = (Integer) terrainHex.invoke(null, c);
+        expect("hex number " + n + " at its centre", printed.invoke(null, k), String.format("%04d", n));
+        // near the hex's edge (35 of the 48 to its side corner) it is still that hex
+        for (int[] d : new int[][] {{35, 0}, {-35, 0}, {20, 45}, {-20, -45}}) {
+          final int k2 = (Integer) terrainHex.invoke(null, new Point(c.x + d[0], c.y + d[1]));
+          expect("hex number " + n + " near its edge " + d[0] + "," + d[1], printed.invoke(null, k2), String.format("%04d", n));
+        }
+      }
+      // the pile at 2106 (views): no number on a counter; the next hex down has one, set clear of the counters
+      final Point onPile = map.mapToComponent(hex(2106));
+      expect("no hex number on a counter", hexAt.invoke(label, onPile), -1);
+      final Point below = map.mapToComponent(hex(2107));
+      final int k = (Integer) hexAt.invoke(label, below);
+      expect("the hex number off the counters", k >= 0 ? printed.invoke(null, k) : "none", "2107");
+      final java.lang.reflect.Method moved = lc.getDeclaredMethod("moved", Point.class);
+      moved.setAccessible(true);
+      moved.invoke(label, below);
+      final java.awt.Rectangle r = (java.awt.Rectangle) place.invoke(label, 60, 30);
+      final GamePiece top = map.findPiece(hex(2106), VASSAL.counters.PieceFinder.PIECE_IN_STACK);
+      final java.awt.Rectangle b = top.boundingBox();
+      b.translate(top.getPosition().x, top.getPosition().y);
+      expect("the hex number covers no counter", map.mapToComponent(b).intersects(r), false);
+      moved.invoke(label, (Point) null);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
   }
   // ------------------------------------------------------------------ movement (rule 5.0, 6.0)
 

@@ -136,7 +136,7 @@ final class PlayPanel implements Drawable {
     g.setColor(INK); g.drawString(text, r.x + 8, r.y + (r.height + fm.getAscent() - fm.getDescent()) / 2);
   }
 
-  private int hit(Point c) {
+  int hit(Point c) {
     if (card == null) return -3;
     for (int i = 0; i < hits.size(); i++) if (hits.get(i).contains(c)) return i;
     if (backAt != null && backAt.contains(c)) return -1;
