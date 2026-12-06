@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-06:
-- **Version:** v0.8.1 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.8.2 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -185,7 +185,7 @@ Status on 2026-12-06:
 - 2026-12-06 (v0.8.1): combat, step 2: the Action Phase attacks (`fleet.Attack`). Values for every surface unit
   ([Def, SSM, Rng, ASW, Close AA, Area AA]) and submarine ([Def, SSM, Rng, Torpedo, ASW]) in `src/combat.json`, both
   sides, read by eye from the counters; CR backs are "Unloaded", not damage (back null: damage sinks them); UK FF
-  SHFLD has no back picture (back null for now). CRT in `Attack.CRT` (rows -7..12; a Defense roll d reads row d+1,
+  SHFLD's back picture was missed from art-private: added in v0.8.2 (NATOSurf46a.GIF.gif, from v2.0b). CRT in `Attack.CRT` (rows -7..12; a Defense roll d reads row d+1,
   clamped -3..11), checked against every example in 10.3-10.6. Selection = KeyBuffer: own units (a TF marker = its
   ships) and enemy targets; the one legality test `Attack.why(kind, selection)`, buttons only for legal attacks.
   An attack starts the activation of the selected pieces (as a move does). Pending attack in global property
@@ -195,7 +195,17 @@ Status on 2026-12-06:
   marker's hex; "the only surface unit in the hex" (-3) counts the hex's ships with its Groups'; 10.4 C counts the
   ship directly beneath each target in its stack; SSM line of fire by cube-coordinate interpolation (ties nudged
   one way). Tests: `attacks` in Check.java (SSM, Torpedo into a fiord, ASW, Bombing with a hit on the attackers).
-- Next (v0.8.2 on): CAP (8.0) with the Carrier CAP chart, and its AA bonus in SSM/Bombing defence (F14 +2, other
+- 2026-12-06 (v0.8.2): Mark: "attack not working. I select an attacker and a detected enmety." Cause: with own
+  units selected, a plain click on an enemy in a lit hex went to click-to-move (refused) and the enemy never got
+  selected; elsewhere it replaced the selection. Now `FleetMap.mousePressed` first calls `Attack.clickTarget`: with
+  the active player's units of the active type selected, a click on an enemy unit adds it (and drops enemy units
+  selected in another hex), then `PlayPanel.attackMenu` shows the legal attacks by it, or `Attack.whyNone` (also on
+  the card). SHFLD's damaged side: `NATOSurf46a.GIF.gif` from the v2.0b module (copied to art-private here and in the
+  project's files); values 3/4/1/3/4/0, MA 3.
+- Found while reading for CAP: air units cannot yet leave their airfield to attack (moves must end on a friendly
+  airfield), INT/ATK roles (10.2: INT role has Bombing/SSM 0, ATK role AA 1) are not chosen, and Fiord hexes stop
+  carrier air activation (chart card). These come with the flights work before CAP.
+- Next (v0.8.3 on): CAP (8.0) with the Carrier CAP chart, and its AA bonus in SSM/Bombing defence (F14 +2, other
   INT +1); bombers' pass-through AA (10.5 D); carrier aircraft attacks; Norwegian airfield restriction; a carrier's
   loss destroying its aircraft; submarine detection on entering a zone with ASW 6+ (9.2) now that ASW values are read.
 - Earlier plan (v0.8.1 on): the Action Phase attacks (SSM 10.4, torpedo 10.3, bombing 10.5, ASW 10.6), the CRT and its

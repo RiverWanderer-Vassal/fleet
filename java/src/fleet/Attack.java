@@ -463,6 +463,65 @@ final class Attack {
     return out;
   }
 
+  /** The kinds of attack worth explaining for this attacker and target (the one the player most likely wants first). */
+  static List<String> likely(List<GamePiece> sel) {
+    final String side = Play.state().active;
+    final List<GamePiece> force = attackers(sel, side), tg = targets(sel, Play.other(side));
+    final boolean subTarget = !tg.isEmpty() && sub(tg.get(0));
+    final List<String> out = new ArrayList<>();
+    if (force.isEmpty()) return out;
+    final GamePiece a = force.get(0);
+    if (subTarget) out.add(ASW);
+    else if (air(a)) { out.add(BOMBING); out.add(SSM); }
+    else if (sub(a)) { out.add(TORPEDO); out.add(SSM); }
+    else out.add(SSM);
+    return out;
+  }
+
+  /**
+   * Why no attack is open with this selection of the active player's units and enemy units, or null if one is (or
+   * the selection is not an attacker and a target): the card and the menu by the target say it (Mark, v0.8.1 report).
+   */
+  static String whyNone(List<GamePiece> sel) {
+    if (!Moves.acting() || pending()) return null;
+    final String side = Play.state().active;
+    if (attackers(sel, side).isEmpty() || targets(sel, Play.other(side)).isEmpty()) return null;
+    for (String k : KINDS) if (why(k, sel) == null) return null;
+    final List<String> ks = likely(sel);
+    if (ks.isEmpty()) return null;
+    final String w = why(ks.get(0), sel);
+    return w == null ? null : ks.get(0) + " attack not possible: " + w;
+  }
+
+  /**
+   * A plain click on an enemy unit while the active player has his units selected in the Action Phase: the unit is
+   * added to the selection as the target (the attackers stay selected). Returns true if it was.
+   */
+  static boolean clickTarget(GamePiece clicked) {
+    if (clicked == null || !Moves.acting() || pending()) return false;
+    final Play.State ps = Play.state();
+    if (!Play.may(ps.active)) return false;
+    final String enemy = Play.other(ps.active);
+    final List<GamePiece> sel = selection();
+    boolean mine = false;
+    for (GamePiece a : attackers(sel, ps.active)) if (ps.type.equals(Moves.what(a))) mine = true;
+    if (!mine) return false;
+    final List<GamePiece> hit = new ArrayList<>();
+    for (GamePiece q : clicked instanceof Stack ? ((Stack) clicked).asList() : Collections.singletonList(clicked)) {
+      if (enemy.equals(Moves.side(q)) && Moves.what(q) != null) hit.add(q);
+    }
+    if (hit.isEmpty()) return false;
+    final KeyBuffer kb = KeyBuffer.getBuffer();
+    for (GamePiece q : new ArrayList<>(kb.asList())) {
+      for (GamePiece r : q instanceof Stack ? ((Stack) q).asList() : Collections.singletonList(q)) {
+        // one target hex at a time: units clicked in another hex before are let go
+        if (enemy.equals(Moves.side(r)) && loc(r) != loc(hit.get(0))) kb.remove(r);
+      }
+    }
+    for (GamePiece q : hit) kb.add(q);
+    return true;
+  }
+
   static int sum(List<Integer> xs) { int n = 0; for (int x : xs) n += x; return n; }
 
   /** The target (other than i) with the most points, if it can give one (it keeps at least 1), or -1. */
@@ -481,8 +540,10 @@ final class Attack {
   static String hint() {
     final Pending p = Pending.get();
     if (p == null) {
-      return Moves.acting() ? "To attack: select your attacking unit or stack and the detected enemy target(s) (Ctrl-click to"
-                              + " select both), then click the attack's button on this card." : null;
+      final String none = Moves.acting() ? whyNone(selection()) : null;
+      if (none != null) return none + ".";
+      return Moves.acting() ? "To attack: select your attacking unit or stack, then click the detected enemy target: the attacks"
+                              + " open to them are offered by the target and on this card." : null;
     }
     final List<GamePiece> tg = p.pieces(p.targets);
     final List<String> lines = new ArrayList<>();
