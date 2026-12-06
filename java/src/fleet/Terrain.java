@@ -40,6 +40,10 @@ public final class Terrain {
 
   private static Data base, french;
   static final java.util.Map<String, int[]> MA = new HashMap<>();             // unit name -> {front, reverse (-1 none)}
+  /** Unit name -> {front, back (null if none)} of {Movement Allowance, SSM, SSM range, Bombing, Anti-Air, ASW}; -1 = N (2.3). */
+  static final java.util.Map<String, int[][]> COMBAT = new HashMap<>();
+  /** The Soviet SN units printing the Noisy Submarine Indication (2.3, 9.2). */
+  static final java.util.Set<String> NOISY = new java.util.HashSet<>();
   static final java.util.Map<String, Integer> TRACKS = new java.util.LinkedHashMap<>(); // track box name -> its hex
   static final java.util.Map<String, List<Integer>> TF_BOXES = new HashMap<>(); // "NATO 3" -> its display boxes
   /** "NATO|base" -> the Strategic Air Display's boxes: {zone, box, Rectangle} (7.1, 7.5). */
@@ -84,6 +88,13 @@ public final class Terrain {
         case "Z": ZONE_LINKS.computeIfAbsent(f[1], x -> new ArrayList<>()).add(new String[] {f[2], f[3]}); break;
         case "T": TF_BOXES.computeIfAbsent(f[1] + " " + f[2], x -> new ArrayList<>())
                     .add(key(Integer.parseInt(f[3]), Integer.parseInt(f[4]))); break;
+        case "C": {
+          final int[] v = new int[f.length - 3];
+          for (int i = 3; i < f.length; i++) v[i - 3] = "-".equals(f[i]) ? -1 : Integer.parseInt(f[i]);
+          COMBAT.computeIfAbsent(f[1], x -> new int[2][])["front".equals(f[2]) ? 0 : 1] = v;
+          break;
+        }
+        case "Y": NOISY.add(f[1]); break;
         case "K": TRACKS.put(f[1], key(Integer.parseInt(f[2]), Integer.parseInt(f[3]))); break;
         default: break;
         }

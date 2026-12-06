@@ -288,6 +288,7 @@ if custom:
                             ('Strat', '', 'Air units on strategic missions and where they came from (fleet.Strat)'),
                             ('Detected', '', 'Each ship and submarine detected, Local or Strategic (fleet.Detect)'),
                             ('SubTry', '', 'A submarine detection roll waiting for its result (fleet.Detect)'),
+                            ('Air', '', 'Air-to-Air Combat fought this Game Turn and losses to take (fleet.Combat)'),
                             ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
@@ -420,6 +421,10 @@ with open(os.path.join(ROOT, 'src', 'terrain.json')) as f:
     TERRAIN = json.load(f)
 with open(os.path.join(ROOT, 'src', 'movement.json')) as f:
     MA = json.load(f)
+# each unit's combat values (src/combat.json, read from the counters, rule 2.3): C name front|back values (- for N);
+# and the noisy Soviet submarines (Y name)
+with open(os.path.join(ROOT, 'src', 'combat.json')) as f:
+    COMBAT = json.load(f)
 mv = []
 for key, data in (('base', TERRAIN), ('french', TERRAIN['french'])):
     mv.append(f'MAP\t{key}')
@@ -435,6 +440,12 @@ for key, data in (('base', TERRAIN), ('french', TERRAIN['french'])):
         mv.append('\t'.join(['D', *h.split(',')]))
 for name, v in sorted(MA.items()):
     mv.append('\t'.join(['U', name, str(v[0]), str(v[1]) if len(v) > 1 else '-']))
+for name, v in sorted(COMBAT['air'].items()):
+    for face in ('front', 'back'):
+        if v[face] is not None:
+            mv.append('\t'.join(['C', name, face, *('-' if x is None else str(x) for x in v[face])]))
+for name in COMBAT['noisy']:
+    mv.append('\t'.join(['Y', name]))
 # the Strategic Air Displays (fleet.Strat): each box, by side and map (base|french), and the zones next to each other
 for side, (_, image, _) in L.SAD.items():
     for variant, img in (('base', image), ('french', L.SAD_FRENCH[side])):

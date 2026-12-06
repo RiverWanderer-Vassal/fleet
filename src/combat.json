@@ -1,0 +1,1015 @@
+{
+ "_fields": "Movement Allowance, SSM, SSM range, Bombing, Anti-Air, ASW (null = N), read from the counters (rule 2.3); back = damaged side, absent if the counter has none",
+ "air": {
+  "AEW HELIX": {
+   "front": [
+    8,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    8,
+    null,
+    null,
+    null,
+    1,
+    null
+   ]
+  },
+  "EW T16-E": {
+   "front": [
+    60,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    60,
+    null,
+    null,
+    null,
+    1,
+    null
+   ]
+  },
+  "ATK T16-C": {
+   "front": [
+    60,
+    45,
+    2,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    60,
+    25,
+    2,
+    null,
+    1,
+    null
+   ]
+  },
+  "ATK T16-G": {
+   "front": [
+    60,
+    50,
+    2,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    60,
+    25,
+    2,
+    null,
+    1,
+    null
+   ]
+  },
+  "ATK T26": {
+   "front": [
+    90,
+    60,
+    3,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    90,
+    30,
+    3,
+    null,
+    1,
+    null
+   ]
+  },
+  "ATK T30": {
+   "front": [
+    150,
+    50,
+    4,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    150,
+    25,
+    4,
+    null,
+    1,
+    null
+   ]
+  },
+  "INT M23": {
+   "front": [
+    18,
+    null,
+    null,
+    30,
+    7,
+    null
+   ],
+   "back": [
+    18,
+    null,
+    null,
+    15,
+    4,
+    null
+   ]
+  },
+  "INT M25": {
+   "front": [
+    26,
+    null,
+    null,
+    null,
+    9,
+    null
+   ],
+   "back": [
+    26,
+    null,
+    null,
+    null,
+    5,
+    null
+   ]
+  },
+  "INT M29": {
+   "front": [
+    16,
+    null,
+    null,
+    40,
+    9,
+    null
+   ],
+   "back": [
+    16,
+    null,
+    null,
+    20,
+    5,
+    null
+   ]
+  },
+  "INT M31": {
+   "front": [
+    32,
+    null,
+    null,
+    null,
+    11,
+    null
+   ],
+   "back": [
+    32,
+    null,
+    null,
+    null,
+    6,
+    null
+   ]
+  },
+  "INT S24": {
+   "front": [
+    38,
+    null,
+    null,
+    60,
+    5,
+    null
+   ],
+   "back": [
+    38,
+    null,
+    null,
+    40,
+    3,
+    null
+   ]
+  },
+  "INT S27": {
+   "front": [
+    24,
+    null,
+    null,
+    30,
+    10,
+    null
+   ],
+   "back": [
+    24,
+    null,
+    null,
+    15,
+    5,
+    null
+   ]
+  },
+  "INT Y36": {
+   "front": [
+    12,
+    null,
+    null,
+    40,
+    5,
+    null
+   ],
+   "back": [
+    12,
+    null,
+    null,
+    20,
+    3,
+    null
+   ]
+  },
+  "RCN B12": {
+   "front": [
+    36,
+    null,
+    null,
+    null,
+    1,
+    2
+   ],
+   "back": [
+    36,
+    null,
+    null,
+    null,
+    1,
+    1
+   ]
+  },
+  "RCN I38": {
+   "front": [
+    60,
+    null,
+    null,
+    null,
+    1,
+    3
+   ],
+   "back": [
+    60,
+    null,
+    null,
+    null,
+    1,
+    2
+   ]
+  },
+  "RCN T16-D": {
+   "front": [
+    60,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    60,
+    null,
+    null,
+    null,
+    1,
+    null
+   ]
+  },
+  "RCN T95-D": {
+   "front": [
+    160,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    160,
+    null,
+    null,
+    null,
+    1,
+    null
+   ]
+  },
+  "RCN T95-F": {
+   "front": [
+    160,
+    null,
+    null,
+    null,
+    1,
+    5
+   ],
+   "back": [
+    160,
+    null,
+    null,
+    null,
+    1,
+    3
+   ]
+  },
+  "NO INT F-16": {
+   "front": [
+    20,
+    30,
+    1,
+    40,
+    8,
+    null
+   ],
+   "back": [
+    20,
+    15,
+    1,
+    20,
+    4,
+    null
+   ]
+  },
+  "NO RCN P-3": {
+   "front": [
+    70,
+    null,
+    null,
+    null,
+    1,
+    3
+   ],
+   "back": null
+  },
+  "NE RCN P-3": {
+   "front": [
+    70,
+    null,
+    null,
+    null,
+    null,
+    3
+   ],
+   "back": null
+  },
+  "UK AEW SKNG": {
+   "front": [
+    8,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "back": null
+  },
+  "UK INT HAR": {
+   "front": [
+    10,
+    null,
+    null,
+    35,
+    5,
+    null
+   ],
+   "back": [
+    10,
+    null,
+    null,
+    20,
+    3,
+    null
+   ]
+  },
+  "UK INT PHN": {
+   "front": [
+    24,
+    null,
+    null,
+    40,
+    8,
+    null
+   ],
+   "back": [
+    24,
+    null,
+    null,
+    30,
+    4,
+    null
+   ]
+  },
+  "UK INT TOR": {
+   "front": [
+    24,
+    null,
+    null,
+    40,
+    10,
+    null
+   ],
+   "back": [
+    24,
+    null,
+    null,
+    20,
+    5,
+    null
+   ]
+  },
+  "UK ATK BUC": {
+   "front": [
+    36,
+    40,
+    2,
+    60,
+    2,
+    null
+   ],
+   "back": [
+    36,
+    20,
+    2,
+    30,
+    1,
+    null
+   ]
+  },
+  "UK EW CAN": {
+   "front": [
+    14,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    14,
+    null,
+    null,
+    null,
+    1,
+    null
+   ]
+  },
+  "UK RCN NIM": {
+   "front": [
+    70,
+    16,
+    2,
+    null,
+    1,
+    3
+   ],
+   "back": null
+  },
+  "ATK B1": {
+   "front": [
+    160,
+    50,
+    4,
+    60,
+    1,
+    null
+   ],
+   "back": [
+    160,
+    30,
+    4,
+    30,
+    1,
+    null
+   ]
+  },
+  "RCN P3": {
+   "front": [
+    70,
+    16,
+    2,
+    null,
+    1,
+    3
+   ],
+   "back": null
+  },
+  "INT F-15": {
+   "front": [
+    28,
+    null,
+    null,
+    40,
+    12,
+    null
+   ],
+   "back": [
+    28,
+    null,
+    null,
+    20,
+    6,
+    null
+   ]
+  },
+  "INT F-111": {
+   "front": [
+    50,
+    null,
+    null,
+    60,
+    6,
+    null
+   ],
+   "back": [
+    50,
+    null,
+    null,
+    30,
+    3,
+    null
+   ]
+  },
+  "INT F-14": {
+   "front": [
+    18,
+    null,
+    null,
+    30,
+    9,
+    null
+   ],
+   "back": [
+    18,
+    null,
+    null,
+    15,
+    5,
+    null
+   ]
+  },
+  "ATK A-6": {
+   "front": [
+    24,
+    null,
+    null,
+    75,
+    1,
+    null
+   ],
+   "back": [
+    24,
+    null,
+    null,
+    40,
+    1,
+    null
+   ]
+  },
+  "EW EA6": {
+   "front": [
+    24,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    24,
+    null,
+    null,
+    null,
+    1,
+    null
+   ]
+  },
+  "RCN S3": {
+   "front": [
+    40,
+    null,
+    null,
+    null,
+    1,
+    4
+   ],
+   "back": [
+    40,
+    null,
+    null,
+    null,
+    1,
+    2
+   ]
+  },
+  "AEW E2": {
+   "front": [
+    24,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "back": [
+    24,
+    null,
+    null,
+    null,
+    1,
+    null
+   ]
+  },
+  "INT F-16": {
+   "front": [
+    20,
+    null,
+    null,
+    40,
+    9,
+    null
+   ],
+   "back": [
+    20,
+    null,
+    null,
+    20,
+    5,
+    null
+   ]
+  },
+  "INT F-18": {
+   "front": [
+    16,
+    null,
+    null,
+    60,
+    7,
+    null
+   ],
+   "back": [
+    16,
+    null,
+    null,
+    30,
+    3,
+    null
+   ]
+  },
+  "RCN ATL": {
+   "front": [
+    70,
+    16,
+    1,
+    null,
+    1,
+    3
+   ],
+   "back": [
+    70,
+    12,
+    1,
+    null,
+    1,
+    2
+   ]
+  },
+  "RCN NIM": {
+   "front": [
+    70,
+    16,
+    1,
+    null,
+    1,
+    3
+   ],
+   "back": [
+    70,
+    12,
+    1,
+    null,
+    1,
+    2
+   ]
+  }
+ },
+ "noisy": [
+  "SN AMUR",
+  "SN LENA",
+  "SN DNEPR",
+  "SN DESNA",
+  "SN OKA"
+ ],
+ "_noisy": "Soviet SN counters printing the Noisy Submarine Indication (a black box round the ASW value; rule 2.3)",
+ "crt": {
+  "_source": "2nd Fleet player chart card, Combat Results Table (not yet used: v0.8.1). Rows: the modified attack roll (-7 to 12; Defense rolls use roll+1 = the same row). Columns: the attack strength.",
+  "columns": [
+   "1-2",
+   "3-5",
+   "6-8",
+   "9-14",
+   "15-20",
+   "21-27",
+   "28-35",
+   "36-45",
+   "46-57",
+   "58-71",
+   "72-89",
+   "90+"
+  ],
+  "rows": {
+   "-7": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "-6": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "-5": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "-4": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "-3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "-2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "-1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4
+   ],
+   "0": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "1": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5
+   ],
+   "2": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "3": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6
+   ],
+   "4": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "5": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7
+   ],
+   "6": [
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "7": [
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "8": [
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8
+   ],
+   "9": [
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9
+   ],
+   "10": [
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9
+   ],
+   "11": [
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10
+   ],
+   "12": [
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    11
+   ]
+  }
+ }
+}

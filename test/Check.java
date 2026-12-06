@@ -152,6 +152,7 @@ public class Check extends VassalTest {
     if (custom) movement(gm);
     if (custom) strategic(gm);
     if (custom) detection(gm);
+    if (custom) airCombat(gm);
     palette(gm);
   }
 
@@ -551,6 +552,72 @@ public class Check extends VassalTest {
 
   static Class<?> strat;
 
+  @SuppressWarnings("unchecked")
+  static void rigCombat(int... rolls) {
+    try {
+      final java.lang.reflect.Field f = play.getClassLoader().loadClass("fleet.Combat").getDeclaredField("rigged");
+      f.setAccessible(true);
+      final java.util.Deque<Integer> d = (java.util.Deque<Integer>) f.get(null);
+      d.clear();
+      for (int r : rolls) d.add(r);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  static String face(GamePiece p) { return String.valueOf(p.getProperty("Face_Level")); }
+
+  /**
+   * Air-to-Air Combat in the Strategic Air Phase (7.2, 10.7), from the counters' Anti-Air values and the chart card's
+   * Air-to-Air Combat Results Table: the Interception column, losses shared out by clicking, the "r" to base, the Bounce
+   * column against units on other missions; EW units fly no missions (eligibility chart).
+   */
+  static void airCombat(GameModule gm) {
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    final GamePiece f16a = place(gm, "NO INT F-16", hex(3313)), f16b = place(gm, "NO INT F-16", hex(3313));
+    final GamePiece m31 = place(gm, "INT M31", hex(3805)), m25 = place(gm, "INT M25", hex(3805));
+    final GamePiece t16 = place(gm, "RCN T16-D", hex(3805)), t16e = place(gm, "EW T16-E", hex(3805));
+    final String NS = "Norwegian Sea Zone";
+    act("next", "");
+    refused("EW units fly no missions", toBox(gm, "Soviet", NS, "Interception", t16e),
+            "An EW unit flies no strategic missions (7.1, Strategic Air Mission Eligibility Chart)");
+    expect("F-16s intercept", toBox(gm, "NATO", NS, "Interception", f16a, f16b), true);
+    expect("M31 and M25 intercept", toBox(gm, "Soviet", NS, "Interception", m31, m25), true);
+    expect("T16-D reconnoitres", toBox(gm, "Soviet", NS, "Reconnaissance", t16), true);
+    act("next", "");
+    rigCombat(1, 0);   // Soviet attacks; 20 to 16 is 1-1; 0: 2r/0
+    expect("the combat", act("a2a", NS), true);
+    expect("the result", lastLog().contains("Soviet's Anti-Air 20 (INT M31 11, INT M25 9) against NATO's 16 (NO INT F-16 8, NO INT F-16 8): 20 to 16, the Interception column 1-1. Soviet rolls 0: 2r/0."), true);
+    expect("the losses are the player's", lastLog().contains("Soviet's player shares them out by clicking"), true);
+    expect("no Next segment while losses are to be taken", act("next", ""), false);
+    logged("the card", card(), "2 steps of damage to share out");
+    map.centerAt(hex(3313));
+    picture("out/air-combat.png");
+    expect("one step on M31", act("airLoss", m31.getId()), true);
+    expect("M31 flipped", face(m31), "2");
+    expect("the second step on M31", act("airLoss", m31.getId()), true);
+    expect("M31 destroyed", m31.getMap() == null, true);
+    expect("M25 untouched", face(m25), "1");
+    expect("M25 returns to base", where(m25), NS + ": Return to Base, 1 Zone");
+    expect("the F-16s stay", where(f16a), NS + ": Interception");
+    act("next", "");
+    logged("the bounce", card(), "NATO's interceptors in the Norwegian Sea Zone may bounce the Soviet 1 unit");
+    rigCombat(9);      // Bounce column 9: 0/3r
+    expect("NATO bounces", act("bounce", "NATO@" + NS), true);
+    expect("the bounce's result", lastLog().contains("NATO rolls 9 on the Bounce column: 0/3r"), true);
+    expect("T16-D destroyed (3 steps, it has 2)", t16.getMap() == null, true);
+    expect("one bounce only", act("bounce", "NATO@" + NS), false);
+    act("next", "");
+    expect("F-16s back to base", where(f16a), NS + ": Return to Base, Occupy");
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
   static VASSAL.build.module.Map display(GameModule gm, String side) {
     for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) {
       if (m.getMapName().equals(side + " Strategic Air Display")) return m;
@@ -645,11 +712,17 @@ public class Check extends VassalTest {
     refused("not yet home", dragTo(map, hex(3313), f16), "Air units on strategic missions stay on the display");
     logged("one Air-to-Air Combat", card(), "the Norwegian Sea Zone (NATO 1, Soviet 1)");
     refused("missions only in the Allocation Segment", toBox(gm, "NATO", NS, "Reconnaissance", f16), "only in the Allocation Segment");
+    expect("the combat is compulsory", act("next", "") && !refusal().isEmpty(), true);
+    logged("why", refusal(), "Air-to-Air Combat must take place in the Norwegian Sea Zone");
+    rigCombat(0, 6);   // NATO attacks; F-16 8 to M31 11 is 1-2; 6: 0/0r
+    expect("Air-to-Air Combat by clicking", act("a2a", NS), true);
+    expect("the column", lastLog().contains("NATO's Anti-Air 8 (NO INT F-16 8) against Soviet's 11 (INT M31 11): 8 to 11, the Interception column 1-2. NATO rolls 6: 0/0r."), true);
+    expect("M31 back to base, one zone", where(m31), NS + ": Return to Base, 1 Zone");
+    expect("fought once only", act("a2a", NS), false);
     act("next", "");
     logged("NATO may bounce the reconnaissance unit", card(), "NATO's interceptors in the Norwegian Sea Zone may bounce the Soviet 1 unit on other missions there");
     act("next", "");
     expect("F-16 back to base, its own zone", where(f16), NS + ": Return to Base, Occupy");
-    expect("M31 back to base, one zone", where(m31), NS + ": Return to Base, 1 Zone");
     picture("out/strat-detect.png");
     logged("the card lists the reconnaissance", card(), "Soviet: 1 unit in the Norwegian Sea Zone (NATO there: 1 surface stack, 0 submarines)");
     act("next", "");
@@ -721,12 +794,10 @@ public class Check extends VassalTest {
     expect("logged", lastLog().contains("detects NATO's DD SCOTT, FF KNOX"), true);
     select(ukrna);
     expect("NATO tries for the submarine", act("stry", ""), true);
-    logged("the roll", lastLog(), "the die rolls 3 (Submarine Detection Table, 9.2)");
-    logged("the card asks for the result", card(), "SB UKRNA, column SB");
+    logged("the roll", lastLog(), "the die rolls 3 on the Submarine Detection Table, column Soviet SB (9.2)");
+    logged("the table read by the module", lastLog(), "D: SB UKRNA is detected");
     map.centerAt(hex(3018));
     picture("out/detect-card.png");
-    expect("not on until the result", act("next", ""), false);
-    expect("D", act("subD", ""), true);
     expect("the submarine's Strategic marker", detectAt(3015, "Soviet"), 2);
     expect("P-3 to base", where(p3), NS + ": Return to Base, Occupy");
     select();

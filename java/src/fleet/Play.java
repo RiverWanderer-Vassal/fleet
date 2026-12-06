@@ -256,7 +256,9 @@ public final class Play {
     final Phase p = PHASES.get(s.phase);
     final List<Choice> detect = Detect.choices();   // detection by clicking units (9.2, 9.5)
     if (Detect.pending() != null && "E".equals(p.id)) return detect;
+    if (Combat.pending() && "E".equals(p.id)) return Combat.choices();   // losses to take first (10.7)
     if (!"K".equals(p.id)) {
+      out.addAll(Combat.choices());   // Air-to-Air Combat and Bounces (7.2, 10.7)
       out.addAll(detect);
       out.add(new Choice(p.steps.length > 1 && s.step < p.steps.length - 1 ? "Next segment" : "Next phase", "", "next", ""));
       return out;
@@ -305,7 +307,7 @@ public final class Play {
   /** The states before each step since the last die roll (Back: rule-neutral, and never across a roll). */
   static final java.util.Deque<Object[]> back = new java.util.ArrayDeque<>();
   /** The properties a step may change besides the pieces, restored by Back. */
-  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves"};
+  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air"};
   /** The pieces changed by the rules during a step (tracks, Detection markers), done as they are made. */
   static Command hooks = new NullCommand();
 
@@ -341,10 +343,19 @@ public final class Play {
         rolled = true;   // a die was rolled, or an air unit went to base: no Back across it
       }
       break;
+    case "a2a": case "bounce": case "airLoss":
+      auto = Combat.run(c.action, c.arg, log);
+      rolled = !"airLoss".equals(c.action);   // no Back across a combat roll
+      break;
     case "next":
+      if (Combat.holds() != null) {
+        Moves.attempt = "Go on";
+        Moves.refuse(Combat.holds());
+        return;
+      }
       if (Detect.pending() != null) {
         Moves.attempt = "Go on";
-        Moves.refuse("First click the submarine detection roll's result, D or - (9.2)");
+        Moves.refuse("First say whether the submarine is in a SOSUS hex, for its detection roll (9.2, 19.2)");
         return;
       }
       if (s.phase >= 0 && "P".equals(PHASES.get(s.phase).id) && Strat.stillOut() != null) {
@@ -469,6 +480,7 @@ public final class Play {
     if ("L".equals(p.id)) hooks = hooks.append(Detect.localRemoval(log));
     if ("Q".equals(p.id)) hooks = hooks.append(Detect.strategicRemoval(log));
     if (!"Q".equals(p.id)) hooks = hooks.append(set("Sosus", ""));
+    if ("E".equals(p.id)) hooks = hooks.append(set("Air", ""));   // a new Strategic Air Phase: no combat fought yet
     return false;
   }
 

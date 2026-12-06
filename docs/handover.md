@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
-Status on 2026-12-05:
-- **Version:** v0.6.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+Status on 2026-12-06:
+- **Version:** v0.8.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -166,6 +166,25 @@ Status on 2026-12-05:
   only by its label, left out by hand; Northern Ireland is not Great Britain; island-only hexes 3314, 3315, 3927
   left out). Fixed: terrain.py read the French map's sea (173,243,255) as land; `picture()` now snaps colours
   within 8 steps to the map's own, and the French dataset has 91 land hexsides (was 67, the base map's).
+- 2026-12-06 (v0.8.0): combat, step 1 (coordinator, from Mark's "crack on": combat next, air-to-air and bounce
+  first, rule book first). Tables from the genuine 2nd Fleet player chart card ("Series (all games)/Rules and
+  documents/Charts and Tables.pdf", 3 scanned pages): `fleet.Combat.A2A` (Air-to-Air CRT, Interception and CAP ratio
+  rows, Bounce column); checked against the 10.7 example (5 to 18 is 1-4, die 5: 1r/0; Bounce 9: 0/3r). Air units'
+  values in `src/combat.json` (MA, SSM, SSM range, Bombing, Anti-Air, ASW; front and damaged side), read by eye from
+  the counters at 4x; they agree with the rule book's examples (F14 AA 9, Y36 AA 5). On surface counters the bottom
+  right pair is Close AA then Area AA (rule book p5 diagram; 10.4 example FRNZE Area 8 Close 7). The data sheet (FLEET
+  Orig Values.xlsx) has a later edition's values in places: the counters win. Noisy Soviet SN (black box round the ASW
+  value): AMUR, LENA, DNEPR, DESNA, OKA. build.py writes `C` and `Y` lines to movement.txt (`Terrain.COMBAT`,
+  `NOISY`). Global property `Air` = "turn;I=zones fought;B=side@zone bounced;P=side|steps|r|zone|ids", cleared on
+  entering phase E. Interception combat is compulsory (Next segment refused); losses: card buttons "Damage <unit>"
+  (`airLoss`), automatic with one unit or steps >= what the units have. No Back across a combat roll; Back works
+  for a Damage click. Eligibility now the chart card's (EW: no strategic missions; notes 1 and 2 were already in).
+  Submarine Detection Table read by the module (`Detect.column`, `detectsUpTo`); Advanced Game, Soviet sub: the card
+  asks "in a SOSUS hex?" (-2, 19.2), as SOSUS hexes are not in our data. Deep mode (22.0) is optional, off.
+  Tests: `airCombat` and the updated `strategic`/`detection` in Check.java; picture out/air-combat.png.
+- Next (v0.8.1 on): the Action Phase attacks (SSM 10.4, torpedo 10.3, bombing 10.5, ASW 10.6), the CRT and its
+  modifiers (transcribed in this thread's notes: rows -7 to 12, columns 1-2 to 90+), CAP (8.0) with the Carrier CAP
+  chart, and the surface and submarine values from the counters.
 - 2026-12-05 (v0.7.5): Mark: "the counter pages are a mess - make them much each to read and navigate please". The
   old PanelWidgets had fixed='false', which Vassal lays out as one BoxLayout row per kind (121 NATO ships in a row).
   build.py now nests TabWidgets: side, kind, then nation (NATO surface ships and submarines) and type pages

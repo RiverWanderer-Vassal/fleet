@@ -415,8 +415,8 @@ final class Detect {
     if (p != null && "E".equals(id) && s.step == 3) {
       final GamePiece air = byId(p[1]);
       final String side = air == null ? "" : Moves.side(air);
-      out.add(new Play.Choice("D: detected", side, "subD", ""));
-      out.add(new Play.Choice("-: not detected", side, "subMiss", ""));
+      out.add(new Play.Choice("It is in a SOSUS hex", side, "subD", ""));
+      out.add(new Play.Choice("It is not in a SOSUS hex", side, "subMiss", ""));
       return out;
     }
     final List<GamePiece> sel = selected();
@@ -492,21 +492,21 @@ final class Detect {
       final GamePiece air = recon(friend, hex(sub), true);
       final int roll = rigged.isEmpty() ? DIE.nextInt(10) : rigged.poll();
       log.add(friend + "'s " + Moves.name(air) + " on Reconnaissance in the " + Terrain.zone(main, hex(sub)) + " tries to detect "
-              + Moves.side(sub) + "'s " + Moves.name(sub) + " (" + Moves.type(sub) + ") in " + Terrain.place(main, hex(sub))
-              + ": the die rolls " + roll + " (Submarine Detection Table, 9.2).");
-      return Play.set("SubTry", sub.getId() + "|" + air.getId() + "|" + roll);
+              + Moves.side(sub) + "'s " + Moves.name(sub) + " in " + Terrain.place(main, hex(sub))
+              + ": the die rolls " + roll + " on the Submarine Detection Table, column " + column(sub) + " (9.2).");
+      if (sosusMatters(sub)) return Play.set("SubTry", sub.getId() + "|" + air.getId() + "|" + roll);
+      return result(sub, air, roll, log);
     }
     case "subD":
     case "subMiss": {
       final String[] p = pending();
       final GamePiece sub = byId(p[0]), air = byId(p[1]);
       Command c = Play.set("SubTry", "");
-      if ("subD".equals(action) && sub != null) {
-        log.add("D: " + Moves.name(sub) + " is detected, a Strategic Detection marker (9.2).");
-        c = c.append(mark(Collections.singletonList(sub), STRAT));
-      }
-      else if (sub != null) log.add("-: " + Moves.name(sub) + " is not detected; another Reconnaissance unit may try (9.2).");
-      return air == null ? c : c.append(Strat.home(air, log));
+      if (sub == null) return air == null ? c : c.append(Strat.home(air, log));
+      final int roll = Integer.parseInt(p[2]) - ("subD".equals(action) ? 2 : 0);
+      if ("subD".equals(action)) log.add(Moves.name(sub) + " is in a SOSUS hex: 2 off the roll, " + roll + " (19.2).");
+      else log.add(Moves.name(sub) + " is not in a SOSUS hex: the roll stays " + roll + ".");
+      return c.append(result(sub, air, roll, log));
     }
     case "asw": {
       final GamePiece sub = onlySub(sel);
@@ -530,13 +530,50 @@ final class Detect {
     }
   }
 
+  /**
+   * The Submarine Detection Table of the 2nd Fleet player chart card (9.2): the highest roll that detects, by column
+   * (NATO SS 2, NATO SN 4, Soviet SS 3, Soviet SN 5, Noisy Soviet SN 7, Soviet SB 6); a higher roll is "-".
+   */
+  static String column(GamePiece sub) {
+    final String t = Moves.type(sub);
+    if (!"Soviet".equals(Moves.side(sub))) return "NATO " + t;
+    Terrain.load();
+    return "SN".equals(t) && Terrain.NOISY.contains(Moves.name(sub)) ? "Noisy Soviet SN" : "Soviet " + t;
+  }
+
+  static int detectsUpTo(String column) {
+    switch (column) {
+    case "NATO SS": return 2;
+    case "NATO SN": return 4;
+    case "Soviet SS": return 3;
+    case "Soviet SN": return 5;
+    case "Noisy Soviet SN": return 7;
+    case "Soviet SB": return 6;
+    default: return 4;
+    }
+  }
+
+  /** In the Advanced Game a Soviet submarine in a SOSUS hex has 2 off the roll (19.2): the player says if it is in one. */
+  static boolean sosusMatters(GamePiece sub) { return Play.level() >= 2 && "Soviet".equals(Moves.side(sub)); }
+
+  /** The table's result for this (modified) roll: a Strategic marker on D; the air unit goes home either way (9.2). */
+  static Command result(GamePiece sub, GamePiece air, int roll, List<String> log) {
+    Command c = new NullCommand();
+    if (roll <= detectsUpTo(column(sub))) {
+      log.add("D: " + Moves.name(sub) + " is detected, a Strategic Detection marker (9.2).");
+      c = mark(Collections.singletonList(sub), STRAT);
+    }
+    else log.add("-: " + Moves.name(sub) + " is not detected; another Reconnaissance unit may try (9.2).");
+    return air == null ? c : c.append(Strat.home(air, log));
+  }
+
   /** A line for the card about the selection in the Strategic Detection Segment, or null. */
   static String hint() {
     final String[] p = pending();
     if (p != null) {
       final GamePiece sub = byId(p[0]);
-      return "Submarine Detection Table: " + (sub == null ? "the submarine" : Moves.name(sub) + ", column " + Moves.type(sub)
-             + " (Noisy SN if its counter shows the noisy symbol)") + ", die " + p[2] + ". Click its result, D or -.";
+      return "Submarine Detection Table: " + (sub == null ? "the submarine" : Moves.name(sub) + ", column " + column(sub))
+             + ", die " + p[2] + ". A Soviet submarine in a SOSUS hex has 2 off the roll (19.2): is it in one?";
     }
     return null;
   }

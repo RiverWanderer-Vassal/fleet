@@ -1,3 +1,17 @@
+v0.8.0
+- Air-to-Air Combat in the Strategic Air Phase (7.2, 10.7). In the Interception Segment the card has a button for
+  each zone where both sides have interceptors, and the combat must be fought before Next segment. The module rolls
+  who attacks, adds up the Anti-Air values printed on the counters, finds the Interception column of the 2nd Fleet
+  Air-to-Air Combat Results Table and rolls the result. The side that takes steps of damage shares them out by
+  clicking Damage buttons on the card (flipped, then destroyed); with one unit, or more steps than its units have,
+  the module takes them. Units with an "r" go to their Return to Base boxes.
+- Bounces in the Bounce Segment: a button for each side and zone where its interceptors may bounce; one roll on the
+  Bounce column against all the enemy's units on other missions there.
+- The Strategic Air Mission Eligibility Chart is now the 2nd Fleet chart card's: EW units fly no strategic missions
+  (they could intercept before).
+- Strategic Detection of submarines: the module reads the Submarine Detection Table itself (column by nationality
+  and type, Noisy Soviet SN from the counter's noisy symbol). In the Advanced Game the card asks whether a Soviet
+  submarine is in a SOSUS hex (2 off the roll).
 v0.7.5
 - The Counters window is easy to read and find your way in: tabs by side, then by kind (surface ships, submarines,
   air units, Combat Air Patrol, Task Forces, markers), then by nation and by type where there are many counters.
