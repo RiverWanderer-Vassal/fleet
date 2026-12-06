@@ -755,6 +755,15 @@ public class Check extends VassalTest {
     catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
   }
 
+  static boolean clickTarget(GamePiece p) {
+    try {
+      final java.lang.reflect.Method m = play.getClassLoader().loadClass("fleet.Attack").getDeclaredMethod("clickTarget", GamePiece.class);
+      m.setAccessible(true);
+      return (Boolean) m.invoke(null, p);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
   /** Detects these units (a Local marker), as the Detection rules would (9.2). */
   static void detect(GamePiece... ps) {
     try {
@@ -804,7 +813,13 @@ public class Check extends VassalTest {
     detect(frnze);
     select(byrd, scott, luce);
     expect("nothing to attack without a target", act("atk", "SSM"), false);
-    select(byrd, scott, luce, frnze, obrsv);
+    // the player's way: his ships selected, a click on each enemy target adds it (Mark's v0.8.1 report)
+    expect("a click on TULA makes it the target", clickTarget(tula), true);
+    expect("why not, on the card", cardText().contains("SSM attack not possible: "), true);
+    expect("click FRNZE: TULA let go", clickTarget(frnze), true);
+    expect("click OBRSV too", clickTarget(obrsv), true);
+    expect("the attackers and both targets selected", VASSAL.counters.KeyBuffer.getBuffer().asList().size(), 5);
+    expect("a click on one's own unit is not a target", clickTarget(byrd), false);
     expect("no Torpedo attack for surface units", act("atk", "Torpedo"), false);
     expect("SSM attack", act("atk", "SSM"), true);
     expect("declared", lastLog().contains("NATO declares an SSM attack by DD BYRD, DD SCOTT, DD LUCE (24 points) on Soviet's CG FRNZE, DD OBRSV"), true);

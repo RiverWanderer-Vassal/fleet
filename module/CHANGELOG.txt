@@ -1,3 +1,9 @@
+v0.8.2
+- Fixed: attacks could not be set up. Clicking an enemy unit with your own units selected either tried to move
+  your units there or dropped them from the selection, so no attack button appeared. Now, when you click a detected
+  enemy unit with your active units selected, it becomes their target, and a menu by it lists the attacks allowed.
+  If none is allowed, the menu and the card say why (for example, out of range or not detected).
+- UK FF SHFLD has its damaged side (from the 2nd Fleet v2.0b module): it is flipped by damage, not sunk.
 v0.8.1
 - Attacks in the Action Phase: SSM (10.4), Torpedo (10.3), Bombing (10.5) and ASW (10.6). Select your attacking
   unit or stack and the detected targets; the card offers only the attacks the rules allow. The module adds up the

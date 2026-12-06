@@ -147,6 +147,20 @@ public class FleetMap extends Map {
     if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && (buttons.press(e.getPoint()) || play.press(e.getPoint()))) {
       e.consume(); buttonPress = true; return;
     }
+    // a click on an enemy unit with one's own units selected in the Action Phase: it becomes their target, and the
+    // attacks open (or why none is) are shown by it (10.0)
+    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && !e.isShiftDown() && !e.isAltDown()) {
+      final GamePiece under = findPiece(componentToMap(e.getPoint()), VASSAL.counters.PieceFinder.PIECE_IN_STACK);
+      if (Attack.clickTarget(under)) {
+        reach = new java.util.HashMap<>();
+        repaint();
+        e.consume();
+        buttonPress = true;
+        final Point at = e.getPoint();
+        javax.swing.SwingUtilities.invokeLater(() -> play.attackMenu(at));
+        return;
+      }
+    }
     // click to move: with units selected, a click on a lit hex moves them there (one hex at a time where the step is
     // detected, 9.2); a click on another unit that may move selects it instead
     if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && !reach.isEmpty() && !e.isShiftDown() && !e.isControlDown()

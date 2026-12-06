@@ -161,6 +161,30 @@ final class PlayPanel implements Drawable {
    * A player's own unit clicked while he chooses a unit type (4.1): the choices in a menu at the unit, that unit's
    * type first. Returns true if a menu opened.
    */
+  /** After a click on an enemy target: the attacks open, or why none is, in a menu by the target (10.0). */
+  boolean attackMenu(Point at) {
+    final List<Play.Choice> cs = new ArrayList<>();
+    for (Play.Choice c : Play.choices()) if ("atk".equals(c.action) && Play.may(c.side)) cs.add(c);
+    final String why = Attack.whyNone(Attack.selection());
+    if (cs.isEmpty() && why == null) return false;
+    final javax.swing.JPopupMenu menu = new javax.swing.JPopupMenu();
+    for (Play.Choice c : cs) {
+      final javax.swing.JMenuItem it = new javax.swing.JMenuItem(c.label);
+      it.addActionListener(e -> Play.act(c.action, c.arg));
+      menu.add(it);
+    }
+    if (cs.isEmpty()) {
+      final javax.swing.JLabel l = new javax.swing.JLabel("<html><div style='width:280px'><b style='color:#b0402a'>Not allowed</b><br>"
+                                                          + esc(why) + ".</div></html>");
+      l.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 8, 4, 8));
+      menu.add(l);
+    }
+    menu.show(map.getView(), at.x, at.y);
+    return true;
+  }
+
+  static String esc(String s) { return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"); }
+
   boolean pieceMenu(GamePiece p, Point at) {
     if (p == null) return false;
     final Object side = p.getProperty("Side");
