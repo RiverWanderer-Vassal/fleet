@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-06:
-- **Version:** v0.8.0 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.8.1 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -182,7 +182,23 @@ Status on 2026-12-06:
   Submarine Detection Table read by the module (`Detect.column`, `detectsUpTo`); Advanced Game, Soviet sub: the card
   asks "in a SOSUS hex?" (-2, 19.2), as SOSUS hexes are not in our data. Deep mode (22.0) is optional, off.
   Tests: `airCombat` and the updated `strategic`/`detection` in Check.java; picture out/air-combat.png.
-- Next (v0.8.1 on): the Action Phase attacks (SSM 10.4, torpedo 10.3, bombing 10.5, ASW 10.6), the CRT and its
+- 2026-12-06 (v0.8.1): combat, step 2: the Action Phase attacks (`fleet.Attack`). Values for every surface unit
+  ([Def, SSM, Rng, ASW, Close AA, Area AA]) and submarine ([Def, SSM, Rng, Torpedo, ASW]) in `src/combat.json`, both
+  sides, read by eye from the counters; CR backs are "Unloaded", not damage (back null: damage sinks them); UK FF
+  SHFLD has no back picture (back null for now). CRT in `Attack.CRT` (rows -7..12; a Defense roll d reads row d+1,
+  clamped -3..11), checked against every example in 10.3-10.6. Selection = KeyBuffer: own units (a TF marker = its
+  ships) and enemy targets; the one legality test `Attack.why(kind, selection)`, buttons only for legal attacks.
+  An attack starts the activation of the selected pieces (as a move does). Pending attack in global property
+  `Attack` (kind|side|firing|targets|points|tc|def|hits|hitIds); the card shows only its buttons. `Attacks` =
+  segKey|activation ids|kinds made (4.3); `AswHit` = segKey|subs hit by ASW (10.6; not kept in the sub segment). One
+  target and no TC available: fired at once. No Back across a roll. Our readings: a ship in a Group is at its
+  marker's hex; "the only surface unit in the hex" (-3) counts the hex's ships with its Groups'; 10.4 C counts the
+  ship directly beneath each target in its stack; SSM line of fire by cube-coordinate interpolation (ties nudged
+  one way). Tests: `attacks` in Check.java (SSM, Torpedo into a fiord, ASW, Bombing with a hit on the attackers).
+- Next (v0.8.2 on): CAP (8.0) with the Carrier CAP chart, and its AA bonus in SSM/Bombing defence (F14 +2, other
+  INT +1); bombers' pass-through AA (10.5 D); carrier aircraft attacks; Norwegian airfield restriction; a carrier's
+  loss destroying its aircraft; submarine detection on entering a zone with ASW 6+ (9.2) now that ASW values are read.
+- Earlier plan (v0.8.1 on): the Action Phase attacks (SSM 10.4, torpedo 10.3, bombing 10.5, ASW 10.6), the CRT and its
   modifiers (transcribed in this thread's notes: rows -7 to 12, columns 1-2 to 90+), CAP (8.0) with the Carrier CAP
   chart, and the surface and submarine values from the counters.
 - 2026-12-05 (v0.7.5): Mark: "the counter pages are a mess - make them much each to read and navigate please". The

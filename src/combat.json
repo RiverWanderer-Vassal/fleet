@@ -1011,5 +1011,4571 @@
     11
    ]
   }
- }
+ },
+ "surface": {
+  "AA KRSKY": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA CSHKY": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA OBSKY": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA BELOY": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA PCHOR": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "ST KLKYN": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AM RYBKV": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AM VENTA": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "AN VLYUY": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "CS CHLKN": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "CS GSNOV": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "CR YAUZA": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR IRBIT": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR LDNEV": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR UFA": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "TK IRKUT": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "TK KOIDA": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "TK ILIM": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "ST VDYEV": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "CL ORVDY": {
+   "front": [
+    5,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    5,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "CV KRML": {
+   "front": [
+    8,
+    14,
+    6,
+    5,
+    6,
+    4
+   ],
+   "back": [
+    7,
+    9,
+    6,
+    3,
+    3,
+    2
+   ]
+  },
+  "CV KIEV": {
+   "front": [
+    6,
+    12,
+    6,
+    8,
+    7,
+    6
+   ],
+   "back": [
+    6,
+    8,
+    6,
+    4,
+    4,
+    3
+   ]
+  },
+  "CV BAKU": {
+   "front": [
+    6,
+    12,
+    6,
+    8,
+    7,
+    6
+   ],
+   "back": [
+    6,
+    8,
+    6,
+    4,
+    4,
+    3
+   ]
+  },
+  "CG NKLYV": {
+   "front": [
+    4,
+    4,
+    1,
+    4,
+    6,
+    4
+   ],
+   "back": [
+    4,
+    3,
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  "CG TALLN": {
+   "front": [
+    4,
+    4,
+    1,
+    4,
+    6,
+    4
+   ],
+   "back": [
+    4,
+    3,
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  "CG FRNZE": {
+   "front": [
+    7,
+    14,
+    6,
+    3,
+    7,
+    8
+   ],
+   "back": [
+    7,
+    9,
+    6,
+    2,
+    4,
+    4
+   ]
+  },
+  "CG SVTPL": {
+   "front": [
+    4,
+    10,
+    5,
+    3,
+    2,
+    2
+   ],
+   "back": [
+    4,
+    6,
+    5,
+    2,
+    1,
+    1
+   ]
+  },
+  "CG ZOZLY": {
+   "front": [
+    4,
+    10,
+    5,
+    3,
+    2,
+    2
+   ],
+   "back": [
+    4,
+    6,
+    5,
+    2,
+    1,
+    1
+   ]
+  },
+  "CG KRSDT": {
+   "front": [
+    4,
+    4,
+    1,
+    4,
+    5,
+    4
+   ],
+   "back": [
+    4,
+    3,
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  "CG NKHMV": {
+   "front": [
+    4,
+    4,
+    1,
+    4,
+    5,
+    4
+   ],
+   "back": [
+    4,
+    3,
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  "CG TMSHK": {
+   "front": [
+    4,
+    4,
+    1,
+    4,
+    5,
+    4
+   ],
+   "back": [
+    4,
+    3,
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  "CG VRYAG": {
+   "front": [
+    4,
+    10,
+    5,
+    1,
+    4,
+    2
+   ],
+   "back": [
+    4,
+    6,
+    5,
+    1,
+    2,
+    1
+   ]
+  },
+  "CG TULA": {
+   "front": [
+    5,
+    12,
+    6,
+    3,
+    6,
+    4
+   ],
+   "back": [
+    5,
+    8,
+    6,
+    2,
+    3,
+    2
+   ]
+  },
+  "CG KURSK": {
+   "front": [
+    5,
+    12,
+    6,
+    3,
+    6,
+    4
+   ],
+   "back": [
+    5,
+    8,
+    6,
+    2,
+    3,
+    2
+   ]
+  },
+  "DD ZGCHY": {
+   "front": [
+    3,
+    4,
+    1,
+    1,
+    3,
+    1
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  "DD KKRYM": {
+   "front": [
+    3,
+    4,
+    1,
+    1,
+    2,
+    2
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "DD OBRSV": {
+   "front": [
+    3,
+    4,
+    1,
+    1,
+    2,
+    2
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "DD SMTLV": {
+   "front": [
+    3,
+    4,
+    1,
+    1,
+    2,
+    2
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "DD UKRNY": {
+   "front": [
+    3,
+    4,
+    1,
+    1,
+    2,
+    2
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "DD SDRZY": {
+   "front": [
+    3,
+    8,
+    1,
+    1,
+    5,
+    2
+   ],
+   "back": [
+    3,
+    5,
+    1,
+    1,
+    3,
+    1
+   ]
+  },
+  "DD STRNY": {
+   "front": [
+    3,
+    8,
+    1,
+    1,
+    5,
+    2
+   ],
+   "back": [
+    3,
+    5,
+    1,
+    1,
+    3,
+    1
+   ]
+  },
+  "DD OSMTR": {
+   "front": [
+    4,
+    14,
+    2,
+    3,
+    5,
+    4
+   ],
+   "back": [
+    4,
+    8,
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  "DD OTCHY": {
+   "front": [
+    4,
+    14,
+    2,
+    3,
+    5,
+    4
+   ],
+   "back": [
+    4,
+    8,
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  "DD OTTUK": {
+   "front": [
+    4,
+    14,
+    2,
+    3,
+    5,
+    4
+   ],
+   "back": [
+    4,
+    8,
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  "DD SPRNV": {
+   "front": [
+    4,
+    4,
+    1,
+    8,
+    6,
+    0
+   ],
+   "back": [
+    4,
+    3,
+    1,
+    4,
+    3,
+    0
+   ]
+  },
+  "DD UDLOY": {
+   "front": [
+    4,
+    4,
+    1,
+    8,
+    6,
+    0
+   ],
+   "back": [
+    4,
+    3,
+    1,
+    4,
+    3,
+    0
+   ]
+  },
+  "DD VSYLV": {
+   "front": [
+    4,
+    8,
+    1,
+    8,
+    6,
+    0
+   ],
+   "back": [
+    4,
+    3,
+    1,
+    4,
+    3,
+    0
+   ]
+  },
+  "FF GNVNY": {
+   "front": [
+    3,
+    4,
+    1,
+    1,
+    3,
+    1
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  "FF AMTST": {
+   "front": [
+    2,
+    null,
+    null,
+    1,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    1,
+    1,
+    0
+   ]
+  },
+  "FF ORLVY": {
+   "front": [
+    2,
+    null,
+    null,
+    1,
+    4,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF BSHKY": {
+   "front": [
+    2,
+    null,
+    null,
+    1,
+    4,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF GRZIN": {
+   "front": [
+    2,
+    null,
+    null,
+    1,
+    4,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF NKTMY": {
+   "front": [
+    3,
+    4,
+    1,
+    2,
+    3,
+    0
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF DZHSK": {
+   "front": [
+    3,
+    null,
+    null,
+    3,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    0
+   ]
+  },
+  "FF GORI": {
+   "front": [
+    3,
+    null,
+    null,
+    4,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    0
+   ]
+  },
+  "FF GRVAL": {
+   "front": [
+    3,
+    null,
+    null,
+    4,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    0
+   ]
+  },
+  "FF SILNY": {
+   "front": [
+    3,
+    4,
+    1,
+    2,
+    3,
+    0
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF SVRPY": {
+   "front": [
+    3,
+    4,
+    1,
+    2,
+    3,
+    0
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF BSMNY": {
+   "front": [
+    3,
+    4,
+    1,
+    2,
+    3,
+    0
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF GRMKY": {
+   "front": [
+    3,
+    4,
+    1,
+    2,
+    3,
+    0
+   ],
+   "back": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF MNSHK": {
+   "front": [
+    3,
+    null,
+    null,
+    3,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    0
+   ]
+  },
+  "NO PC PCS1": {
+   "front": [
+    2,
+    25,
+    1,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    15,
+    1,
+    null,
+    1,
+    0
+   ]
+  },
+  "NO PC PCS2": {
+   "front": [
+    2,
+    25,
+    1,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    15,
+    1,
+    null,
+    1,
+    0
+   ]
+  },
+  "NO PC PCS3": {
+   "front": [
+    2,
+    25,
+    1,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    15,
+    1,
+    null,
+    1,
+    0
+   ]
+  },
+  "NO FF NRVIK": {
+   "front": [
+    2,
+    5,
+    1,
+    1,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    3,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "NO FF BERGN": {
+   "front": [
+    2,
+    5,
+    1,
+    1,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    3,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "NO FF STVGR": {
+   "front": [
+    2,
+    5,
+    1,
+    1,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    3,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "NO FF OSLO": {
+   "front": [
+    2,
+    5,
+    1,
+    1,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    3,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "WG DD MLDR": {
+   "front": [
+    3,
+    8,
+    2,
+    2,
+    2,
+    2
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  "CA DD IROQS": {
+   "front": [
+    3,
+    8,
+    2,
+    4,
+    4,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "CA DD HURON": {
+   "front": [
+    3,
+    null,
+    null,
+    6,
+    3,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    3,
+    2,
+    0
+   ]
+  },
+  "CA FF NPGON": {
+   "front": [
+    2,
+    null,
+    null,
+    3,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    2,
+    1,
+    0
+   ]
+  },
+  "CA FF OTTWA": {
+   "front": [
+    2,
+    null,
+    null,
+    3,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    3,
+    2,
+    0
+   ]
+  },
+  "CA FF SGNAY": {
+   "front": [
+    2,
+    null,
+    null,
+    3,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    2,
+    1,
+    0
+   ]
+  },
+  "NE DD DERUY": {
+   "front": [
+    3,
+    8,
+    2,
+    3,
+    3,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "NE FF WDEWT": {
+   "front": [
+    3,
+    8,
+    2,
+    1,
+    5,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    1,
+    3,
+    2
+   ]
+  },
+  "NE FF EVSTN": {
+   "front": [
+    2,
+    8,
+    2,
+    3,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    5,
+    2,
+    2,
+    2,
+    0
+   ]
+  },
+  "NE FF VGALN": {
+   "front": [
+    2,
+    8,
+    2,
+    3,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    5,
+    2,
+    2,
+    2,
+    0
+   ]
+  },
+  "NE FF BNKRT": {
+   "front": [
+    3,
+    8,
+    2,
+    5,
+    5,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    3,
+    0
+   ]
+  },
+  "NE FF BTRES": {
+   "front": [
+    3,
+    8,
+    2,
+    3,
+    3,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    2,
+    2,
+    0
+   ]
+  },
+  "NE FF KRNTR": {
+   "front": [
+    3,
+    8,
+    2,
+    5,
+    5,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    3,
+    0
+   ]
+  },
+  "NE FF PHEIN": {
+   "front": [
+    3,
+    8,
+    2,
+    3,
+    5,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    2,
+    3,
+    0
+   ]
+  },
+  "UK AA SBDVR": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK AA STRIS": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK AA INTPD": {
+   "front": [
+    4,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    4,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "UK AA NRLND": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK AA SLNCT": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK AA ELK": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK AM RGENT": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK AM FGRGE": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK AM FAUST": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK TK OLWEN": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK TK OLNA": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK TK BAYLF": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UL TK BLRVR": {
+   "front": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "UK CV INVCL": {
+   "front": [
+    6,
+    null,
+    null,
+    8,
+    4,
+    4
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    4,
+    2,
+    2
+   ]
+  },
+  "UK CV ILTRS": {
+   "front": [
+    6,
+    null,
+    null,
+    8,
+    4,
+    4
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    4,
+    2,
+    2
+   ]
+  },
+  "UK DD GLSGW": {
+   "front": [
+    3,
+    null,
+    null,
+    3,
+    4,
+    4
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    2
+   ]
+  },
+  "UK DD BRMHM": {
+   "front": [
+    3,
+    null,
+    null,
+    3,
+    4,
+    4
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    2
+   ]
+  },
+  "UK DD MNCTR": {
+   "front": [
+    3,
+    null,
+    null,
+    3,
+    4,
+    4
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    2
+   ]
+  },
+  "UK DD YORK": {
+   "front": [
+    3,
+    null,
+    null,
+    3,
+    4,
+    4
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    2
+   ]
+  },
+  "UK DD LVRPL": {
+   "front": [
+    3,
+    null,
+    null,
+    3,
+    4,
+    4
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    2
+   ]
+  },
+  "UK DD BRSTL": {
+   "front": [
+    4,
+    null,
+    null,
+    2,
+    2,
+    4
+   ],
+   "back": [
+    4,
+    null,
+    null,
+    1,
+    1,
+    2
+   ]
+  },
+  "UK FF BOXER": {
+   "front": [
+    3,
+    7,
+    1,
+    6,
+    7,
+    0
+   ],
+   "back": [
+    3,
+    4,
+    1,
+    3,
+    4,
+    0
+   ]
+  },
+  "UK FF NRFLK": {
+   "front": [
+    3,
+    8,
+    2,
+    4,
+    9,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    2,
+    5,
+    0
+   ]
+  },
+  "UK FF LONDON": {
+   "front": [
+    3,
+    7,
+    1,
+    6,
+    7,
+    0
+   ],
+   "back": [
+    3,
+    4,
+    1,
+    3,
+    4,
+    0
+   ]
+  },
+  "UK FF SHFLD": {
+   "front": [
+    3,
+    7,
+    1,
+    6,
+    7,
+    0
+   ],
+   "back": null
+  },
+  "UK FF BDSWD": {
+   "front": [
+    3,
+    7,
+    1,
+    6,
+    6,
+    0
+   ],
+   "back": [
+    3,
+    4,
+    1,
+    3,
+    3,
+    0
+   ]
+  },
+  "UK FF BTAXE": {
+   "front": [
+    3,
+    7,
+    1,
+    6,
+    7,
+    0
+   ],
+   "back": [
+    3,
+    4,
+    1,
+    3,
+    4,
+    0
+   ]
+  },
+  "UK FF SCYLA": {
+   "front": [
+    2,
+    7,
+    1,
+    3,
+    6,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "UK FF PHEBE": {
+   "front": [
+    2,
+    7,
+    1,
+    3,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    2,
+    2,
+    0
+   ]
+  },
+  "UK FF MNRVA": {
+   "front": [
+    2,
+    7,
+    1,
+    3,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    2,
+    2,
+    0
+   ]
+  },
+  "UK FF ANDRM": {
+   "front": [
+    2,
+    7,
+    1,
+    3,
+    6,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "UK FF ACTVE": {
+   "front": [
+    2,
+    7,
+    1,
+    2,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "UK FF ARROW": {
+   "front": [
+    3,
+    7,
+    1,
+    2,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "UK FF CMBIA": {
+   "front": [
+    3,
+    8,
+    2,
+    6,
+    8,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    4,
+    0
+   ]
+  },
+  "AA AUSTN": {
+   "front": [
+    4,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    4,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA OGDEN": {
+   "front": [
+    4,
+    null,
+    null,
+    null,
+    3,
+    0
+   ],
+   "back": [
+    4,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "AA BWOOD": {
+   "front": [
+    6,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA SGNAW": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "AA NWPRT": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA HRCTY": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "AA IJIMA": {
+   "front": [
+    5,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    5,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA GNTWN": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AA ALAMO": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "AA FFSHR": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AM KISKA": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "AM BUTTE": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "ST DIXON": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "CS CMDEN": {
+   "front": [
+    4,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    4,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "CS MLWKE": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "TK KAISR": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "TK WLMET": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    2,
+    0
+   ]
+  },
+  "TK CNSTO": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ]
+  },
+  "CR MTEOR": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR CGNUS": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR KOCAK": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR ALTAR": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR PLLUX": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR TCLDO": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR BAY": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR BAUGH": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR LUMUS": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR EAGLE": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR TCLBA": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR HAUGE": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CR BUYER": {
+   "front": [
+    3,
+    null,
+    null,
+    null,
+    1,
+    0
+   ],
+   "back": null
+  },
+  "CV INDPN": {
+   "front": [
+    8,
+    null,
+    null,
+    5,
+    6,
+    0
+   ],
+   "back": [
+    8,
+    null,
+    null,
+    3,
+    3,
+    0
+   ]
+  },
+  "CV RSVLT": {
+   "front": [
+    9,
+    null,
+    null,
+    5,
+    6,
+    0
+   ],
+   "back": [
+    9,
+    null,
+    null,
+    3,
+    3,
+    0
+   ]
+  },
+  "CV CRSEA": {
+   "front": [
+    7,
+    null,
+    null,
+    5,
+    3,
+    0
+   ],
+   "back": [
+    7,
+    null,
+    null,
+    3,
+    3,
+    0
+   ]
+  },
+  "BB IOWA": {
+   "front": [
+    9,
+    8,
+    5,
+    null,
+    4,
+    0
+   ],
+   "back": [
+    9,
+    5,
+    5,
+    null,
+    2,
+    0
+   ]
+  },
+  "CG BELNP": {
+   "front": [
+    3,
+    8,
+    2,
+    5,
+    5,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    3,
+    2
+   ]
+  },
+  "CG LEAHY": {
+   "front": [
+    3,
+    8,
+    2,
+    2,
+    5,
+    6
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    1,
+    3,
+    3
+   ]
+  },
+  "CG VRGNA": {
+   "front": [
+    5,
+    8,
+    5,
+    4,
+    5,
+    6
+   ],
+   "back": [
+    5,
+    5,
+    5,
+    2,
+    3,
+    3
+   ]
+  },
+  "CG SCLNA": {
+   "front": [
+    5,
+    8,
+    5,
+    2,
+    5,
+    5
+   ],
+   "back": [
+    5,
+    5,
+    5,
+    1,
+    3,
+    3
+   ]
+  },
+  "CG BHILL": {
+   "front": [
+    4,
+    8,
+    5,
+    4,
+    5,
+    10
+   ],
+   "back": [
+    4,
+    5,
+    5,
+    2,
+    3,
+    5
+   ]
+  },
+  "CG VNCNS": {
+   "front": [
+    4,
+    8,
+    2,
+    6,
+    5,
+    8
+   ],
+   "back": [
+    4,
+    5,
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  "DD BURKE": {
+   "front": [
+    4,
+    8,
+    5,
+    1,
+    5,
+    7
+   ],
+   "back": [
+    4,
+    5,
+    5,
+    1,
+    3,
+    4
+   ]
+  },
+  "DD MSBRG": {
+   "front": [
+    4,
+    8,
+    2,
+    9,
+    6,
+    0
+   ],
+   "back": [
+    4,
+    5,
+    2,
+    5,
+    3,
+    0
+   ]
+  },
+  "DD BYRD": {
+   "front": [
+    3,
+    8,
+    2,
+    2,
+    2,
+    2
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  "DD GBDOR": {
+   "front": [
+    3,
+    8,
+    2,
+    2,
+    2,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  "DD SPNCE": {
+   "front": [
+    4,
+    8,
+    5,
+    5,
+    6,
+    0
+   ],
+   "back": [
+    4,
+    5,
+    5,
+    3,
+    3,
+    0
+   ]
+  },
+  "DD SCOTT": {
+   "front": [
+    4,
+    8,
+    2,
+    6,
+    5,
+    5
+   ],
+   "back": [
+    4,
+    5,
+    2,
+    3,
+    3,
+    3
+   ]
+  },
+  "DD CNOLY": {
+   "front": [
+    4,
+    8,
+    5,
+    8,
+    6,
+    0
+   ],
+   "back": [
+    4,
+    5,
+    5,
+    4,
+    3,
+    0
+   ]
+  },
+  "DD RDGRS": {
+   "front": [
+    4,
+    8,
+    5,
+    8,
+    6,
+    0
+   ],
+   "back": [
+    4,
+    5,
+    5,
+    4,
+    3,
+    0
+   ]
+  },
+  "DD TATNL": {
+   "front": [
+    3,
+    8,
+    2,
+    2,
+    2,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  "DD LUCE": {
+   "front": [
+    3,
+    8,
+    2,
+    2,
+    2,
+    4
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  "FF KNOX": {
+   "front": [
+    2,
+    8,
+    2,
+    4,
+    4,
+    0
+   ],
+   "back": [
+    2,
+    5,
+    2,
+    2,
+    2,
+    0
+   ]
+  },
+  "FF BGLEY": {
+   "front": [
+    2,
+    8,
+    2,
+    4,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    5,
+    2,
+    2,
+    2,
+    0
+   ]
+  },
+  "FF JAMES": {
+   "front": [
+    3,
+    8,
+    2,
+    7,
+    4,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "FF GARY": {
+   "front": [
+    3,
+    8,
+    2,
+    7,
+    4,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "FF HAWES": {
+   "front": [
+    3,
+    8,
+    2,
+    7,
+    4,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "FF PAGE": {
+   "front": [
+    2,
+    null,
+    null,
+    4,
+    2,
+    2
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    2,
+    1,
+    1
+   ]
+  },
+  "FF TRIPE": {
+   "front": [
+    2,
+    8,
+    2,
+    4,
+    4,
+    0
+   ],
+   "back": [
+    2,
+    5,
+    2,
+    2,
+    2,
+    0
+   ]
+  },
+  "FF STEIN": {
+   "front": [
+    2,
+    8,
+    2,
+    4,
+    4,
+    0
+   ],
+   "back": [
+    2,
+    5,
+    2,
+    2,
+    2,
+    0
+   ]
+  },
+  "FF CARR": {
+   "front": [
+    3,
+    8,
+    2,
+    7,
+    4,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "FF ELROD": {
+   "front": [
+    3,
+    8,
+    2,
+    6,
+    4,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    2,
+    2
+   ]
+  },
+  "FF FORD": {
+   "front": [
+    3,
+    8,
+    2,
+    6,
+    4,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    2,
+    2
+   ]
+  },
+  "FF DAVIS": {
+   "front": [
+    3,
+    8,
+    2,
+    6,
+    4,
+    3
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    2,
+    2
+   ]
+  },
+  "FF SIDES": {
+   "front": [
+    3,
+    8,
+    2,
+    3,
+    2,
+    2
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  "FF CLARK": {
+   "front": [
+    3,
+    8,
+    2,
+    3,
+    2,
+    2
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  "FF DAVID": {
+   "front": [
+    2,
+    null,
+    null,
+    2,
+    2,
+    0
+   ],
+   "back": [
+    2,
+    null,
+    null,
+    1,
+    1,
+    0
+   ]
+  },
+  "CG CLBRT": {
+   "front": [
+    4,
+    7,
+    1,
+    null,
+    3,
+    4
+   ],
+   "back": [
+    4,
+    4,
+    1,
+    null,
+    2,
+    2
+   ]
+  },
+  "CG JDARC": {
+   "front": [
+    4,
+    7,
+    1,
+    5,
+    3,
+    0
+   ],
+   "back": [
+    4,
+    4,
+    1,
+    3,
+    2,
+    0
+   ]
+  },
+  "DD JBART": {
+   "front": [
+    3,
+    8,
+    2,
+    2,
+    7,
+    4
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    1,
+    4,
+    2
+   ]
+  },
+  "DD VIENE": {
+   "front": [
+    3,
+    8,
+    2,
+    5,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    2,
+    0
+   ]
+  },
+  "DD PRMGT": {
+   "front": [
+    3,
+    8,
+    2,
+    5,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    2,
+    0
+   ]
+  },
+  "DD PQUET": {
+   "front": [
+    3,
+    8,
+    2,
+    5,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    5,
+    2,
+    3,
+    2,
+    0
+   ]
+  },
+  "DD DGRSE": {
+   "front": [
+    3,
+    6,
+    1,
+    6,
+    4,
+    0
+   ],
+   "back": [
+    3,
+    4,
+    1,
+    3,
+    2,
+    0
+   ]
+  },
+  "DD DUQNE": {
+   "front": [
+    3,
+    7,
+    1,
+    2,
+    3,
+    4
+   ],
+   "back": [
+    3,
+    4,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  "FF DORVS": {
+   "front": [
+    2,
+    7,
+    1,
+    1,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF INVLE": {
+   "front": [
+    2,
+    7,
+    1,
+    1,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF DCING": {
+   "front": [
+    2,
+    7,
+    1,
+    1,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF BOUAN": {
+   "front": [
+    2,
+    7,
+    1,
+    1,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF MLHER": {
+   "front": [
+    2,
+    7,
+    1,
+    1,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "DD GLSTR": {
+   "front": [
+    3,
+    null,
+    null,
+    3,
+    4,
+    4
+   ],
+   "back": [
+    3,
+    null,
+    null,
+    2,
+    2,
+    2
+   ]
+  },
+  "FF BRAVE": {
+   "front": [
+    3,
+    7,
+    1,
+    6,
+    7,
+    0
+   ],
+   "back": [
+    3,
+    4,
+    1,
+    3,
+    4,
+    0
+   ]
+  },
+  "FF AVNGR": {
+   "front": [
+    2,
+    7,
+    1,
+    2,
+    3,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  "FF CHARY": {
+   "front": [
+    2,
+    7,
+    1,
+    3,
+    6,
+    0
+   ],
+   "back": [
+    2,
+    4,
+    1,
+    2,
+    3,
+    0
+   ]
+  }
+ },
+ "submarine": {
+  "SB UKRNA": {
+   "front": [
+    7,
+    null,
+    null,
+    null,
+    1
+   ],
+   "back": [
+    7,
+    null,
+    null,
+    null,
+    1
+   ]
+  },
+  "SB KSNGV": {
+   "front": [
+    7,
+    null,
+    null,
+    null,
+    1
+   ],
+   "back": [
+    7,
+    null,
+    null,
+    null,
+    1
+   ]
+  },
+  "SB VLGDA": {
+   "front": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ]
+  },
+  "SB KRLSK": {
+   "front": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ]
+  },
+  "SB DNSKY": {
+   "front": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ]
+  },
+  "SB KLMYA": {
+   "front": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ]
+  },
+  "SB KLSKY": {
+   "front": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    null,
+    1
+   ]
+  },
+  "SS MTSKY": {
+   "front": [
+    6,
+    null,
+    null,
+    18,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    9,
+    2
+   ]
+  },
+  "SS MGNIT": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    2
+   ]
+  },
+  "SS CCHER": {
+   "front": [
+    6,
+    null,
+    null,
+    18,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    9,
+    3
+   ]
+  },
+  "SS SGRCH": {
+   "front": [
+    6,
+    null,
+    null,
+    18,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    9,
+    2
+   ]
+  },
+  "SS VLDMR": {
+   "front": [
+    6,
+    null,
+    null,
+    18,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    9,
+    2
+   ]
+  },
+  "SS CHSKY": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    2
+   ]
+  },
+  "SS KVSKY": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    2
+   ]
+  },
+  "SS YRSKY": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    2
+   ]
+  },
+  "SN PPSLV": {
+   "front": [
+    7,
+    null,
+    null,
+    18,
+    6
+   ],
+   "back": [
+    7,
+    null,
+    null,
+    9,
+    3
+   ]
+  },
+  "SN LNSKY": {
+   "front": [
+    7,
+    null,
+    null,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    null,
+    null,
+    11,
+    6
+   ]
+  },
+  "SN IKNEV": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SN VFGNR": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SN AMUR": {
+   "front": [
+    6,
+    20,
+    1,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    14,
+    1,
+    6,
+    2
+   ]
+  },
+  "SN LENA": {
+   "front": [
+    6,
+    20,
+    1,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    14,
+    1,
+    6,
+    2
+   ]
+  },
+  "SN DNEPR": {
+   "front": [
+    6,
+    18,
+    2,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    12,
+    2,
+    6,
+    2
+   ]
+  },
+  "SN DESNA": {
+   "front": [
+    5,
+    20,
+    5,
+    6,
+    3
+   ],
+   "back": [
+    5,
+    14,
+    5,
+    3,
+    2
+   ]
+  },
+  "SN OKA": {
+   "front": [
+    5,
+    22,
+    6,
+    6,
+    3
+   ],
+   "back": [
+    5,
+    15,
+    6,
+    3,
+    2
+   ]
+  },
+  "SN DON": {
+   "front": [
+    7,
+    22,
+    6,
+    18,
+    6
+   ],
+   "back": [
+    7,
+    15,
+    6,
+    9,
+    3
+   ]
+  },
+  "SN VOLGA": {
+   "front": [
+    7,
+    22,
+    6,
+    18,
+    6
+   ],
+   "back": [
+    7,
+    15,
+    6,
+    9,
+    3
+   ]
+  },
+  "SN YGAGR": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SN FKZLV": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SN MKALN": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SN FDZHR": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SN ABLGN": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SN VCHKV": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "NO SS KYA": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    2
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    1
+   ]
+  },
+  "NO SS KAURA": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    2
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    1
+   ]
+  },
+  "NO SS SKLNA": {
+   "front": [
+    6,
+    null,
+    null,
+    8,
+    2
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    4,
+    1
+   ]
+  },
+  "NO SS KUNNA": {
+   "front": [
+    6,
+    null,
+    null,
+    8,
+    2
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    4,
+    1
+   ]
+  },
+  "NO SS STADT": {
+   "front": [
+    6,
+    null,
+    null,
+    8,
+    2
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    4,
+    1
+   ]
+  },
+  "NO SS STORD": {
+   "front": [
+    6,
+    null,
+    null,
+    8,
+    2
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    4,
+    1
+   ]
+  },
+  "NO SS ULA": {
+   "front": [
+    6,
+    null,
+    null,
+    8,
+    2
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    4,
+    1
+   ]
+  },
+  "UK SN TFGLR": {
+   "front": [
+    7,
+    18,
+    2,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    11,
+    6
+   ]
+  },
+  "UK SN TALNT": {
+   "front": [
+    7,
+    18,
+    2,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    11,
+    6
+   ]
+  },
+  "UK SN CONQR": {
+   "front": [
+    6,
+    18,
+    2,
+    18,
+    9
+   ],
+   "back": [
+    6,
+    12,
+    2,
+    9,
+    6
+   ]
+  },
+  "UK SN WRSPT": {
+   "front": [
+    6,
+    18,
+    2,
+    18,
+    9
+   ],
+   "back": [
+    6,
+    12,
+    2,
+    9,
+    6
+   ]
+  },
+  "UK SN SPRTN": {
+   "front": [
+    7,
+    18,
+    2,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    11,
+    6
+   ]
+  },
+  "UK SN SUPRB": {
+   "front": [
+    7,
+    18,
+    2,
+    18,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    9,
+    6
+   ]
+  },
+  "UK SS UPHLD": {
+   "front": [
+    6,
+    18,
+    2,
+    18,
+    6
+   ],
+   "back": [
+    6,
+    12,
+    2,
+    9,
+    3
+   ]
+  },
+  "UK SS OTUS": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    2
+   ]
+  },
+  "SN NPNWS": {
+   "front": [
+    7,
+    18,
+    5,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    5,
+    11,
+    6
+   ]
+  },
+  "SN PHENX": {
+   "front": [
+    7,
+    18,
+    2,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    11,
+    6
+   ]
+  },
+  "SN OLYPA": {
+   "front": [
+    7,
+    18,
+    5,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    5,
+    11,
+    6
+   ]
+  },
+  "SN GROTN": {
+   "front": [
+    7,
+    18,
+    5,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    5,
+    11,
+    6
+   ]
+  },
+  "SN LAJLA": {
+   "front": [
+    7,
+    18,
+    2,
+    22,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    11,
+    6
+   ]
+  },
+  "SN WHALE": {
+   "front": [
+    7,
+    18,
+    2,
+    18,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    9,
+    6
+   ]
+  },
+  "SN TUNNY": {
+   "front": [
+    7,
+    18,
+    2,
+    18,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    9,
+    6
+   ]
+  },
+  "SN POGY": {
+   "front": [
+    7,
+    18,
+    2,
+    18,
+    9
+   ],
+   "back": [
+    7,
+    12,
+    2,
+    9,
+    6
+   ]
+  },
+  "SN JACK": {
+   "front": [
+    6,
+    18,
+    2,
+    18,
+    6
+   ],
+   "back": [
+    6,
+    12,
+    2,
+    9,
+    3
+   ]
+  },
+  "SN GATO": {
+   "front": [
+    6,
+    18,
+    2,
+    18,
+    9
+   ],
+   "back": [
+    6,
+    18,
+    2,
+    18,
+    9
+   ]
+  },
+  "SN LPCMB": {
+   "front": [
+    8,
+    18,
+    2,
+    18,
+    9
+   ],
+   "back": [
+    6,
+    12,
+    2,
+    9,
+    6
+   ]
+  },
+  "SN SNOOK": {
+   "front": [
+    6,
+    null,
+    null,
+    18,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    9,
+    3
+   ]
+  },
+  "SS PSYCH": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    9,
+    2
+   ]
+  },
+  "SS LPRYA": {
+   "front": [
+    6,
+    16,
+    1,
+    18,
+    3
+   ],
+   "back": [
+    6,
+    12,
+    1,
+    12,
+    2
+   ]
+  },
+  "SN SAPHR": {
+   "front": [
+    7,
+    16,
+    1,
+    18,
+    6
+   ],
+   "back": [
+    7,
+    12,
+    1,
+    12,
+    3
+   ]
+  },
+  "SN CASAB": {
+   "front": [
+    7,
+    16,
+    1,
+    18,
+    6
+   ],
+   "back": [
+    7,
+    12,
+    1,
+    12,
+    3
+   ]
+  },
+  "SN GVROV": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SN POPOV": {
+   "front": [
+    6,
+    null,
+    null,
+    22,
+    6
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    11,
+    3
+   ]
+  },
+  "SS LIVNY": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    2
+   ]
+  },
+  "SS SEVRS": {
+   "front": [
+    6,
+    null,
+    null,
+    12,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    6,
+    2
+   ]
+  },
+  "SS ULVSK": {
+   "front": [
+    6,
+    null,
+    null,
+    18,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    9,
+    2
+   ]
+  },
+  "SS YLETS": {
+   "front": [
+    6,
+    null,
+    null,
+    18,
+    3
+   ],
+   "back": [
+    6,
+    null,
+    null,
+    9,
+    2
+   ]
+  }
+ },
+ "_surface": "Defense, SSM, SSM range, ASW, Close Anti-Air, Area Anti-Air (null = N); read from the counters (rule 2.3); back = damaged side, null if none (CR: the back is Unloaded, not damage; UK FF SHFLD has no back picture)",
+ "_submarine": "Defense, SSM, SSM range, Torpedo, ASW (null = N); read from the counters"
 }

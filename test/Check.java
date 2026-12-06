@@ -153,6 +153,7 @@ public class Check extends VassalTest {
     if (custom) strategic(gm);
     if (custom) detection(gm);
     if (custom) airCombat(gm);
+    if (custom) attacks(gm);
     palette(gm);
   }
 
@@ -737,6 +738,141 @@ public class Check extends VassalTest {
     expect("M31 lands at Murmansk", dragTo(map, hex(3805), m31), true);
     expect("T95-D lands at Murmansk", dragTo(map, hex(3805), t95), true);
     expect("then the Night goes on", act("next", ""), true);
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
+  // ------------------------------------------------------------------ attacks in the Action Phase (10.0, 11.0)
+
+  @SuppressWarnings("unchecked")
+  static void rigAttack(int... rolls) {
+    try {
+      final java.lang.reflect.Field f = play.getClassLoader().loadClass("fleet.Attack").getDeclaredField("rigged");
+      f.setAccessible(true);
+      final java.util.Deque<Integer> d = (java.util.Deque<Integer>) f.get(null);
+      d.clear();
+      for (int r : rolls) d.add(r);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  /** Detects these units (a Local marker), as the Detection rules would (9.2). */
+  static void detect(GamePiece... ps) {
+    try {
+      final java.lang.reflect.Method m = play.getClassLoader().loadClass("fleet.Detect")
+        .getDeclaredMethod("mark", java.util.Collection.class, String.class);
+      m.setAccessible(true);
+      m.invoke(null, java.util.Arrays.asList(ps), "L");
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  static String cardText() {
+    try { return (String) play.getMethod("where").invoke(null); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  /**
+   * The Action Phase attacks on the 2nd Fleet Combat Results Table, with the rule book's own numbers: SSM (10.4) from
+   * two hexes, the points shared out by the attacker, the Defense roll's -1 and the -2 for no adjacent surface unit;
+   * Torpedo (10.3) into a fiord hex (-3) against the targets' summed ASW; ASW (10.6) with no Defense roll; Bombing
+   * (10.5) whose Defense modifier damages an attacking air unit first; and the damage (11.1): flipped or sunk.
+   */
+  static void attacks(GameModule gm) {
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      final java.lang.reflect.Field f = play.getDeclaredField("rigged");
+      f.setAccessible(true);
+      ((java.util.Deque<Integer>) f.get(null)).clear();
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    final GamePiece byrd = place(gm, "DD BYRD", hex(3020)), scott = place(gm, "DD SCOTT", hex(3020)), luce = place(gm, "DD LUCE", hex(3020));
+    final GamePiece frnze = place(gm, "CG FRNZE", hex(3022)), obrsv = place(gm, "DD OBRSV", hex(3022));
+    final GamePiece rsvlt = place(gm, "CV RSVLT", hex(1027)), knox = place(gm, "FF KNOX", hex(1027)), rdgrs = place(gm, "DD RDGRS", hex(1027));
+    final GamePiece vfgnr = place(gm, "SN VFGNR", hex(1028));
+    final GamePiece npnws = place(gm, "SN NPNWS", hex(3017)), mgnit = place(gm, "SS MGNIT", hex(3016));
+    final GamePiece tula = place(gm, "CG TULA", hex(3026)), kiev = place(gm, "CV KIEV", hex(3026));
+    act("next", "");
+    rig(2);
+    until(gm, "K.");
+    expect("NATO first", prop(gm, "Play").contains("|NATO|2|"), true);
+    act("declare", "Surface");
+
+    // SSM (10.4): three destroyers, SSM 8 and range 2 each, on FRNZE and OBRSV two hexes away
+    detect(frnze);
+    select(byrd, scott, luce);
+    expect("nothing to attack without a target", act("atk", "SSM"), false);
+    select(byrd, scott, luce, frnze, obrsv);
+    expect("no Torpedo attack for surface units", act("atk", "Torpedo"), false);
+    expect("SSM attack", act("atk", "SSM"), true);
+    expect("declared", lastLog().contains("NATO declares an SSM attack by DD BYRD, DD SCOTT, DD LUCE (24 points) on Soviet's CG FRNZE, DD OBRSV"), true);
+    logged("the card while it waits", cardText(), "SSM attack, 24 points: CG FRNZE 12, DD OBRSV 12.");
+    expect("+5 on FRNZE", act("atkMore", "0:5"), true);
+    for (int i = 0; i < 4; i++) act("atkMore", "0:1");
+    logged("shared out", cardText(), "CG FRNZE 21, DD OBRSV 3");
+    expect("no Done while an attack waits", act("done", ""), false);
+    rigAttack(3, 9, 1);
+    expect("Fire", act("atkFire", ""), true);
+    logged("the Defense", lastLog(), "Soviet's Defense: Area Anti-Air 10, the targets' Close Anti-Air 9; total 19, column 15-20. Die 3 (-1, no target in a Task Group or Force): Defense modifier 2 (10.4).");
+    logged("FRNZE damaged", lastLog(), "CG FRNZE (Defense 7) attacked with 21 points: die 9 -2 Defense modifier, -2 no NATO surface unit next to the target = 5, column 21-27: result 4: damaged (11.1).");
+    logged("OBRSV unharmed", lastLog(), "DD OBRSV (Defense 3) attacked with 3 points: die 1 -2 Defense modifier, -2 no NATO surface unit next to the target = -3, column 3-5: result 0: no effect (11.1).");
+    expect("FRNZE flipped", face(frnze), "2");
+    expect("OBRSV not", face(obrsv).equals("2"), false);
+    select(byrd, scott, luce, frnze, obrsv);
+    expect("one SSM attack per activation (4.3)", act("atk", "SSM"), false);
+    rig(2);
+    act("done", "");
+
+    // Torpedo (10.3): VFGNR on RSVLT and KNOX in a fiord hex; their ASW and RDGRS's is the Defense value
+    act("declare", "Submarine");
+    detect(rsvlt);
+    select(vfgnr, rsvlt, knox);
+    expect("Torpedo attack", act("atk", "Torpedo"), true);
+    rigAttack(4, 9, 7);
+    expect("Fire", act("atkFire", ""), true);
+    logged("the Defense by ASW", lastLog(), "total 17, column 15-20. Die 4 (-1, no target in a Task Group or Force): Defense modifier 3 (10.3).");
+    logged("RSVLT unharmed", lastLog(), "CV RSVLT (Defense 9) attacked with 11 points: die 9 -3 Defense modifier, -3 fiord hex = 3, column 9-14: result 2: no effect (11.1).");
+    logged("KNOX damaged", lastLog(), "FF KNOX (Defense 2) attacked with 11 points: die 7 -3 Defense modifier, -3 fiord hex = 1, column 9-14: result 1: damaged (11.1).");
+    expect("KNOX flipped", face(knox), "2");
+    rig(2);
+    act("done", "");
+
+    // ASW (10.6): NPNWS on MGNIT next to it; no Defense roll, one target: fired at once
+    expect("NATO first again", prop(gm, "Play").contains("|NATO|2|"), true);
+    act("declare", "Submarine");
+    detect(mgnit);
+    select(npnws, mgnit);
+    rigAttack(9);
+    expect("ASW attack", act("atk", "ASW"), true);
+    logged("MGNIT damaged", lastLog(), "SS MGNIT (Defense 6) attacked with 9 points: die 9, column 9-14: result 5: damaged (11.1).");
+    expect("MGNIT flipped", face(mgnit), "2");
+    select(npnws, mgnit);
+    expect("a submarine makes one attack (4.3)", act("atk", "ASW"), false);
+    rig(2);
+    act("done", "");
+    act("pass", "Air");
+
+    // Bombing (10.5): two F-16s over KIEV and TULA; Defense modifier 6 damages one of them first
+    rig(2);
+    final GamePiece f16a = place(gm, "NO INT F-16", hex(3026)), f16b = place(gm, "NO INT F-16", hex(3026));
+    act("declare", "Air");
+    detect(kiev);
+    select(f16a, f16b, kiev, tula);
+    expect("Bombing attack", act("atk", "Bombing"), true);
+    rigAttack(9, 9, 0);
+    expect("Fire", act("atkFire", ""), true);
+    logged("the Defense", lastLog(), "Soviet's Defense: Area Anti-Air 10, the targets' Close Anti-Air 13; total 23, column 21-27. Die 9 (-1, no target in a Task Group or Force): Defense modifier 6 (10.5).");
+    logged("a hit on the attackers", lastLog(), "1 air unit of the attacking stack must be damaged (10.5 step 6)");
+    expect("the player picks it", act("atkHit", f16a.getId()), true);
+    expect("F-16 flipped", face(f16a), "2");
+    logged("re-shared", cardText(), "Bombing attack, 60 points: CV KIEV 30, CG TULA 30.");
+    expect("resolve", act("atkFire", ""), true);
+    logged("KIEV damaged", lastLog(), "CV KIEV (Defense 6) attacked with 30 points: die 9 -6 Defense modifier = 3, column 28-35: result 3: damaged (11.1).");
+    logged("TULA unharmed", lastLog(), "CG TULA (Defense 5) attacked with 30 points: die 0 -6 Defense modifier = -6, column 28-35: result 0: no effect (11.1).");
+    expect("KIEV flipped", face(kiev), "2");
+    select();
     for (GamePiece p : map.getPieces()) map.removePiece(p);
   }
 

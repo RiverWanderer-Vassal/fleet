@@ -289,6 +289,9 @@ if custom:
                             ('Detected', '', 'Each ship and submarine detected, Local or Strategic (fleet.Detect)'),
                             ('SubTry', '', 'A submarine detection roll waiting for its result (fleet.Detect)'),
                             ('Air', '', 'Air-to-Air Combat fought this Game Turn and losses to take (fleet.Combat)'),
+                            ('Attack', '', 'An attack under way in the Action Phase (fleet.Attack)'),
+                            ('Attacks', '', 'The attacks made by the current activation (fleet.Attack, 4.3)'),
+                            ('AswHit', '', 'Submarines attacked by ASW Combat in this segment (fleet.Attack, 10.6)'),
                             ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
@@ -440,7 +443,7 @@ for key, data in (('base', TERRAIN), ('french', TERRAIN['french'])):
         mv.append('\t'.join(['D', *h.split(',')]))
 for name, v in sorted(MA.items()):
     mv.append('\t'.join(['U', name, str(v[0]), str(v[1]) if len(v) > 1 else '-']))
-for name, v in sorted(COMBAT['air'].items()):
+for name, v in sorted({**COMBAT['air'], **COMBAT['surface'], **COMBAT['submarine']}.items()):
     for face in ('front', 'back'):
         if v[face] is not None:
             mv.append('\t'.join(['C', name, face, *('-' if x is None else str(x) for x in v[face])]))

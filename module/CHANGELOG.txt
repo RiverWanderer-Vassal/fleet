@@ -1,3 +1,16 @@
+v0.8.1
+- Attacks in the Action Phase: SSM (10.4), Torpedo (10.3), Bombing (10.5) and ASW (10.6). Select your attacking
+  unit or stack and the detected targets; the card offers only the attacks the rules allow. The module adds up the
+  values printed on the counters, rolls the Defense die and each attack on the 2nd Fleet Combat Results Table, with
+  the rule book's modifiers, and applies the damage (11.1): flipped, or sunk.
+- Several targets: share out the points with the +1 and +5 buttons. Tactical Coordination units in the zone add
+  +1 each (up to 3) and return to base (7.4).
+- Bombing: a Defense modifier of 5 or more damages one or two attacking air units, picked on the card; the points
+  left are shared out again.
+- Limits: one SSM and one ASW attack per surface stack's activation, one attack per submarine or air stack (4.3);
+  a submarine is attacked by ASW once per enemy surface or air segment (10.6). Attackers in an enemy Limited
+  Detection Zone get a Local Detection marker (9.2).
+- The values of every ship and submarine, both sides of each counter, read from the counters.
 v0.8.0
 - Air-to-Air Combat in the Strategic Air Phase (7.2, 10.7). In the Interception Segment the card has a button for
   each zone where both sides have interceptors, and the combat must be fought before Next segment. The module rolls
