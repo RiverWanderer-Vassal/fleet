@@ -526,8 +526,9 @@ public class Check extends VassalTest {
     // aircraft: from a friendly airfield to a friendly airfield within range; four fighters at most (5.4, 6.0)
     final GamePiece f16 = place(gm, "NO INT F-16", hex(3516));
     expect("NATO activates air units", act("declare", "Air"), true);
-    refused("an air unit ends on an airfield", drag(3020, f16), "Air units end their activation on a friendly airfield (5.4)");
-    expect("Bodo to Orland", drag(3720, f16), true);
+    refused("too far to get back", drag(1520, f16), "could not get back to a friendly airfield");
+    expect("out over the sea, able to get home (5.4)", drag(3020, f16), true);
+    expect("on to Orland", drag(3720, f16), true);
     final GamePiece[] four = {place(gm, "INT F-14", hex(3516)), place(gm, "INT F-15", hex(3516)),
                               place(gm, "UK INT PHN", hex(3516)), place(gm, "UK INT TOR", hex(3516))};
     refused("five fighters at Orland", drag(3720, four), "At most four INT and ATK units at an airfield at any time (6.0)");
@@ -755,6 +756,21 @@ public class Check extends VassalTest {
     catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
   }
 
+  /** The middle of a named zone of the main map (a display's box). */
+  static Point displayPoint(String name) {
+    for (VASSAL.build.module.map.boardPicker.board.mapgrid.Zone z
+         : map.getAllDescendantComponentsOf(VASSAL.build.module.map.boardPicker.board.mapgrid.Zone.class)) {
+      if (!name.equals(z.getName())) continue;
+      final java.awt.Rectangle b = z.getBounds();
+      final Point p = new Point((int) b.getCenterX(), (int) b.getCenterY());
+      final VASSAL.build.module.map.boardPicker.Board bd = map.getBoards().iterator().next();
+      p.translate(bd.bounds().x, bd.bounds().y);
+      expect(name + " found", map.locationName(p), name);
+      return p;
+    }
+    throw new RuntimeException("no zone " + name);
+  }
+
   static boolean clickTarget(GamePiece p) {
     try {
       final java.lang.reflect.Method m = play.getClassLoader().loadClass("fleet.Attack").getDeclaredMethod("clickTarget", GamePiece.class);
@@ -869,10 +885,29 @@ public class Check extends VassalTest {
     act("done", "");
     act("pass", "Air");
 
-    // Bombing (10.5): two F-16s over KIEV and TULA; Defense modifier 6 damages one of them first
+    // Air units fly out from their airfield or carrier and back (5.4): a carrier's A-6 takes off and lands again
     rig(2);
-    final GamePiece f16a = place(gm, "NO INT F-16", hex(3026)), f16b = place(gm, "NO INT F-16", hex(3026));
+    final GamePiece crsea = place(gm, "CV CRSEA", hex(3019));
+    final Point coral = displayPoint("Coral Sea (US) Carrier Display"), roos = displayPoint("Roosevelt (US) Carrier Display");
+    final GamePiece a6 = slot(gm, "ATK A-6"), f14 = slot(gm, "INT F-14");
+    map.placeOrMerge(a6, coral);
+    map.placeOrMerge(f14, roos);
+    final GamePiece f16a = place(gm, "NO INT F-16", hex(3720)), f16b = place(gm, "NO INT F-16", hex(3720));
     act("declare", "Air");
+    refused("RSVLT is in a fiord hex", drag(1028, f14), "Carrier-based air units cannot be activated in a fiord hex");
+    expect("the A-6 takes off from CRSEA", drag(3021, a6), true);
+    logged("from the carrier's hex", movesLog(), "2 hexes");
+    act("done", "");
+    expect("no Done while it is out", refusal().contains("ATK A-6 must first end its flight on its carrier"), true);
+    refused("another activation first", drag(3026, f16a, f16b), "ATK A-6 must first end its flight on its carrier");
+    refused("too far to get home", drag(1825, a6), "could not get back to its carrier");
+    expect("the A-6 lands on its carrier", dragTo(map, coral, a6), true);
+    logged("landed", movesLog(), "lands ATK A-6 on its carrier");
+    // Bombing (10.5): two Norwegian F-16s from Orland, flying as attack units (10.2), over KIEV and TULA; Defense
+    // modifier 6 damages one of them first
+    select(f16a, f16b);
+    expect("they fly as attack units", act("role", "ATK"), true);
+    expect("to KIEV and TULA", drag(3026, f16a, f16b), true);
     detect(kiev);
     select(f16a, f16b, kiev, tula);
     expect("Bombing attack", act("atk", "Bombing"), true);
@@ -887,6 +922,10 @@ public class Check extends VassalTest {
     logged("KIEV damaged", lastLog(), "CV KIEV (Defense 6) attacked with 30 points: die 9 -6 Defense modifier = 3, column 28-35: result 3: damaged (11.1).");
     logged("TULA unharmed", lastLog(), "CG TULA (Defense 5) attacked with 30 points: die 0 -6 Defense modifier = -6, column 28-35: result 0: no effect (11.1).");
     expect("KIEV flipped", face(kiev), "2");
+    act("done", "");
+    expect("no Done while the F-16s are out", refusal().contains("must first end their flight at a friendly airfield"), true);
+    expect("back to Orland", drag(3720, f16a, f16b), true);
+    expect("Done", act("done", ""), true);
     select();
     for (GamePiece p : map.getPieces()) map.removePiece(p);
   }

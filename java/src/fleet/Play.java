@@ -272,6 +272,7 @@ public final class Play {
       for (String t : left) out.add(new Choice("Pass (" + typeWord(t) + ")", s.active, "pass", t));
     }
     else if (s.step == 2 || s.step == 4) {
+      out.addAll(Flight.choices());   // the role of INT and ATK units, chosen before they fly (10.2)
       out.addAll(Attack.choices());   // the attacks open to the selected units and targets (10.3 to 10.6)
       out.add(new Choice("Done with " + typeWord(s.type) + " units", s.active, "done", ""));
     }
@@ -312,7 +313,7 @@ public final class Play {
   /** The states before each step since the last die roll (Back: rule-neutral, and never across a roll). */
   static final java.util.Deque<Object[]> back = new java.util.ArrayDeque<>();
   /** The properties a step may change besides the pieces, restored by Back. */
-  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air", "Attack", "Attacks", "AswHit"};
+  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air", "Attack", "Attacks", "AswHit", "Flight", "NorStrike"};
   /** The pieces changed by the rules during a step (tracks, Detection markers), done as they are made. */
   static Command hooks = new NullCommand();
 
@@ -351,6 +352,9 @@ public final class Play {
     case "a2a": case "bounce": case "airLoss":
       auto = Combat.run(c.action, c.arg, log);
       rolled = !"airLoss".equals(c.action);   // no Back across a combat roll
+      break;
+    case "role":
+      auto = Flight.setRole(c.arg, log);
       break;
     case "atk": case "atkMore": case "atkTc": case "atkOff": case "atkHit": case "atkFire":
       auto = Attack.run(c.action, c.arg, log);
@@ -400,6 +404,11 @@ public final class Play {
       }
       break;
     case "done": {
+      if (Flight.stillOut() != null) {   // air units end their activation at home (5.4)
+        Moves.attempt = "Finish with " + typeWord(s.type) + " units";
+        Moves.refuse(Flight.stillOut().substring(0, 1).toUpperCase() + Flight.stillOut().substring(1));
+        return;
+      }
       // at most 12 surface combat units in a hex at the end of the surface Action Segment (6.0)
       final String why = SURFACE.equals(s.type) ? Moves.stacking(s.active) : null;
       if (why != null) { Moves.attempt = "Finish with " + typeWord(s.type) + " units"; Moves.refuse(why.substring(0, 1).toUpperCase() + why.substring(1)); return; }

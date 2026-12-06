@@ -292,6 +292,8 @@ if custom:
                             ('Attack', '', 'An attack under way in the Action Phase (fleet.Attack)'),
                             ('Attacks', '', 'The attacks made by the current activation (fleet.Attack, 4.3)'),
                             ('AswHit', '', 'Submarines attacked by ASW Combat in this segment (fleet.Attack, 10.6)'),
+                            ('Flight', '', 'The flying air units of the current activation (fleet.Flight, 5.4, 10.2)'),
+                            ('NorStrike', '', 'Non-Norwegian air attacks from Norwegian airfields this Action Phase (10.2)'),
                             ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
