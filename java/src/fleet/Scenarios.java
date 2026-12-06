@@ -58,6 +58,7 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
   static final List<Scenario> ALL = new ArrayList<>();
   private boolean done;
   private JRadioButton[] buttons;
+  private javax.swing.JCheckBox logistics;
 
   @Override public String[] getAttributeNames() { return new String[0]; }
   @Override public String[] getAttributeDescriptions() { return new String[0]; }
@@ -130,6 +131,10 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
     buttons[0] = new JRadioButton("<html>No scenario: I set up the counters myself</html>", true);
     for (int i = 0; i < ALL.size(); i++) buttons[i + 1] = new JRadioButton("<html>" + ALL.get(i).label() + "</html>");
     for (JRadioButton b : buttons) { bg.add(b); p.add(b); }
+    p.add(javax.swing.Box.createVerticalStrut(10));
+    logistics = new javax.swing.JCheckBox("<html>Optional rule: Logistics (20.0). The module keeps the Logistics Rosters (ammunition"
+      + " and fuel) and adds the Replenishment and Fuel Phases. The rule book meant it for the Advanced Game.</html>");
+    p.add(logistics);
     return new JScrollPane(p);
   }
 
@@ -138,9 +143,12 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
     done = true;
     int pick = 0;
     if (buttons != null) for (int i = 0; i < buttons.length; i++) if (buttons[i].isSelected()) pick = i;
+    final boolean lg = logistics != null && logistics.isSelected();
     buttons = null;
+    logistics = null;
     if (pick > 0) setUp(ALL.get(pick - 1).n);
     else Play.reset("Advanced", 0);   // no scenario: the full Sequence of Play (rule 3.0, Advanced Game)
+    Logi.enable(lg);
   }
 
   /**

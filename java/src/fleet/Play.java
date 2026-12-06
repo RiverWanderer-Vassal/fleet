@@ -54,8 +54,9 @@ public final class Play {
   }
 
   /**
-   * The phases (rule 3.0). Left out because they are optional rules, which are off: D. Submarine Mode (22.0),
-   * H. Minesweeping (23.3), I. Replenishment (20.0), N. Fuel (20.5), and the Strategic Air Phase's Mine Segment (23.0).
+   * The phases (rule 3.0). I. Replenishment (20.6) and N. Fuel (20.5) take place when the optional Logistics rules are
+   * used (fleet.Logi). Left out because they are optional rules not yet in the module: D. Submarine Mode (22.0),
+   * H. Minesweeping (23.3), and the Strategic Air Phase's Mine Segment (23.0).
    */
   static final List<Phase> PHASES = Arrays.asList(
     new Phase("A", "Political Events Phase", "3.0 A, 25.0", "S", 2, true,
@@ -82,6 +83,8 @@ public final class Play {
       + "it (18.5)."),
     new Phase("G", "CAP Phase", "3.0 G, 8.0", "A", 0, false,
       "Both players assign air units to Combat Air Patrol (8.0)."),
+    new Phase("I", "Replenishment Phase", "3.0 I, 20.6", "A", 0, false,
+      "Both players replenish units in port and at sea (20.6): select a unit, and the card offers what it can do."),
     new Phase("J", "Local Detection Phase", "3.0 J, 9.2", "A", 0, false,
       "Place Local Detection markers on enemy surface and submarine units in your Limited or Extended Detection "
       + "Zones (9.2)."),
@@ -91,6 +94,8 @@ public final class Play {
       + "(9.5)."),
     new Phase("M", "CAP Landing Phase", "3.0 M, 8.4", "A", 0, false,
       "Return all CAP units to the airfield or aircraft carrier they started from (8.4)."),
+    new Phase("N", "Fuel Phase", "3.0 N, 20.5", "T", 0, false,
+      "One Fuel box is checked off for every surface unit with Fuel boxes on the map (20.5)."),
     new Phase("O", "Repair Phase", "3.0 O, 14.2", "T", 1, false,
       "Remove Damage 1 markers from ports and airfields; flip Damage 2 markers to their Damage 1 side (14.2)."),
     new Phase("P", "Strategic Air Mission Termination Phase", "3.0 P, 7.5", "T", 0, false,
@@ -167,6 +172,7 @@ public final class Play {
 
   /** Does this phase take place on this Game Turn, at this level? */
   static boolean happens(Phase p, int turn) {
+    if (("I".equals(p.id) || "N".equals(p.id)) && !Logi.on()) return false;   // the optional Logistics rules (20.0)
     if (p.minLevel > level()) return false;
     if (p.notTurn1 && turn == 1) return false;
     if ("S".equals(p.cycle)) return "AM".equals(time(turn));
@@ -261,6 +267,7 @@ public final class Play {
     if (Attack.pending()) return Attack.choices();   // an attack under way: share its points, fire (10.0)
     if (!"K".equals(p.id)) {
       out.addAll(Combat.choices());   // Air-to-Air Combat and Bounces (7.2, 10.7)
+      out.addAll(Logi.choices());     // replenishment of the selected unit (20.6)
       out.addAll(detect);
       out.add(new Choice(p.steps.length > 1 && s.step < p.steps.length - 1 ? "Next segment" : "Next phase", "", "next", ""));
       return out;
@@ -296,14 +303,16 @@ public final class Play {
     final Phase p = PHASES.get(s.phase);
     if (!"K".equals(p.id)) {
       final String guide = Strat.guide();   // the Strategic Air Phase and the Termination Phase, step by step (7.0)
-      return turn + ", " + p.title() + " (rule " + p.rule + "): " + (guide != null ? guide : p.steps[s.step]);
+      final String lg = Logi.hint();
+      return turn + ", " + p.title() + " (rule " + p.rule + "): " + (guide != null ? guide : p.steps[s.step]) + (lg == null ? "" : " " + lg);
     }
     final String seg = SEGMENT[s.segment] + " Action Segment, " + s.first + " first (die " + s.roll + ")";
     final String what = s.step == 1 || s.step == 3 ? s.active + " chooses a unit type to activate, or passes (4.1)."
                         : s.active + " activates " + typeWord(s.type) + " units: move and attack with each unit or stack "
                           + "in turn (4.2 to 4.4).";
     final String atk = s.step == 2 || s.step == 4 ? Attack.hint() : null;
-    return turn + ", K. Action Phase, " + seg + ": " + what + (atk == null ? "" : " " + atk);
+    final String lg = Logi.hint();
+    return turn + ", K. Action Phase, " + seg + ": " + what + (atk == null ? "" : " " + atk) + (lg == null ? "" : " " + lg);
   }
 
   // ------------------------------------------------------------------ acting
@@ -314,7 +323,7 @@ public final class Play {
   /** The states before each step since the last die roll (Back: rule-neutral, and never across a roll). */
   static final java.util.Deque<Object[]> back = new java.util.ArrayDeque<>();
   /** The properties a step may change besides the pieces, restored by Back. */
-  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air", "Attack", "Attacks", "AswHit", "Flight", "NorStrike", "Cap", "CapWait", "CapLoss"};
+  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air", "Attack", "Attacks", "AswHit", "Flight", "NorStrike", "Cap", "CapWait", "CapLoss", "Logi", "Repl", "OOS", "Upside"};
   /** The pieces changed by the rules during a step (tracks, Detection markers), done as they are made. */
   static Command hooks = new NullCommand();
 
@@ -361,7 +370,10 @@ public final class Play {
     case "role":
       auto = Flight.setRole(c.arg, log);
       break;
-    case "atk": case "atkMore": case "atkTc": case "atkOff": case "atkHit": case "atkFire":
+    case "lgPort": case "lgSea":
+      auto = Logi.run(c.action, c.arg, log);
+      break;
+    case "atk": case "atkMore": case "atkTc": case "atkOff": case "atkHit": case "atkFire": case "atkMode":
       auto = Attack.run(c.action, c.arg, log);
       // a die rolled (Fire, or a declaration with nothing to choose), or damage taken: no Back across it
       rolled = "atkFire".equals(c.action) || "atkHit".equals(c.action) || "atk".equals(c.action) && !Attack.pending();
@@ -466,6 +478,7 @@ public final class Play {
   private static boolean advance(State s, List<String> log) {
     boolean newTurn = s.phase < 0;
     if (s.phase >= 0 && "K".equals(PHASES.get(s.phase).id)) hooks = hooks.append(Tracks.clearActions(log));   // 4.5
+    if (s.phase >= 0 && "K".equals(PHASES.get(s.phase).id)) hooks = hooks.append(Logi.endAction(log));   // 20.6
     if (s.phase < 0 && s.turn == 1) hooks = hooks.append(Tracks.armistice(log));
     int i = s.phase;
     while (true) {
@@ -506,6 +519,8 @@ public final class Play {
     if (!"Q".equals(p.id)) hooks = hooks.append(set("Sosus", ""));
     if ("E".equals(p.id)) hooks = hooks.append(set("Air", ""));
     if ("M".equals(p.id)) hooks = hooks.append(Cap.landAll(log));   // the CAP Landing Phase (8.4)
+    if ("I".equals(p.id)) hooks = hooks.append(Logi.startPhase(log));   // the Replenishment Phase (20.6)
+    if ("N".equals(p.id)) hooks = hooks.append(Logi.fuelPhase(log));    // the Fuel Phase (20.5)
     if ("P".equals(p.id)) hooks = hooks.append(Flight.strategicOrphans(log));   // a sunk carrier's units (5.4)   // a new Strategic Air Phase: no combat fought yet
     return false;
   }

@@ -1,3 +1,11 @@
+v0.9.0
+- Optional rule: Logistics (20.0). Tick it when you choose the scenario. The module keeps the Logistics Rosters of
+  every unit (from the roster pad): attacks use SSM, TORP, ASW and AAA boxes, carriers' BOMB and AIR SSM boxes, and
+  the Fuel Phase uses fuel. A unit with no boxes left can't use that value; out of fuel it moves one hex and defends
+  at one less. Intensive and maximum attacks, and the second SSM types, are chosen on the card.
+- The Replenishment Phase (20.6): select a unit and the card offers in-port or at-sea replenishment. A unit that
+  replenishes lies upside down and is not activated in that Action Phase.
+- Out of Ammo / Out of Fuel badges on the counters (20.7). Select a unit to see its roster on the card.
 v0.8.3
 - Air units in the Action Phase fly out, attack and fly home (5.4). They may stop anywhere they can still get home
   from: a friendly airfield, or their own carrier. Carrier aircraft take off by being dragged from the carrier's
