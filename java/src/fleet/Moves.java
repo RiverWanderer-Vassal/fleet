@@ -211,20 +211,30 @@ public final class Moves {
     for (From f : units) tried.add(f.piece);
     attempt = "Move " + names(tried) + " to " + (toMap ? Terrain.place(map, to) : Terrain.zone(map, to));
     final List<From> mapMoves = new ArrayList<>();
+    String launch = null;                                  // the carrier display the air units take off from (5.4)
     for (From f : units) {
       final int h = Terrain.hexAt(f.at);
       final String fromZone = Terrain.zone(map, h);
+      if (!Terrain.onMap(h) && Cap.box(fromZone, side(f.piece)) != null && !Terrain.zone(map, to).contains("CAP Display")) {
+        return Cap.takeBack(units, moved);                 // taken off CAP in the CAP Phase (8.1)
+      }
       if (!Terrain.onMap(h)) {
-        // from a display: a carrier's aircraft fly from their carrier and come back to it (5.4)
+        // from a display: a carrier's aircraft take off from their carrier's hex (4.2, 5.4)
+        if (!toMap && Terrain.zone(map, to).contains(" CAP Display, ")) return Cap.assign(units, Terrain.zone(map, to), moved);
         if (acting() && Play.AIR.equals(what(f.piece)) && fromZone.endsWith("Carrier Display") && toMap) {
-          return refuse("Aircraft on a carrier take off and land on their carrier in one activation (5.4): they leave its"
-                        + " display only to attack, which comes with the combat rules");
+          final int c = Flight.carrierHex(fromZone);
+          if (c < 0) return refuse("The carrier of the " + fromZone + " is not on the map");
+          if (launch != null && Flight.carrierHex(launch) != c) return refuse("Air units of carriers in different hexes are activated separately (4.3)");
+          if ("fiord".equals(Terrain.kind(c))) return refuse("Carrier-based air units cannot be activated in a fiord hex (Terrain Chart)");
+          launch = fromZone;
+          mapMoves.add(f);
         }
         continue;
       }
       if (!toMap) {
+        if (Terrain.zone(map, to).contains(" CAP Display, ")) return Cap.assign(units, Terrain.zone(map, to), moved);   // 8.1
         if (acting() && Play.AIR.equals(what(f.piece)) && Terrain.zone(map, to).endsWith("Carrier Display")) {
-          return refuse("Air units not assigned to a carrier at the start of the game never land on one (5.4)");
+          return land(units, Terrain.zone(map, to), moved);
         }
         continue;                                          // to a display (Task Forces, CAP): the player's own step
       }
@@ -232,11 +242,13 @@ public final class Moves {
     }
     if (mapMoves.isEmpty()) return moved;
     if (!acting()) return refuse("Units move only when activated, in the Action Phase (4.2)");
+    if (Cap.holds() != null) return refuse(Cap.holds());
 
     final Play.State ps = Play.state();
-    final int start = Terrain.hexAt(mapMoves.get(0).at);
+    final int start = launch != null ? Flight.carrierHex(launch) : Terrain.hexAt(mapMoves.get(0).at);
     for (From f : mapMoves) {
-      if (Terrain.hexAt(f.at) != start) return refuse("Units in different hexes are activated separately (4.3)");
+      if (launch == null && Terrain.hexAt(f.at) != start) return refuse("Units in different hexes are activated separately (4.3)");
+      if (launch != null && Terrain.onMap(Terrain.hexAt(f.at))) return refuse("Units in different places are activated separately (4.3)");
     }
     // the units that may move now: the active side's, of the declared type; the rest go back where they were
     final List<GamePiece> go = new ArrayList<>();
@@ -259,7 +271,7 @@ public final class Moves {
 
     // the activation: a new one, or the units of the current one moving on
     final State st = State.now();
-    final String before = st.toString();
+    final String before = st.toString(), flightBefore = Play.prop("Flight");
     final Set<String> ids = new LinkedHashSet<>();
     for (GamePiece p : go) ids.add(p.getId());
     for (GamePiece p : go) {
@@ -269,10 +281,13 @@ public final class Moves {
     for (GamePiece p : go) ma = Math.min(ma, allowance(p));
     final String startKind = Terrain.kind(start);
     boolean fresh = !ids.equals(st.current);
+    final Flight.State flBefore = Flight.State.get();
+    Flight.State fl = flBefore;
     if (fresh) {
       for (String id : ids) {
         if (st.current.contains(id)) return refuse("Units activated together move and stop together (5.1): move the whole stack");
       }
+      if (Flight.stillOut() != null) return refuse(Flight.stillOut());
       if (taskForce(go.get(0)) && ma == 0) return refuse(name(go.get(0)) + " has no ships in its boxes on the Task Force Display (6.2)");
       st.done.addAll(st.current);
       st.current.clear();
@@ -282,6 +297,11 @@ public final class Moves {
       if (!Play.AIR.equals(what) && "fiord".equals(startKind)) left = (ma + 1) / 2;             // 5.2, 5.3
       if (Play.SUBMARINE.equals(what) && "pack".equals(startKind)) left = Math.min(ma, 1);       // 5.3
       st.left = left;
+      if (Play.AIR.equals(what)) fl = startAt(mapMoves, go, start);
+    }
+    else if (Play.AIR.equals(what) && launch != null) {
+      // the units of this activation took off before and landed: their flight is over (5.4)
+      return refuse(names(go) + " already flew in this activation and landed (5.4)");
     }
     final Terrain.Mover mover = mover(go);
     final boolean mayFull = Play.SUBMARINE.equals(what) && !st.full && !"pack".equals(startKind);
@@ -304,12 +324,31 @@ public final class Moves {
     // where the move ends
     final String side = ps.active;
     if (Play.AIR.equals(what)) {
-      if (!Terrain.friendlyAirfield(to, side)) {
-        return refuse("Air units end their activation on a friendly airfield (5.4); attacks on the way come with the combat rules");
+      // they may stop anywhere on the way, as long as they can still get home: a friendly airfield, or their own
+      // carrier for carrier-based units (5.4)
+      int far = 0;
+      String farOrigin = null;
+      for (GamePiece p : go) {
+        final String o = fl.origin.get(p.getId());
+        final int k = Flight.toHome(to, o, side);
+        if (k > far) { far = k; farOrigin = o; }
       }
-      int fighters = 0;
-      for (GamePiece q : unitsIn(to)) if (side.equals(side(q)) && ("INT".equals(type(q)) || "ATK".equals(type(q)))) fighters++;
-      if (fighters > 4) return refuse("At most four INT and ATK units at an airfield at any time (6.0)");
+      if (far > st.left - d) {
+        return refuse("From there " + names(go) + " could not get back to " + (Flight.carrierBased(farOrigin) ? (go.size() == 1 ? "its carrier" : "their carrier")
+                      : "a friendly airfield") + " with the " + (st.left - d) + (st.left - d == 1 ? " hex" : " hexes")
+                      + " of Movement Allowance left (5.4)");
+      }
+      if (Terrain.friendlyAirfield(to, side)) {
+        int fighters = 0;
+        for (GamePiece q : unitsIn(to)) if (side.equals(side(q)) && ("INT".equals(type(q)) || "ATK".equals(type(q)))) fighters++;
+        if (fighters > 4) return refuse("At most four INT and ATK units at an airfield at any time (6.0)");
+      }
+      final String capWay = Cap.passes(start, to, side, fl.caps);
+      if (capWay != null) return refuse(capWay);
+      if (fl.rtb && Flight.toHome(to, fl.origin.get(go.get(0).getId()), side) >= Flight.toHome(start, fl.origin.get(go.get(0).getId()), side)) {
+        return refuse(names(go) + " returns to base after the CAP combat: it flies only towards home (8.4)");
+      }
+      for (int h : Attack.line(start, to)) if (h != start) fl.path.add(h);
     }
     else {
       for (GamePiece q : unitsIn(to)) {
@@ -374,16 +413,71 @@ public final class Moves {
     }
     tail.append(Detect.sync());   // the markers of the units that moved, and of those left behind (9.2, 9.3)
     tail.append(Play.set("Moves", st.toString()));
+    if (Play.AIR.equals(what)) tail.append(fl.save());
+    if (Play.AIR.equals(what)) tail.append(Cap.interrupt(go, to, fl, log));
+    if (Play.SURFACE.equals(what)) tail.append(Cap.sync(log));   // CAP markers go with their carriers (8.1)
     for (String l : log) {
       final Command chat = Play.chat("* " + l);
       chat.execute();
       tail.append(chat);
     }
     final Command c = moved == null ? tail : moved.append(tail);
-    back.push(new Object[] {c, before, segKey()});
+    back.push(new Object[] {c, before, segKey(), flightBefore});
     lastLog = String.join("\n", log);
     Play.changed();
     return c;
+  }
+
+  /** A new flight for the air units taking off now: each one's airfield hex or carrier display, before the move (5.4). */
+  static Flight.State startAt(List<From> from, List<GamePiece> go, int start) {
+    final Flight.State fl = new Flight.State();
+    final Map main = main();
+    for (From f : from) {
+      if (!go.contains(f.piece)) continue;
+      final int h = Terrain.hexAt(f.at);
+      fl.origin.put(f.piece.getId(), Terrain.onMap(h) ? "A" + h : "C" + Terrain.zone(main, h));
+    }
+    final Flight.State was = Flight.State.get();
+    if (was.of(fl.origin.keySet())) fl.role = was.role;   // the role chosen before taking off (10.2)
+    fl.path.add(start);
+    return fl;
+  }
+
+  /** Air units of the current activation landing on their carrier's display (5.4): within reach of its hex. */
+  static Command land(List<From> units, String display, Command moved) {
+    if (!acting() || !Play.AIR.equals(Play.state().type)) return refuse("Air units land on carriers only at the end of their flight (5.4)");
+    final State st = State.now();
+    final Flight.State fl = Flight.State.get();
+    final List<GamePiece> go = new ArrayList<>();
+    int from = -1;
+    for (From f : units) {
+      if (!st.current.contains(f.piece.getId())) return refuse(name(f.piece) + " is not flying in the current activation (4.2)");
+      final String o = fl.origin.get(f.piece.getId());
+      if (!Flight.carrierBased(o)) return refuse("Air units not assigned to a carrier at the start of the game never land on one (5.4)");
+      if (!o.substring(1).equals(display)) return refuse(name(f.piece) + " belongs to the " + o.substring(1) + " and lands only there (5.4)");
+      from = Terrain.hexAt(f.at);
+      go.add(f.piece);
+    }
+    final int c = Flight.carrierHex(display);
+    if (c < 0) return refuse("Its carrier is no longer on the map");
+    final int d = Terrain.distance(from, c);
+    if (d > st.left) return refuse("The carrier is " + d + " hexes away; the Movement Allowance left is " + st.left + " (5.1, 5.4)");
+    final String before = st.toString(), flightBefore = Play.prop("Flight");
+    st.left -= d;
+    for (int h : Attack.line(from, c)) if (h != from) fl.path.add(h);
+    final Command tail = new NullCommand();
+    tail.append(Play.set("Moves", st.toString()));
+    tail.append(fl.save());
+    final String l = Play.state().active + " lands " + names(go) + " on " + (go.size() == 1 ? "its" : "their") + " carrier ("
+                     + display + ") after " + d + (d == 1 ? " hex" : " hexes") + " (5.4).";
+    final Command chat = Play.chat("* " + l);
+    chat.execute();
+    tail.append(chat);
+    final Command c2 = moved == null ? tail : moved.append(tail);
+    back.push(new Object[] {c2, before, segKey(), flightBefore});
+    lastLog = l;
+    Play.changed();
+    return c2;
   }
 
   static Terrain.Mover mover(List<GamePiece> go) {
@@ -466,6 +560,8 @@ public final class Moves {
     Command u = RulesMover.quietUndo(was);
     if (u == null) u = new NullCommand();
     u = u.append(Play.set("Moves", (String) b[1]));
+    if (b.length > 3) u = u.append(Play.set("Flight", (String) b[3]));
+    u = u.append(Play.set("CapWait", ""));
     final Command chat = Play.chat("* " + Play.who() + " takes back the last move.");
     u.execute();
     chat.execute();
@@ -490,8 +586,14 @@ public final class Moves {
       }
     }
     if (go.isEmpty()) return none;
-    final int start = Terrain.hexAt(go.get(0).getPosition());
-    if (!Terrain.onMap(start)) return none;
+    int start = Terrain.hexAt(go.get(0).getPosition());
+    if (!Terrain.onMap(start)) {
+      // a carrier's aircraft take off from its hex (5.4)
+      final String z = Terrain.zone(main(), start);
+      if (!Play.AIR.equals(ps.type) || !z.endsWith("Carrier Display")) return none;
+      start = Flight.carrierHex(z);
+      if (start < 0 || "fiord".equals(Terrain.kind(start))) return none;
+    }
     final State st = State.now();
     final Set<String> ids = new LinkedHashSet<>();
     for (GamePiece p : go) { ids.add(p.getId()); if (st.done.contains(p.getId())) return none; }
@@ -527,7 +629,21 @@ public final class Moves {
         if (!enemy) out.put(h, left >= 1 ? 3 : 4);   // 3: one hex, detected there; 4: the same, only at full speed
         continue;
       }
-      if (Play.AIR.equals(ps.type)) { if (Terrain.friendlyAirfield(h, ps.active)) out.put(h, e.getValue() > left ? 2 : 1); continue; }
+      if (Play.AIR.equals(ps.type)) {
+        // anywhere they can still get home from: a friendly airfield, or their carrier (5.4)
+        final Flight.State fl = Flight.State.get();
+        int far = 0;
+        for (GamePiece p : go) {
+          String o = fl.origin.get(p.getId());
+          if (o == null) {
+            final int ph = Terrain.hexAt(p.getPosition());
+            o = Terrain.onMap(ph) ? "A" + ph : "C" + Terrain.zone(main(), ph);
+          }
+          far = Math.max(far, Flight.toHome(h, o, ps.active));
+        }
+        if (far <= left - e.getValue()) out.put(h, 1);
+        continue;
+      }
       boolean enemy = Terrain.enemyBase(h, ps.active);
       for (GamePiece q : unitsIn(h)) if (!ps.active.equals(side(q))) enemy = true;
       if (!enemy) out.put(h, e.getValue() > left ? 2 : 1);   // 2: only at full speed

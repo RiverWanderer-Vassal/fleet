@@ -101,6 +101,8 @@ final class Attack {
   static int areaAA(GamePiece p) { return ship(p) ? at(p, 5) : -1; }
 
   static int value(String kind, GamePiece p) {
+    // an INT or ATK unit flying as an interceptor has Bombing and SSM values of 0 (10.2)
+    if ((SSM.equals(kind) || BOMBING.equals(kind)) && air(p) && Flight.INT.equals(Flight.role(p))) return 0;
     switch (kind) {
     case SSM: return pos(ssm(p));
     case TORPEDO: return pos(torpedo(p));
@@ -271,6 +273,7 @@ final class Attack {
   /** Why this attack is not open with these units selected, or null if it is (the one legality test). */
   static String why(String kind, List<GamePiece> sel) {
     if (!Moves.acting()) return "attacks are made by activated units in the Action Phase (10.1)";
+    if (Cap.holds() != null) return Cap.holds();
     final Play.State ps = Play.state();
     final String side = ps.active, enemy = Play.other(side);
     final List<GamePiece> act = activating(sel, side), force = attackers(sel, side), tg = targets(sel, enemy);
@@ -287,6 +290,13 @@ final class Attack {
     if (!ids.equals(st.current)) {
       for (String id : ids) if (st.done.contains(id)) return "it has already been activated in this Action Segment (4.2)";
       for (String id : ids) if (st.current.contains(id)) return "units activated together attack together";
+      if (Flight.stillOut() != null) return Flight.stillOut();
+    }
+    if (air(force.get(0)) && Flight.State.get().of(ids) && Flight.State.get().rtb) {
+      return "returning to base after the CAP combat, they make no attack (8.4)";
+    }
+    for (GamePiece p : force) {
+      if (air(p) && !Terrain.onMap(hex(p))) return "a carrier's air units attack once they have taken off: drag them onto the map first (5.4)";
     }
     final String used = used(ids);
     if (Play.SURFACE.equals(ps.type) ? used.contains(kind) : !used.isEmpty()) {
@@ -325,7 +335,21 @@ final class Attack {
     if (!ASW.equals(kind) && "pack".equals(Terrain.kind(from)) && sub(force.get(0))) {
       return "a submarine in pack ice makes only ASW attacks (10.1)";
     }
-    if (firing(kind, force, to).isEmpty()) return reach(kind, force, to);
+    final List<GamePiece> fire = firing(kind, force, to);
+    if (fire.isEmpty()) {
+      for (GamePiece u : force) {
+        if (air(u) && (SSM.equals(kind) || BOMBING.equals(kind)) && Flight.INT.equals(Flight.role(u)) && pos(SSM.equals(kind) ? ssm(u) : bombing(u)) > 0) {
+          return Moves.name(u) + " flies as an interceptor (INT), with Bombing and SSM values of 0: select it before it flies and"
+                 + " click \"Activate as attack units (ATK)\" (10.2)";
+        }
+      }
+      return reach(kind, force, to);
+    }
+    final int nor = Flight.norwegianStrikers(fire, kind).size();
+    if (nor > 0 && nor > Flight.norwegianLeft()) {
+      return "at most two non-Norwegian INT or ATK units flying from Norwegian airfields make Bombing or SSM attacks in an"
+             + " Action Phase (10.2); " + Flight.norwegianLeft() + " more may";
+    }
     return null;
   }
 
@@ -729,11 +753,26 @@ final class Attack {
         final List<Integer> path = line(loc(fire.get(0)), to);
         for (int i = 1; i < path.size() - 1; i++) for (GamePiece u : ships(path.get(i), enemy)) passed += pos(areaAA(u));
       }
-      value = area + close + under + passed;
+      if (BOMBING.equals(p.kind)) {
+        // D: the ships in the hexes the air units flew through on their way (10.5 step 5D), each hex once
+        final Set<Integer> seen = new LinkedHashSet<>();
+        final List<Integer> path = Flight.State.get().path;
+        for (int i = 1; i < path.size(); i++) {
+          final int h = path.get(i);
+          if (h != to && seen.add(h)) for (GamePiece u : ships(h, enemy)) passed += pos(areaAA(u));
+        }
+      }
+      int cap = 0;
+      if (SSM.equals(p.kind)) {
+        final List<String> cp = new ArrayList<>();
+        cap = Cap.ssmDefense(enemy, to, cp);   // 8.3, 10.4 step 5
+      }
+      value = area + close + under + passed + cap;
+      if (cap > 0) parts.add("the CAP mission over them " + cap);
       parts.add("Area Anti-Air " + area + ("fiord".equals(Terrain.kind(to)) ? " (none in a fiord hex)" : ""));
       parts.add("the targets' Close Anti-Air " + close);
       if (under > 0) parts.add("Close Anti-Air of the units beneath them " + under);
-      if (passed > 0) parts.add("Area Anti-Air of ships the missiles passed " + passed);
+      if (passed > 0) parts.add("Area Anti-Air of ships the " + (BOMBING.equals(p.kind) ? "air units flew over " : "missiles passed ") + passed);
     }
     if (value <= 0) {
       log.add(enemy + " has no " + (TORPEDO.equals(p.kind) ? "ASW" : "Anti-Air") + " value there: no Defense roll, Defense modifier 0.");
@@ -787,7 +826,9 @@ final class Attack {
                           + ": result " + res;
       if (res >= def || 2 * res >= def && (Moves.reversed(t) || Combat.life(t) == 1)) {
         log.add(head + ": " + (air(t) ? "destroyed" : "sunk") + " (11.1).");
+        final String disp = "CV".equals(Moves.type(t)) ? Flight.display(t) : null;
         c = c.append(destroy(t));
+        if (disp != null) c = c.append(Flight.carrierLost(disp, log));
       }
       else if (2 * res >= def) {
         log.add(head + ": damaged (11.1).");
@@ -805,6 +846,12 @@ final class Attack {
     final String[] f = Play.prop("Attacks").split("\\|", -1);
     final String before = f.length >= 3 && f[0].equals(key) && f[1].equals(act) ? f[2] : "";
     Command c = Play.set("Attacks", key + "|" + act + "|" + before + (before.isEmpty() ? "" : ",") + p.kind);
+    final int nor = Flight.norwegianStrikers(p.pieces(p.firing), p.kind).size();
+    if (nor > 0) {
+      c = c.append(Flight.countNorwegian(nor));
+      log.add(nor + " non-Norwegian air " + (nor == 1 ? "unit" : "units") + " from a Norwegian airfield attacked: "
+              + Math.max(0, Flight.norwegianLeft()) + " more may this Action Phase (10.2).");
+    }
     if (ASW.equals(p.kind)) {
       final String type = Play.state().type;
       if (!Play.SUBMARINE.equals(type)) {

@@ -154,6 +154,7 @@ public class Check extends VassalTest {
     if (custom) detection(gm);
     if (custom) airCombat(gm);
     if (custom) attacks(gm);
+    if (custom) cap(gm);
     palette(gm);
   }
 
@@ -526,8 +527,9 @@ public class Check extends VassalTest {
     // aircraft: from a friendly airfield to a friendly airfield within range; four fighters at most (5.4, 6.0)
     final GamePiece f16 = place(gm, "NO INT F-16", hex(3516));
     expect("NATO activates air units", act("declare", "Air"), true);
-    refused("an air unit ends on an airfield", drag(3020, f16), "Air units end their activation on a friendly airfield (5.4)");
-    expect("Bodo to Orland", drag(3720, f16), true);
+    refused("too far to get back", drag(1520, f16), "could not get back to a friendly airfield");
+    expect("out over the sea, able to get home (5.4)", drag(3020, f16), true);
+    expect("on to Orland", drag(3720, f16), true);
     final GamePiece[] four = {place(gm, "INT F-14", hex(3516)), place(gm, "INT F-15", hex(3516)),
                               place(gm, "UK INT PHN", hex(3516)), place(gm, "UK INT TOR", hex(3516))};
     refused("five fighters at Orland", drag(3720, four), "At most four INT and ATK units at an airfield at any time (6.0)");
@@ -755,6 +757,21 @@ public class Check extends VassalTest {
     catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
   }
 
+  /** The middle of a named zone of the main map (a display's box). */
+  static Point displayPoint(String name) {
+    for (VASSAL.build.module.map.boardPicker.board.mapgrid.Zone z
+         : map.getAllDescendantComponentsOf(VASSAL.build.module.map.boardPicker.board.mapgrid.Zone.class)) {
+      if (!name.equals(z.getName())) continue;
+      final java.awt.Rectangle b = z.getBounds();
+      final Point p = new Point((int) b.getCenterX(), (int) b.getCenterY());
+      final VASSAL.build.module.map.boardPicker.Board bd = map.getBoards().iterator().next();
+      p.translate(bd.bounds().x, bd.bounds().y);
+      expect(name + " found", map.locationName(p), name);
+      return p;
+    }
+    throw new RuntimeException("no zone " + name);
+  }
+
   static boolean clickTarget(GamePiece p) {
     try {
       final java.lang.reflect.Method m = play.getClassLoader().loadClass("fleet.Attack").getDeclaredMethod("clickTarget", GamePiece.class);
@@ -869,10 +886,29 @@ public class Check extends VassalTest {
     act("done", "");
     act("pass", "Air");
 
-    // Bombing (10.5): two F-16s over KIEV and TULA; Defense modifier 6 damages one of them first
+    // Air units fly out from their airfield or carrier and back (5.4): a carrier's A-6 takes off and lands again
     rig(2);
-    final GamePiece f16a = place(gm, "NO INT F-16", hex(3026)), f16b = place(gm, "NO INT F-16", hex(3026));
+    final GamePiece crsea = place(gm, "CV CRSEA", hex(3019));
+    final Point coral = displayPoint("Coral Sea (US) Carrier Display"), roos = displayPoint("Roosevelt (US) Carrier Display");
+    final GamePiece a6 = slot(gm, "ATK A-6"), f14 = slot(gm, "INT F-14");
+    map.placeOrMerge(a6, coral);
+    map.placeOrMerge(f14, roos);
+    final GamePiece f16a = place(gm, "NO INT F-16", hex(3720)), f16b = place(gm, "NO INT F-16", hex(3720));
     act("declare", "Air");
+    refused("RSVLT is in a fiord hex", drag(1028, f14), "Carrier-based air units cannot be activated in a fiord hex");
+    expect("the A-6 takes off from CRSEA", drag(3021, a6), true);
+    logged("from the carrier's hex", movesLog(), "2 hexes");
+    act("done", "");
+    expect("no Done while it is out", refusal().contains("ATK A-6 must first end its flight on its carrier"), true);
+    refused("another activation first", drag(3026, f16a, f16b), "ATK A-6 must first end its flight on its carrier");
+    refused("too far to get home", drag(1825, a6), "could not get back to its carrier");
+    expect("the A-6 lands on its carrier", dragTo(map, coral, a6), true);
+    logged("landed", movesLog(), "lands ATK A-6 on its carrier");
+    // Bombing (10.5): two Norwegian F-16s from Orland, flying as attack units (10.2), over KIEV and TULA; Defense
+    // modifier 6 damages one of them first
+    select(f16a, f16b);
+    expect("they fly as attack units", act("role", "ATK"), true);
+    expect("to KIEV and TULA", drag(3026, f16a, f16b), true);
     detect(kiev);
     select(f16a, f16b, kiev, tula);
     expect("Bombing attack", act("atk", "Bombing"), true);
@@ -887,6 +923,106 @@ public class Check extends VassalTest {
     logged("KIEV damaged", lastLog(), "CV KIEV (Defense 6) attacked with 30 points: die 9 -6 Defense modifier = 3, column 28-35: result 3: damaged (11.1).");
     logged("TULA unharmed", lastLog(), "CG TULA (Defense 5) attacked with 30 points: die 0 -6 Defense modifier = -6, column 28-35: result 0: no effect (11.1).");
     expect("KIEV flipped", face(kiev), "2");
+    act("done", "");
+    expect("no Done while the F-16s are out", refusal().contains("must first end their flight at a friendly airfield"), true);
+    expect("back to Orland", drag(3720, f16a, f16b), true);
+    expect("Done", act("done", ""), true);
+    select();
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
+  static Object call(String cls, String method, Class<?>[] types, Object... args) {
+    try {
+      final java.lang.reflect.Method m = play.getClassLoader().loadClass(cls).getDeclaredMethod(method, types);
+      m.setAccessible(true);
+      return m.invoke(null, args);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  static int distance(int a, int b) { return (Integer) call("fleet.Terrain", "distance", new Class<?>[] {int.class, int.class}, a, b); }
+
+  /** The nearest hex to `from` that is exactly four hexes from `cap`, reached on a line that comes no nearer before it. */
+  @SuppressWarnings("unchecked")
+  static int edgeOfCap(int from, int cap) {
+    int best = -1, bd = 999;
+    for (int c = 1; c < 50; c++) {
+      for (int r = 1; r < 60; r++) {
+        final int h = c * 1000 + r;
+        if (distance(cap, h) != 4 || distance(from, h) >= bd) continue;
+        final java.util.List<Integer> line = (java.util.List<Integer>) call("fleet.Attack", "line", new Class<?>[] {int.class, int.class}, from, h);
+        boolean clear = true;
+        for (int i = 1; i < line.size() - 1; i++) if (distance(cap, line.get(i)) <= 4) clear = false;
+        if (clear) { best = h; bd = distance(from, h); }
+      }
+    }
+    return best;
+  }
+
+  static boolean moveKey(int key, GamePiece... ps) {
+    final boolean ok = (Boolean) call("fleet.Moves", "moveTo", new Class<?>[] {java.util.List.class, int.class}, java.util.Arrays.asList(ps), key);
+    System.out.println("  move: " + (ok ? movesLog() : "refused: " + refusal()));
+    return ok;
+  }
+
+  /**
+   * Combat Air Patrol (8.0): NATO's F-14s and E2 from Coral Sea on CAP over their carrier (the marker's "CAP & AEW"
+   * side), a Soviet strike stopped four hexes away, the Aircraft Carrier CAP Chart (19 x 1/4 = 5, the rule book's own
+   * example), the CAP row of the Air-to-Air table, the defender's losses shared out, the "r" sending the strike home
+   * (8.4), and the CAP Landing Phase.
+   */
+  @SuppressWarnings("unchecked")
+  static void cap(GameModule gm) {
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      final java.lang.reflect.Field f = play.getDeclaredField("rigged");
+      f.setAccessible(true);
+      ((java.util.Deque<Integer>) f.get(null)).clear();
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    final GamePiece crsea = place(gm, "CV CRSEA", hex(3020));
+    final Point coral = displayPoint("Coral Sea (US) Carrier Display");
+    final GamePiece f14a = slot(gm, "INT F-14"), f14b = slot(gm, "INT F-14"), e2 = slot(gm, "AEW E2"), a6 = slot(gm, "ATK A-6");
+    for (GamePiece u : new GamePiece[] {f14a, f14b, e2, a6}) map.placeOrMerge(u, coral);
+    final GamePiece t16 = place(gm, "ATK T16-C", hex(3806)), m31 = place(gm, "INT M31", hex(3806));
+    act("next", "");
+    until(gm, "G.");
+    final Point on1 = displayPoint("NATO CAP Display, On CAP 1");
+    refused("an ATK unit flies no CAP", dragTo(map, on1, a6), "is not an INT or AEW unit");
+    expect("F-14s and E2 on CAP", dragTo(map, on1, f14a, f14b, e2), true);
+    final GamePiece mk = named("CAP 1", "NATO");
+    expect("CAP 1 over Coral Sea", mk != null && at(mk, 3020), true);
+    expect("its CAP & AEW side", face(mk), "2");
+    rig(1);
+    until(gm, "K.");
+    expect("Soviet first", prop(gm, "Play").contains("|Soviet|1|"), true);
+    act("declare", "Air");
+    final int edge = edgeOfCap(hexKey(3806), hexKey(3020));
+    expect("a hex four from the CAP", edge > 0, true);
+    expect("the strike flies in", moveKey(edge, t16, m31), true);
+    expect("stopped by the CAP", movesLog().contains("within range of NATO's CAP 1: NATO may attack them now, or let them pass (8.2)"), true);
+    expect("no move while NATO decides", moveKey(hexKey(3806), t16, m31), false);
+    try {
+      final java.lang.reflect.Field f = play.getClassLoader().loadClass("fleet.Cap").getDeclaredField("rigged");
+      f.setAccessible(true);
+      ((java.util.Deque<Integer>) f.get(null)).add(9);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    expect("CAP 1 attacks", act("capAtk", mk.getId()), true);
+    expect("the CAP chart", lastLog().contains("5 (19 x 1/4 at 4 hexes with an AEW unit, rounded up: Aircraft Carrier CAP Chart) to 12, the CAP column 1-3. NATO rolls 9: 0/2r (10.7)."), true);
+    expect("Soviet shares out its losses", act("capLoss", m31.getId()), true);
+    expect("both on M31", act("capLoss", m31.getId()), true);
+    expect("M31 destroyed", m31.getMap() == null, true);
+    expect("the strike went home (half its allowance or less)", at(t16, 3806), true);
+    rig(1);
+    expect("Done", act("done", ""), true);
+    until(gm, "M.");
+    expect("the F-14s land on Coral Sea", where(f14a), "Coral Sea (US) Carrier Display");
+    expect("CAP 1 comes off", named("CAP 1", "NATO") == null, true);
     select();
     for (GamePiece p : map.getPieces()) map.removePiece(p);
   }

@@ -1,3 +1,17 @@
+v0.8.3
+- Air units in the Action Phase fly out, attack and fly home (5.4). They may stop anywhere they can still get home
+  from: a friendly airfield, or their own carrier. Carrier aircraft take off by being dragged from the carrier's
+  display onto the map, and land by being dragged back. The next activation, or Done, waits until they are home.
+- INT and ATK units choose their role before flying (10.2), on the card. At most two non-Norwegian INT/ATK units
+  from Norwegian airfields may bomb or fire SSMs in an Action Phase. Bombers meet the Area Anti-Air of enemy ships
+  they fly over (10.5 step 5D).
+- Combat Air Patrol (8.0): units go on CAP in the CAP Phase, and the module places and moves the CAP markers. An
+  enemy air stack within four hexes stops, and the CAP player attacks or lets it pass. The Air-to-Air CAP row is
+  used, with the Aircraft Carrier CAP Chart. CAP adds Anti-Air against SSMs (8.3), and the units land in the CAP
+  Landing Phase.
+- A sunk carrier's air units are lost (5.4).
+- Help > Report an issue or request, and the test report when a game closes (no GitHub account needed). Every game
+  is logged in Documents/Vassal Module Logs/Fleet Series.
 v0.8.2
 - Fixed: attacks could not be set up. Clicking an enemy unit with your own units selected either tried to move
   your units there or dropped them from the selection, so no attack button appeared. Now, when you click a detected

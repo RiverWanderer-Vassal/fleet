@@ -27,6 +27,7 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
   @Override
   public void addTo(Buildable parent) {
     GameModule.getGameModule().getGameState().addGameComponent(this);
+    GameReports.install();   // every game logged; Help > Report and the test report (core-rules, "Reporting")
   }
 
   @Override
