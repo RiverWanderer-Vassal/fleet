@@ -1,0 +1,2350 @@
+{
+ "_source": "Logistics Rosters (20.1), read by src/logistics.py from Mark's spreadsheet \"2nd Fleet+French Exp Logistics Roster.xlsx\" (base game and Bringing in the French)",
+ "_fields": "fuel boxes (-1 unlimited, absent none), ssm (ssmPort: in-port replenishment only), ssm2 (second SSM type: boxes, range, attack, port), asw, aaa, torp, bomb, airssm (carriers' air SSM types), ap, fp (replenishment units), nuclear (box types marked N)",
+ "units": {
+  "CG BELNP": {
+   "roster": "Belknap",
+   "nat": "US",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 5,
+   "asw": 6,
+   "nuclear": [
+    "asw",
+    "aaa"
+   ],
+   "aaa": 5,
+   "ssm": 3,
+   "ssmPort": true
+  },
+  "FF BGLEY": {
+   "roster": "Bagley",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG BHILL": {
+   "roster": "Bunker Hill",
+   "nat": "US",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 6,
+   "asw": 5,
+   "nuclear": [
+    "asw",
+    "aaa"
+   ],
+   "aaa": 12,
+   "ssm": 4
+  },
+  "DD BURKE": {
+   "roster": "Arleigh Burke",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 4,
+   "asw": 4,
+   "nuclear": [
+    "asw",
+    "aaa"
+   ],
+   "aaa": 10,
+   "ssm": 3,
+   "ssm2": {
+    "n": 4,
+    "range": 2,
+    "attack": 8,
+    "port": true
+   }
+  },
+  "DD BYRD": {
+   "roster": "Richard E. Byrd",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 4,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 3,
+   "ssm": 2
+  },
+  "FF CARR": {
+   "roster": "Carr",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 4,
+   "ssm": 2
+  },
+  "FF CLARK": {
+   "roster": "Clark",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 3,
+   "ssm": 2
+  },
+  "DD CNOLY": {
+   "roster": "Conolly",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 8,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 3,
+   "ssmPort": true,
+   "ssm2": {
+    "n": 3,
+    "range": 2,
+    "attack": 8,
+    "port": true
+   }
+  },
+  "FF DAVID": {
+   "roster": "Albert David",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6
+  },
+  "FF DAVIS": {
+   "roster": "Rodney M. Davis",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 4,
+   "ssm": 2
+  },
+  "FF ELROD": {
+   "roster": "Elrod",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 3,
+   "ssm": 2
+  },
+  "FF FORD": {
+   "roster": "Ford",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 4,
+   "ssm": 2
+  },
+  "FF GARY": {
+   "roster": "Gary",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 4,
+   "ssm": 2
+  },
+  "DD GBDOR": {
+   "roster": "Goldsborough",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 4,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 4,
+   "ssm": 3,
+   "ssm2": {
+    "n": 4,
+    "range": 2,
+    "attack": 8,
+    "port": true
+   }
+  },
+  "FF HAWES": {
+   "roster": "Hawes",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 4,
+   "ssm": 2
+  },
+  "BB IOWA": {
+   "roster": "Iowa",
+   "nat": "US",
+   "kind": "surface",
+   "type": "BB",
+   "fuel": -1,
+   "ssm": 10,
+   "ssmPort": true,
+   "ssm2": {
+    "n": 8,
+    "range": 2,
+    "attack": 8,
+    "port": true
+   }
+  },
+  "FF JAMES": {
+   "roster": "Reuben James",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 4,
+   "ssm": 2
+  },
+  "FF KNOX": {
+   "roster": "Knox",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG LEAHY": {
+   "roster": "Leahy",
+   "nat": "US",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 5,
+   "asw": 3,
+   "nuclear": [
+    "asw",
+    "aaa"
+   ],
+   "aaa": 9,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "DD LUCE": {
+   "roster": "Luce",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 4,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 4,
+   "ssm": 3,
+   "ssmPort": true
+  },
+  "DD MSBRG": {
+   "roster": "Moosbrugger",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 8,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF PAGE": {
+   "roster": "Richard L. Page",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 2
+  },
+  "DD RDGRS": {
+   "roster": "John Rodgers",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 8,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true,
+   "ssm2": {
+    "n": 3,
+    "range": 2,
+    "attack": 8,
+    "port": true
+   }
+  },
+  "CG SCLNA": {
+   "roster": "South Carolina",
+   "nat": "US",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": -1,
+   "asw": 5,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 9,
+   "ssm": 2,
+   "ssmPort": true,
+   "ssm2": {
+    "n": 3,
+    "range": 2,
+    "attack": 8,
+    "port": true
+   }
+  },
+  "DD SCOTT": {
+   "roster": "Scott",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 5,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 6,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "FF SIDES": {
+   "roster": "Sides",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 3,
+   "ssm": 1
+  },
+  "DD SPNCE": {
+   "roster": "Spruance",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 4,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 6,
+   "ssm2": {
+    "n": 3,
+    "range": 2,
+    "attack": 8,
+    "port": true
+   }
+  },
+  "FF STEIN": {
+   "roster": "Stein",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "DD TATNL": {
+   "roster": "Tattnall",
+   "nat": "US",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 4,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 4,
+   "ssm": 3
+  },
+  "FF TRIPE": {
+   "roster": "Tripe",
+   "nat": "US",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG VNCNS": {
+   "roster": "Vincennes",
+   "nat": "US",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 6,
+   "asw": 6,
+   "nuclear": [
+    "asw",
+    "aaa"
+   ],
+   "aaa": 8,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "CG VRGNA": {
+   "roster": "Virginia",
+   "nat": "US",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": -1,
+   "asw": 5,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 6,
+   "ssm": 3,
+   "ssmPort": true,
+   "ssm2": {
+    "n": 3,
+    "range": 2,
+    "attack": 8,
+    "port": true
+   }
+  },
+  "UK FF ACTVE": {
+   "roster": "Active",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "UK FF ANDRM": {
+   "roster": "Andromeda",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "UK FF ARROW": {
+   "roster": "Arrow",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 4,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "UK FF BDSWD": {
+   "roster": "Broadsword",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "UK FF BOXER": {
+   "roster": "Boxer",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "UK DD BRMHM": {
+   "roster": "Birmingham",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 6,
+   "aaa": 3
+  },
+  "UK DD BRSTL": {
+   "roster": "Bristol",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 5,
+   "aaa": 4
+  },
+  "UK FF BTAXE": {
+   "roster": "Battleaxe",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "UK FF CMBIA": {
+   "roster": "Cumbria",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 6,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "UK DD GLSGW": {
+   "roster": "Glasgow",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 6,
+   "aaa": 2
+  },
+  "UK FF LONDON": {
+   "roster": "London",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 6,
+   "ssm": 2
+  },
+  "UK DD LVRPL": {
+   "roster": "Liverpool",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 5,
+   "aaa": 3
+  },
+  "UK DD MNCTR": {
+   "roster": "Manchester",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 6,
+   "aaa": 4
+  },
+  "UK FF MNRVA": {
+   "roster": "Minerva",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "UK FF NRFLK": {
+   "roster": "Norfolk",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 4,
+   "asw": 6,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "UK FF PHEBE": {
+   "roster": "Phoebe",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "UK FF SCYLA": {
+   "roster": "Scylla",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "UK FF SHFLD": {
+   "roster": "Sheffield",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 6,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "UK DD YORK": {
+   "roster": "York",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 6,
+   "aaa": 5
+  },
+  "DD GLSTR": {
+   "roster": "Gloucester",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "DD",
+   "french": true,
+   "fuel": 3,
+   "asw": 6,
+   "aaa": 5
+  },
+  "FF BRAVE": {
+   "roster": "Brave",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "french": true,
+   "fuel": 3,
+   "asw": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF AVNGR": {
+   "roster": "Avenger",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "french": true,
+   "fuel": 2,
+   "asw": 4,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF CHARY": {
+   "roster": "Charybdis",
+   "nat": "UK",
+   "kind": "surface",
+   "type": "FF",
+   "french": true,
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "FF BOUAN": {
+   "roster": "Comm. Bouan",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "FF",
+   "french": true,
+   "fuel": 3,
+   "asw": 3,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "CG CLBRT": {
+   "roster": "Colbert",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "CG",
+   "french": true,
+   "fuel": 5,
+   "aaa": 4,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF DCING": {
+   "roster": "Comm. Ducuing",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "DD DGRSE": {
+   "roster": "De Grasse",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF DORVS": {
+   "roster": "D'Est' D'Orves",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "DD DUQNE": {
+   "roster": "Duquesne",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 5,
+   "aaa": 6,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF INVLE": {
+   "roster": "Amyot D'Inville",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "DD JBART": {
+   "roster": "Jean Bart",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 6,
+   "asw": 2,
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG JDARC": {
+   "roster": "Jeanne d'Arc",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 6,
+   "aaa": 8,
+   "ssm": 3,
+   "ssmPort": true
+  },
+  "FF MLHER": {
+   "roster": "Pr Maitre L'Her",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "DD PQUET": {
+   "roster": "LaMotte Picquet",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 3,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "DD PRMGT": {
+   "roster": "Primauguet",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 3,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "DD VIENE": {
+   "roster": "Jean de Vienne",
+   "nat": "FR",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 3,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "CA DD HURON": {
+   "roster": "Huron",
+   "nat": "CA",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 6
+  },
+  "CA DD IROQS": {
+   "roster": "Iroquois",
+   "nat": "CA",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 5,
+   "aaa": 5,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "CA FF NPGON": {
+   "roster": "Nipigon",
+   "nat": "CA",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5
+  },
+  "CA FF OTTWA": {
+   "roster": "Ottawa",
+   "nat": "CA",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5
+  },
+  "CA FF SGNAY": {
+   "roster": "Saguenay",
+   "nat": "CA",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5
+  },
+  "NE FF BNKRT": {
+   "roster": "Banckert",
+   "nat": "NE",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "NE FF BTRES": {
+   "roster": "Bloys Van Treslong",
+   "nat": "NE",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "NE DD DERUY": {
+   "roster": "De Ruyter",
+   "nat": "NE",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 5,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "NE FF EVSTN": {
+   "roster": "Evertsen",
+   "nat": "NE",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 3,
+   "ssmPort": true
+  },
+  "NE FF KRNTR": {
+   "roster": "Kortenaer",
+   "nat": "NE",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "NE FF PHEIN": {
+   "roster": "Piet Hein",
+   "nat": "NE",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 6,
+   "ssm": 3,
+   "ssmPort": true
+  },
+  "NE FF VGALN": {
+   "roster": "Van Galen",
+   "nat": "NE",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 4,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "NE FF WDEWT": {
+   "roster": "Witte de With",
+   "nat": "NE",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 3,
+   "aaa": 5,
+   "ssm": 3,
+   "ssmPort": true
+  },
+  "NO FF BERGN": {
+   "roster": "Bergen",
+   "nat": "NO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 3,
+   "ssmPort": true
+  },
+  "NO FF NRVIK": {
+   "roster": "Narvik",
+   "nat": "NO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "NO FF OSLO": {
+   "roster": "Oslo",
+   "nat": "NO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 3,
+   "ssmPort": true
+  },
+  "NO PC PCS1": {
+   "roster": "PCS1",
+   "nat": "NO",
+   "kind": "surface",
+   "type": "PC",
+   "fuel": 1,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "NO PC PCS2": {
+   "roster": "PCS2",
+   "nat": "NO",
+   "kind": "surface",
+   "type": "PC",
+   "fuel": 1,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "NO PC PCS3": {
+   "roster": "PCS3",
+   "nat": "NO",
+   "kind": "surface",
+   "type": "PC",
+   "fuel": 1,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "NO FF STVGR": {
+   "roster": "Stavanger",
+   "nat": "NO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "WG DD MLDR": {
+   "roster": "Moldr",
+   "nat": "WG",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 4,
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "SN GATO": {
+   "roster": "Gato",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 4,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1
+  },
+  "SN GROTN": {
+   "roster": "Groton",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1
+  },
+  "SN JACK": {
+   "roster": "Jack",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 4,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1
+  },
+  "SN LAJLA": {
+   "roster": "La Jolla",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 2
+  },
+  "SN LPCMB": {
+   "roster": "Lipscomb",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 4,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1
+  },
+  "SN NPNWS": {
+   "roster": "Newport News",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 4,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 3,
+   "ssm2": {
+    "n": 2,
+    "range": 2,
+    "attack": 8,
+    "port": false
+   }
+  },
+  "SN OLYPA": {
+   "roster": "Olympia",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 4,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1,
+   "ssm2": {
+    "n": 1,
+    "range": 2,
+    "attack": 8,
+    "port": false
+   }
+  },
+  "SN PHENX": {
+   "roster": "Phoenix",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1
+  },
+  "SN POGY": {
+   "roster": "Pogy",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1
+  },
+  "SN SNOOK": {
+   "roster": "Snook",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5
+  },
+  "SN TUNNY": {
+   "roster": "Tunny",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1
+  },
+  "SN WHALE": {
+   "roster": "Whale",
+   "nat": "US",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 1
+  },
+  "UK SN CONQR": {
+   "roster": "Conqueror",
+   "nat": "UK",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 4,
+   "ssm": 1
+  },
+  "UK SS OTUS": {
+   "roster": "Otus",
+   "nat": "UK",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 6
+  },
+  "UK SN SPRTN": {
+   "roster": "Spartan",
+   "nat": "UK",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "ssm": 1
+  },
+  "UK SN SUPRB": {
+   "roster": "Superb",
+   "nat": "UK",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 4,
+   "ssm": 2
+  },
+  "UK SN TALNT": {
+   "roster": "Talent",
+   "nat": "UK",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "ssm": 1
+  },
+  "UK SN TFGLR": {
+   "roster": "Trafalgar",
+   "nat": "UK",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "ssm": 1
+  },
+  "UK SS UPHLD": {
+   "roster": "Upholder",
+   "nat": "UK",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 5,
+   "ssm": 1
+  },
+  "UK SN WRSPT": {
+   "roster": "Warspite",
+   "nat": "UK",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "ssm": 1
+  },
+  "NO SS KAURA": {
+   "roster": "Kaura",
+   "nat": "NO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 2
+  },
+  "NO SS KUNNA": {
+   "roster": "Kunna",
+   "nat": "NO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 2
+  },
+  "NO SS KYA": {
+   "roster": "Kya",
+   "nat": "NO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 2
+  },
+  "NO SS SKLNA": {
+   "roster": "Sklinna",
+   "nat": "NO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 3
+  },
+  "NO SS STADT": {
+   "roster": "Stadt",
+   "nat": "NO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 3
+  },
+  "NO SS STORD": {
+   "roster": "Stord",
+   "nat": "NO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 3
+  },
+  "NO SS ULA": {
+   "roster": "Ula",
+   "nat": "NO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 3
+  },
+  "SN CASAB": {
+   "roster": "Casablanca",
+   "nat": "FR",
+   "kind": "submarine",
+   "type": "SS",
+   "french": true,
+   "torp": 3,
+   "ssm": 1
+  },
+  "SS LPRYA": {
+   "roster": "La Praya",
+   "nat": "FR",
+   "kind": "submarine",
+   "type": "SS",
+   "french": true,
+   "torp": 2,
+   "ssm": 1
+  },
+  "SS PSYCH": {
+   "roster": "Psyche",
+   "nat": "FR",
+   "kind": "submarine",
+   "type": "SS",
+   "french": true,
+   "torp": 3,
+   "ssm": 1
+  },
+  "SN SAPHR": {
+   "roster": "Saphir",
+   "nat": "FR",
+   "kind": "submarine",
+   "type": "SS",
+   "french": true,
+   "torp": 3,
+   "ssm": 1
+  },
+  "CV CRSEA": {
+   "roster": "Coral Sea",
+   "nat": "US",
+   "kind": "carrier",
+   "type": "CV",
+   "fuel": -1,
+   "asw": 7,
+   "bomb": 10,
+   "airssm": [
+    {
+     "n": 2,
+     "range": 2,
+     "attack": 40,
+     "name": "Harpoon"
+    },
+    {
+     "n": 4,
+     "range": 1,
+     "attack": 30,
+     "name": "Maverick"
+    }
+   ]
+  },
+  "CV INDPN": {
+   "roster": "Independence",
+   "nat": "US",
+   "kind": "carrier",
+   "type": "CV",
+   "fuel": -1,
+   "asw": 8,
+   "bomb": 12,
+   "airssm": [
+    {
+     "n": 2,
+     "range": 2,
+     "attack": 40,
+     "name": "Harpoon"
+    },
+    {
+     "n": 4,
+     "range": 1,
+     "attack": 30,
+     "name": "Maverick"
+    }
+   ]
+  },
+  "CV RSVLT": {
+   "roster": "Theodore Roosevelt",
+   "nat": "US",
+   "kind": "carrier",
+   "type": "CV",
+   "fuel": -1,
+   "asw": 9,
+   "bomb": 16,
+   "airssm": [
+    {
+     "n": 2,
+     "range": 2,
+     "attack": 40,
+     "name": "Harpoon"
+    },
+    {
+     "n": 4,
+     "range": 1,
+     "attack": 30,
+     "name": "Maverick"
+    }
+   ]
+  },
+  "UK CV ILTRS": {
+   "roster": "Illustrorious",
+   "nat": "UK",
+   "kind": "carrier",
+   "type": "CV",
+   "fuel": 8,
+   "asw": 8,
+   "aaa": 5,
+   "bomb": 5,
+   "airssm": [
+    {
+     "n": 1,
+     "range": 2,
+     "attack": 40,
+     "name": "Sea Eagle"
+    }
+   ]
+  },
+  "UK CV INVCL": {
+   "roster": "Invincible",
+   "nat": "UK",
+   "kind": "carrier",
+   "type": "CV",
+   "fuel": 8,
+   "asw": 8,
+   "aaa": 5,
+   "bomb": 5,
+   "airssm": [
+    {
+     "n": 1,
+     "range": 2,
+     "attack": 40,
+     "name": "Sea Eagle"
+    }
+   ]
+  },
+  "AM BUTTE": {
+   "roster": "Butte",
+   "nat": "US",
+   "kind": "replenishment",
+   "type": "AM",
+   "ap": 18
+  },
+  "CS CMDEN": {
+   "roster": "Camden",
+   "nat": "US",
+   "kind": "replenishment",
+   "type": "CS",
+   "ap": 26,
+   "fp": 14
+  },
+  "TK CNSTO": {
+   "roster": "Canisteo",
+   "nat": "US",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 14
+  },
+  "ST DIXON": {
+   "roster": "Dixon",
+   "nat": "US",
+   "kind": "replenishment",
+   "type": "ST",
+   "ap": 9
+  },
+  "TK KAISR": {
+   "roster": "Henry Kaiser",
+   "nat": "US",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 14
+  },
+  "AM KISKA": {
+   "roster": "Kiska",
+   "nat": "US",
+   "kind": "replenishment",
+   "type": "AM",
+   "ap": 18
+  },
+  "CS MLWKE": {
+   "roster": "Milwaukee",
+   "nat": "US",
+   "kind": "replenishment",
+   "type": "CS",
+   "ap": 8,
+   "fp": 14
+  },
+  "TK WLMET": {
+   "roster": "Willamette",
+   "nat": "US",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 12
+  },
+  "UK TK BAYLF": {
+   "roster": "Baylf",
+   "nat": "UK",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 16
+  },
+  "UL TK BLRVR": {
+   "roster": "Blue Rover",
+   "nat": "UK",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 6
+  },
+  "UK AM FAUST": {
+   "roster": "Fort Austin",
+   "nat": "UK",
+   "kind": "replenishment",
+   "type": "AM",
+   "ap": 22
+  },
+  "UK AM FGRGE": {
+   "roster": "Fort Grange",
+   "nat": "UK",
+   "kind": "replenishment",
+   "type": "AM",
+   "ap": 22
+  },
+  "UK TK OLNA": {
+   "roster": "Oina",
+   "nat": "UK",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 16
+  },
+  "UK TK OLWEN": {
+   "roster": "Olwen",
+   "nat": "UK",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 16
+  },
+  "UK AM RGENT": {
+   "roster": "Regent",
+   "nat": "UK",
+   "kind": "replenishment",
+   "type": "AM",
+   "ap": 20
+  },
+  "FF AMTST": {
+   "roster": "Ametist",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 3
+  },
+  "FF BSHKY": {
+   "roster": "Bashkiry",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 3
+  },
+  "FF BSMNY": {
+   "roster": "Bessmennyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF DZHSK": {
+   "roster": "Dzerzhinsky",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4
+  },
+  "CG FRNZE": {
+   "roster": "Frunze",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": -1,
+   "asw": 4,
+   "aaa": 10,
+   "nuclear": [
+    "aaa",
+    "ssm"
+   ],
+   "ssm": 9
+  },
+  "FF GNVNY": {
+   "roster": "Gnevnyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 2,
+   "ssm": 1
+  },
+  "FF GORI": {
+   "roster": "Gori",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 5
+  },
+  "FF GRMKY": {
+   "roster": "Gromky",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF GRVAL": {
+   "roster": "Gorval",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4
+  },
+  "FF GRZIN": {
+   "roster": "Gruzin",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 3
+  },
+  "DD KKRYM": {
+   "roster": "Krasnyy Krym",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 4,
+   "ssm": 2
+  },
+  "CG KRSDT": {
+   "roster": "Kronshtadt",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 4,
+   "asw": 5,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG KURSK": {
+   "roster": "Kursk",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 6,
+   "asw": 6,
+   "aaa": 8,
+   "nuclear": [
+    "aaa",
+    "ssm"
+   ],
+   "ssm": 8,
+   "ssmPort": true
+  },
+  "FF MNSHK": {
+   "roster": "Menshinsky",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 5
+  },
+  "CG NKHMV": {
+   "roster": "Admiral Nakhimov",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 4,
+   "asw": 5,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG NKLYV": {
+   "roster": "Nikolayev",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 5,
+   "asw": 5,
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF NKTMY": {
+   "roster": "Neukrotimyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 4,
+   "ssm": 1,
+   "ssmPort": true
+  },
+  "DD OBRSV": {
+   "roster": "Obraztsovy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 4,
+   "ssm": 2
+  },
+  "FF ORLVY": {
+   "roster": "Orlovskiy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 2,
+   "asw": 3
+  },
+  "CL ORVDY": {
+   "roster": "Oktyabrskaya Revolutsiya",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CL",
+   "fuel": 4
+  },
+  "DD OSMTR": {
+   "roster": "Osmotritelnyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 4,
+   "aaa": 5,
+   "nuclear": [
+    "aaa"
+   ],
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "DD OTCHY": {
+   "roster": "Otchayanny",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 4,
+   "aaa": 5,
+   "nuclear": [
+    "aaa"
+   ],
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "DD OTTUK": {
+   "roster": "Ottuk",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 4,
+   "aaa": 4,
+   "nuclear": [
+    "aaa"
+   ],
+   "ssm": 4,
+   "ssmPort": true
+  },
+  "DD SDRZY": {
+   "roster": "Sderzhanny",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF SILNY": {
+   "roster": "Silnyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "DD SMTLV": {
+   "roster": "Smetlivyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 4,
+   "ssm": 1
+  },
+  "DD SPRNV": {
+   "roster": "Admiral Spiridonov",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 6,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "DD STRNY": {
+   "roster": "Stroynyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "FF SVRPY": {
+   "roster": "Svirepyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "FF",
+   "fuel": 3,
+   "asw": 3,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG SVTPL": {
+   "roster": "Sevastopol",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 3,
+   "asw": 5,
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG TALLN": {
+   "roster": "Talln",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 5,
+   "asw": 5,
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG TMSHK": {
+   "roster": "Marshal Timoshenko",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 3,
+   "asw": 5,
+   "nuclear": [
+    "asw"
+   ],
+   "aaa": 5,
+   "ssm": 1
+  },
+  "CG TULA": {
+   "roster": "Tula",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 6,
+   "asw": 6,
+   "aaa": 8,
+   "nuclear": [
+    "aaa",
+    "ssm"
+   ],
+   "ssm": 7,
+   "ssmPort": true
+  },
+  "DD UDLOY": {
+   "roster": "Udaloy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 6,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "DD UKRNY": {
+   "roster": "Komsomolets Ukrainyy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 4,
+   "ssm": 1
+  },
+  "CG VRYAG": {
+   "roster": "Varyag",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 3,
+   "asw": 4,
+   "aaa": 3,
+   "ssm": 7,
+   "ssmPort": true
+  },
+  "DD VSYLV": {
+   "roster": "Marshal Vasil'yevsky",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 5,
+   "asw": 6,
+   "nuclear": [
+    "asw"
+   ],
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "DD ZGCHY": {
+   "roster": "Zhguchiy",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "DD",
+   "fuel": 3,
+   "asw": 3,
+   "aaa": 2,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "CG ZOZLY": {
+   "roster": "Admiral Zozulya",
+   "nat": "SO",
+   "kind": "surface",
+   "type": "CG",
+   "fuel": 3,
+   "asw": 5,
+   "aaa": 5,
+   "ssm": 2,
+   "ssmPort": true
+  },
+  "SN ABLGN": {
+   "roster": "Anatoly Blagonravov",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SN AMUR": {
+   "roster": "Amur",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 2,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 2
+  },
+  "SS CCHER": {
+   "roster": "Constantin Chernenko",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SS CHSKY": {
+   "roster": "Chelyabinskiy",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 5
+  },
+  "SN DESNA": {
+   "roster": "Desna",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 2
+  },
+  "SN DNEPR": {
+   "roster": "Dnepr",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 2,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SN DON": {
+   "roster": "Don",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SN FDZHR": {
+   "roster": "Feliks Dzerzhinksky",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 2
+  },
+  "SN FKZLV": {
+   "roster": "Frol Kozlov",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "nuclear": [
+    "torp",
+    "ssm"
+   ],
+   "ssm": 2
+  },
+  "SN IKNEV": {
+   "roster": "Ivan Konev",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6,
+   "nuclear": [
+    "torp",
+    "ssm"
+   ],
+   "ssm": 6
+  },
+  "SS KVSKY": {
+   "roster": "Kvibishevsky",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 6
+  },
+  "SN LENA": {
+   "roster": "Lena",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 3,
+   "nuclear": [
+    "torp"
+   ],
+   "ssm": 2
+  },
+  "SN LNSKY": {
+   "roster": "Leninskiy",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6
+  },
+  "SS MGNIT": {
+   "roster": "Magnitogorskiy",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 5
+  },
+  "SN MKALN": {
+   "roster": "Mikhail Kalinin",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SS MTSKY": {
+   "roster": "Mikhail Tukhachevskiy",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SN OKA": {
+   "roster": "Oka",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 2,
+   "ssm": 2,
+   "nuclear": [
+    "ssm"
+   ]
+  },
+  "SN PPSLV": {
+   "roster": "Pyotr Pospelov",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 4
+  },
+  "SS SGRCH": {
+   "roster": "Stepan Georgievich",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SN VCHKV": {
+   "roster": "Vasily Chuykov",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SN VFGNR": {
+   "roster": "Vera Figner",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SS VLDMR": {
+   "roster": "Vladimirskiy",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SN VOLGA": {
+   "roster": "Vologda",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 8,
+   "nuclear": [
+    "torp",
+    "ssm"
+   ],
+   "ssm": 6
+  },
+  "SN YGAGR": {
+   "roster": "Yuri Gagarin",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SS YRSKY": {
+   "roster": "Yaroslavskiy",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "torp": 6
+  },
+  "SN GVROV": {
+   "roster": "L.A. Govorov",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "french": true,
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SN POPOV": {
+   "roster": "M.M. Popov",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SN",
+   "french": true,
+   "torp": 6,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SS LIVNY": {
+   "roster": "Livny",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "french": true,
+   "torp": 6
+  },
+  "SS SEVRS": {
+   "roster": "Nov. Severskiy",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "french": true,
+   "torp": 6
+  },
+  "SS ULVSK": {
+   "roster": "Ulyanovsk",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "french": true,
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "SS YLETS": {
+   "roster": "Yelets",
+   "nat": "SO",
+   "kind": "submarine",
+   "type": "SS",
+   "french": true,
+   "torp": 5,
+   "nuclear": [
+    "torp"
+   ]
+  },
+  "CV BAKU": {
+   "roster": "Baku",
+   "nat": "SO",
+   "kind": "carrier",
+   "type": "CV",
+   "fuel": 8,
+   "asw": 8,
+   "nuclear": [
+    "asw",
+    "aaa",
+    "ssm"
+   ],
+   "aaa": 8,
+   "bomb": 6,
+   "ssm": 12
+  },
+  "CV KIEV": {
+   "roster": "Kiev",
+   "nat": "SO",
+   "kind": "carrier",
+   "type": "CV",
+   "fuel": 8,
+   "asw": 8,
+   "nuclear": [
+    "asw",
+    "aaa",
+    "ssm"
+   ],
+   "aaa": 9,
+   "bomb": 6,
+   "ssm": 12
+  },
+  "CV KRML": {
+   "roster": "Kremlin",
+   "nat": "SO",
+   "kind": "carrier",
+   "type": "CV",
+   "fuel": -1,
+   "asw": 6,
+   "nuclear": [
+    "asw",
+    "aaa"
+   ],
+   "aaa": 4,
+   "bomb": 12,
+   "ssm": 6
+  },
+  "CS CHLKN": {
+   "roster": "Cheshkaya Guba",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "CS",
+   "ap": 6,
+   "fp": 9
+  },
+  "CS GSNOV": {
+   "roster": "Gasanov",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "CS",
+   "ap": 6,
+   "fp": 9
+  },
+  "TK ILIM": {
+   "roster": "Ilim",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 6
+  },
+  "TK IRKUT": {
+   "roster": "Irkut",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 6
+  },
+  "ST KLKYN": {
+   "roster": "Kolyshkin",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "ST",
+   "ap": 4
+  },
+  "TK KOIDA": {
+   "roster": "Koida",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "TK",
+   "fp": 6
+  },
+  "AM RYBKV": {
+   "roster": "Riyabakov",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "AM",
+   "ap": 5
+  },
+  "ST VDYEV": {
+   "roster": "Vidyaev",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "ST",
+   "ap": 4
+  },
+  "AM VENTA": {
+   "roster": "Venta",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "AM",
+   "ap": 5
+  },
+  "AN VLYUY": {
+   "roster": "Vilyuy",
+   "nat": "SO",
+   "kind": "replenishment",
+   "type": "AM",
+   "ap": 5
+  }
+ }
+}

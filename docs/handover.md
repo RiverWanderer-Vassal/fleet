@@ -83,7 +83,8 @@ Status on 2026-12-06:
 - French rules not yet in code (all for the rules engine): Biscay on the Zone Table on 2, 5, 9; Command Failure
   and squalls/storms in Biscay; French and Dutch leave on a NATO Break-up on a later 6-9; Biscay bases invaded only
   at World War 3; no Soviet land-based strategic air missions in Biscay; the expansion's set-ups.
-- The "Compleat 2nd Fleet.pdf" in the Upgrade + Expansion module: not yet read (may hold the expansion rules).
+- "Compleat 2nd Fleet" (read 2026-12-06): a variant playing 2nd Fleet on the 3rd Fleet rules and tables, with
+  special rules and variant rules; Mark asked for it as a rules variant.
 - Then 3rd, 5th, 6th and 7th Fleet.
 - Who made the v2.0b module art: not named in the module; credit them if found.
 
@@ -223,6 +224,35 @@ Status on 2026-12-06:
   enforced. Phase M lands all (`Cap.landAll`); phase P removes strategic units of sunk carriers. Reports:
   `fleet.GameReports` (module id Fleet), logs folder "Fleet Series", prefix FLT, prefs tab "2nd Fleet". Tests:
   `attacks` (carrier take-off/landing, roles, bombing from Orland and back) and `cap` (the rule book's 19 x 1/4 = 5).
+- 2026-12-06 (v0.9.0): Mark: "Add logistics." Optional rule 20.0 (`fleet.Logi`), ticked in the scenario step
+  (`Scenarios`, `Logi.enable`). Rosters: `src/logistics.py` reads Mark's "2nd Fleet+French Exp Logistics Roster.xlsx"
+  (project files 2nd Fleet/Data; each roster box is a cell with a top, left or right border, since a few boxes have
+  only side borders; marks: star after an SSM run = in-port
+  only, "r/a" before a run = second SSM or air SSM values, "N" = nuclear, "Unlimited" fuel) into `src/logistics.json`
+  (committed; 223 units matched to counters, `MANUAL` for the odd names; the roster calls the French SNs SAPHR and
+  CASAB "SS"; the spreadsheet spells Olna "Oina"). build.py writes logistics.txt. State: `Logistics` (on), `Logi`
+  (boxes checked off by unit name), `Repl` (this Replenishment Phase), `OOS` and `Upside`, which the counters read
+  through Calculated Properties (SupplyLevel, UpsideLevel) and follow-Layers: an Out of Ammo/Fuel badge (the OOA
+  marker art at half size, top right) and the counter turned 180 degrees (rot-*.png, made losslessly by build.py).
+  Attacks: `Attack.value` goes through `Logi.value` (no boxes, no value); `Pending` has a mode per firing unit (SSM
+  type 1 counter, 2 roster second SSM, 10/11 carrier air SSM types; n/i/m), card buttons `atkMode`; boxes checked off
+  at Fire (`Logi.expend`); Torpedo defence ASW only with boxes; Area AA only with AAA boxes, one each (hooks);
+  Defense -1 out of fuel / replenishing (`Logi.defense`); allowance 1 out of fuel. Phases I and N exist only with
+  the option (`Play.happens`); `Logi.endAction` turns units back when the Action Phase ends. Readings: carrier air
+  SSM types by value (2/40 Harpoon on US carriers, Sea Eagle on UK; 1/30 Maverick); Special SSM Indication units
+  (red N box on the counter): A-6, F-18, S3, UK HAR; ports for in-port replenishment are the map's ports plus
+  Murmansk and Polyarnyy (port/airfield combinations, 5.5: the redrawn map shows no combination symbol; the rule
+  book's scenarios set Soviet ships and submarines there), a Damage marker in the port hex = damaged; a carrier in
+  port also refuels (20.6 lists no Fuel for carriers in port, our reading: "regain full ammunition and fuel");
+  the replenishment unit that gives points is not itself "replenishing". Not done: weather (no replenishment in
+  squall/storm zones), the optional slash fuel record (20.5), nuclear weapons (21.0). Test: `logistics`.
+  Roster gaps (spreadsheet has no boxes, so the value can never be used; asked Mark to check his printed roster):
+  CG JDARC ASW 5; SN DNEPR, DESNA, DON SSM. Replenishment units, AA and CR, have no roster (untracked).
+- Mark's queue after v0.9.0 (2026-12-06): Advanced Game PL set-ups (28) with the French article's deployment and
+  reinforcements (General Vol 25 No 1, p. 24-25: Low preparedness, transit tracks to the 6th Fleet map); the Werbaneth
+  variants (General Vol 27 No 2, "Variants for the Advanced Game of 2nd FLEET"); "Dance of the Vampires" (v2.0b
+  scenario 10; source not found in either General, Mark has a copy); 6th Fleet; "Compleat 2nd Fleet" (3rd Fleet
+  rules: asked Mark when).
 - Next: breaking up combined CAP missions; submarine detection with ASW 6+ on entering a zone (9.2, now that ASW
   values are read); the Intermediate/Advanced rules (bases attacked, 14.0).
 - Earlier plan (v0.8.3 on): CAP (8.0) with the Carrier CAP chart, and its AA bonus in SSM/Bombing defence (F14 +2, other

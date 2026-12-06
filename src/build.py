@@ -60,6 +60,44 @@ def delete(cmd, key):
     return ('delete;' + enc([cmd, ks(*key)], ';'), '')
 
 
+# the Logistics Rosters (20.1): the units with roster boxes (src/logistics.json, from src/logistics.py)
+LOGISTICS = json.load(open(os.path.join(HERE, 'logistics.json'), encoding='utf-8'))['units']
+SUPPLY_IMAGES = ['OOA.GIF.gif', 'OOF.GIF.gif', 'OOFA.GIF.gif']   # the Out of Ammo / Fuel marker's faces (20.7)
+
+
+def upside_down(img):
+    """The counter turned 180 degrees (a replenishing unit, 20.6): a lossless copy of the picture, as PNG."""
+    from PIL import Image
+    out = 'rot-' + re.sub(r'\.(gif|png|jpg)$', '', img, flags=re.I) + '.png'
+    src = os.path.join(IMG, img)
+    if os.path.exists(src) and not os.path.exists(os.path.join(IMG, out)):
+        im = Image.open(src)
+        im = im.convert('RGBA') if im.mode not in ('RGB', 'RGBA') else im
+        im.transpose(Image.Transpose.ROTATE_180).save(os.path.join(IMG, out))
+    return out
+
+
+def follow_layer(name, images, prop, xoff=0, yoff=0, scale=1.0):
+    """A Layer whose level follows a property (1 = the first image; '' draws nothing), drawn over the counter."""
+    t = ['', 130, '', '', 130, '', '', 130, '', '', '', '1', 'false', xoff, yoff,
+         enc(images, ','), enc([''] * len(images), ','), 'false', name, '', '', 'true', prop, 1, 1, 'true', '', '', '',
+         name, scale, '', 'true']
+    return ('emb2;' + enc(t, ';'), '1')
+
+
+def logistics_traits(p):
+    """A roster unit shows its Out of Ammo / Out of Fuel marker (20.7) and lies upside down while it replenishes
+    (20.6), both from the module's global properties OOS and Upside (fleet.Logi)."""
+    imgs = p['images']
+    rot = [upside_down(i) for i in imgs]
+    face = '(Face_Level==2 ? 3 : 2)' if len(imgs) == 2 else '2'
+    return [follow_layer('Supply', [''] + SUPPLY_IMAGES, 'SupplyLevel', 22, -22, 0.5),
+            calc_prop('SupplyLevel', '{OOS.indexOf("|"+BasicName+"=1|")>=0 ? 2 : OOS.indexOf("|"+BasicName+"=2|")>=0 '
+                                     '? 3 : OOS.indexOf("|"+BasicName+"=3|")>=0 ? 4 : 1}'),
+            follow_layer('Replenishing', [''] + rot, 'UpsideLevel'),
+            calc_prop('UpsideLevel', '{Upside.indexOf("|"+BasicName+"|")>=0 ? ' + face + ' : 1}')]
+
+
 def counter(p):
     """A counter of the 2nd Fleet v2.0b set. Every command reports in the chat; moves report through the map."""
     who = '$PlayerSide$'
@@ -67,6 +105,8 @@ def counter(p):
     # Ctrl+D reports first, then removes (a report after the removal no longer knows the place)
     traits = [trigger('Remove', (KEY_DELETE, 130), [(KEY_REPORT_RM, 195), (KEY_DELETE, 195)], 'Remove'),
               report([(KEY_REPORT_RM, 195)], f'{who} removes $PieceName$ from $CurrentZone$', 'Report removal')]
+    if p['name'] in LOGISTICS:
+        traits += logistics_traits(p)
     # Detection markers are the module's (fleet.Detect): it turns them and logs why, so no Flip menu or report
     managed = p['name'] == 'Detect'
     if len(imgs) == 2 and not managed:
@@ -297,6 +337,11 @@ if custom:
                             ('CapWait', '', 'CAP missions deciding whether to attack a flight (fleet.Cap, 8.2)'),
                             ('CapLoss', '', 'Steps of damage from CAP combat to share out (fleet.Cap, 10.7)'),
                             ('NorStrike', '', 'Non-Norwegian air attacks from Norwegian airfields this Action Phase (10.2)'),
+                            ('Logistics', '', 'The optional Logistics rules (20.0) are used: on, or empty (fleet.Logi)'),
+                            ('Logi', '', 'The roster boxes checked off, by unit (fleet.Logi, 20.1)'),
+                            ('Repl', '', 'This Replenishment Phase: the units replenishing and the points used (fleet.Logi, 20.6)'),
+                            ('OOS', '', 'Units out of ammunition (1), fuel (2) or both (3), for their markers (20.7)'),
+                            ('Upside', '', 'Units replenishing, turned upside down until the end of the Action Phase (20.6)'),
                             ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
@@ -418,6 +463,25 @@ for sc in SETUPS:
         lines += ['\t'.join(['U', u['name'], str(u['x']), str(u['y'])]) for u in g['units']]
 with open(os.path.join(WORK, 'scenarios.txt'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines) + '\n')
+
+# the Logistics Rosters (fleet.Logi, 20.1): one line per unit, its boxes by kind. Lines: L name nat kind type
+# key=value;... (fuel -1 = unlimited; ssm2 = boxes/range/attack/port; air = name/boxes/range/attack,...)
+lg = []
+for name, u in sorted(LOGISTICS.items()):
+    kv = []
+    for k in ('fuel', 'ssm', 'asw', 'aaa', 'torp', 'bomb', 'ap', 'fp'):
+        if k in u:
+            kv.append(f'{k}={u[k]}')
+    if u.get('ssmPort'):
+        kv.append('ssmPort=1')
+    if 'ssm2' in u:
+        s2 = u['ssm2']
+        kv.append(f"ssm2={s2['n']}/{s2['range']}/{s2['attack']}/{1 if s2['port'] else 0}")
+    if 'airssm' in u:
+        kv.append('air=' + ','.join(f"{a['name']}/{a['n']}/{a['range']}/{a['attack']}" for a in u['airssm']))
+    lg.append('\t'.join(['L', name, u['nat'], u['kind'], u['type'], ';'.join(kv)]))
+with open(os.path.join(WORK, 'logistics.txt'), 'w', encoding='utf-8') as f:
+    f.write('\n'.join(lg) + '\n')
 
 # the movement data (fleet.Terrain): each hex's terrain, the all-land hexsides, the bases and the Norwegian coastal
 # hexes, for the base map and the French map (src/terrain.json, made by src/mapdata/terrain.py from the map pictures);

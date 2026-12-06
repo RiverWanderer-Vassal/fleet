@@ -155,6 +155,7 @@ public class Check extends VassalTest {
     if (custom) airCombat(gm);
     if (custom) attacks(gm);
     if (custom) cap(gm);
+    if (custom) logistics(gm);
     palette(gm);
   }
 
@@ -668,6 +669,7 @@ public class Check extends VassalTest {
     for (int i = 0; i < 200 && !prop(gm, "Phase").startsWith(phase); i++) {
       if (!act("next", "") && !act("pass", "Surface") && !act("pass", "Submarine") && !act("pass", "Air")) act("done", "");
     }
+    if (!prop(gm, "Phase").startsWith(phase)) System.out.println("  stuck at: " + prop(gm, "Phase") + " / " + prop(gm, "Play") + " / " + cardText() + " / " + refusal());
     expect("on to " + phase, prop(gm, "Phase").startsWith(phase), true);
   }
 
@@ -1023,6 +1025,108 @@ public class Check extends VassalTest {
     until(gm, "M.");
     expect("the F-14s land on Coral Sea", where(f14a), "Coral Sea (US) Carrier Display");
     expect("CAP 1 comes off", named("CAP 1", "NATO") == null, true);
+    select();
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
+
+  // ------------------------------------------------------------------ logistics (20.0)
+
+  /** One counter drawn alone, three times its size, to a picture (for a look at its markers). */
+  static void drawPiece(GamePiece p, String file) {
+    final java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(300, 300, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+    final java.awt.Graphics2D g = im.createGraphics();
+    g.setColor(java.awt.Color.WHITE);
+    g.fillRect(0, 0, 300, 300);
+    p.draw(g, 150, 150, null, 3.0);
+    g.dispose();
+    try { javax.imageio.ImageIO.write(im, "png", new java.io.File(file)); } catch (java.io.IOException e) { throw new RuntimeException(e); }
+  }
+
+  static int left(GamePiece p, String k) {
+    return (Integer) call("fleet.Logi", "left", new Class<?>[] {GamePiece.class, String.class}, p, k);
+  }
+
+  /**
+   * The optional Logistics rules (20.0), on the rosters read from Mark's spreadsheet: an intensive SSM attack checks
+   * off two SSM boxes and multiplies the value by 1 1/2 (20.2), the defender's Area Anti-Air an AAA box each (20.2),
+   * the Out of Ammo marker (20.7) on the counter; the Fuel Phase (20.5); the Replenishment Phase at sea (an AP to
+   * rearm, an FP to refuel) and in port, the replenishing unit upside down and not activated (20.6).
+   */
+  @SuppressWarnings("unchecked")
+  static void logistics(GameModule gm) {
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      final java.lang.reflect.Field f = play.getDeclaredField("rigged");
+      f.setAccessible(true);
+      ((java.util.Deque<Integer>) f.get(null)).clear();
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) for (GamePiece p : m.getPieces()) m.removePiece(p);
+    call("fleet.Logi", "enable", new Class<?>[] {boolean.class}, true);
+    expect("the option is on", prop(gm, "Logistics"), "on");
+    final GamePiece byrd = place(gm, "DD BYRD", hex(3020));
+    final GamePiece frnze = place(gm, "CG FRNZE", hex(3022));
+    final GamePiece ottuk = place(gm, "DD OTTUK", hex(3805));
+    expect("Byrd's roster: 2 SSM boxes", left(byrd, "ssm"), 2);
+    expect("Byrd's roster: 3 Fuel boxes", left(byrd, "fuel"), 3);
+    expect("Frunze: unlimited fuel", left(frnze, "fuel") > 100, true);
+    act("next", "");
+    rig(2);
+    until(gm, "K.");
+    act("declare", "Surface");
+    detect(frnze);
+    select(byrd, frnze);
+    logged("the roster on the card", cardText(), "DD BYRD: Fuel 3/3, SSM 2/2, ASW 4/4, AAA 3/3.");
+    expect("SSM attack", act("atk", "SSM"), true);
+    expect("not fired at once: a choice to make", prop(gm, "Attack").isEmpty(), false);
+    expect("intensive offered", act("atkMode", "0:1i"), true);
+    logged("intensive", lastLog(), "DD BYRD will make an intensive attack, value 12 (20.2, 20.3).");
+    rigAttack(3, 9);
+    expect("Fire", act("atkFire", ""), true);
+    logged("two SSM boxes", lastLog(), "Logistics Roster: DD BYRD checks off 2 SSM boxes, 0 of 2 left (20.2): it is out of that ammunition (20.7).");
+    logged("Frunze's AAA", lastLog(), "Logistics Roster: CG FRNZE checks off 1 AAA box, 9 of 10 left (20.2).");
+    expect("Out of Ammo marker", prop(gm, "OOS"), "|DD BYRD=1|");
+    expect("drawn on Byrd", String.valueOf(byrd.getProperty("SupplyLevel")), "2");
+    expect("not on Frunze", String.valueOf(frnze.getProperty("SupplyLevel")), "1");
+    drawPiece(byrd, "out/logistics-ooa.png");
+    rig(2);
+    act("done", "");
+    until(gm, "N.");
+    logged("the Fuel Phase", lastLog(), "Fuel Phase: one Fuel box checked off for each surface unit with Fuel boxes, moved or not (20.5)");
+    expect("Byrd 2 of 3", left(byrd, "fuel"), 2);
+    expect("Ottuk 4 of 5", left(ottuk, "fuel"), 4);
+    expect("Frunze unlimited", lastLog().contains("CG FRNZE"), false);
+    until(gm, "I.");
+    final GamePiece cmden = place(gm, "CS CMDEN", hex(3020));
+    select(byrd);
+    logged("the card in the Replenishment Phase", cardText(), "Replenishment Phase: select a unit to see how it can replenish (20.6).");
+    expect("Camden rearms Byrd", act("lgSea", cmden.getId() + ":" + byrd.getId() + ":ammo"), true);
+    logged("rearmed", lastLog(), "at sea: SSM boxes erased; CS CMDEN checks off one AP box, 25 of 26 left, 1 of 4 this phase");
+    expect("Byrd's SSMs back", left(byrd, "ssm"), 2);
+    expect("Out of Ammo marker off", prop(gm, "OOS"), "");
+    expect("Camden refuels Byrd", act("lgSea", cmden.getId() + ":" + byrd.getId() + ":fuel"), true);
+    expect("Byrd's fuel back", left(byrd, "fuel"), 3);
+    expect("Byrd upside down", String.valueOf(byrd.getProperty("UpsideLevel")), "2");
+    drawPiece(byrd, "out/logistics-upside.png");
+    select(ottuk);
+    expect("Ottuk replenishes in port at Murmansk", act("lgPort", ottuk.getId()), true);
+    logged("in port", lastLog(), "Soviet replenishes DD OTTUK in port at Murmansk: Fuel boxes erased");
+    expect("Ottuk's fuel back", left(ottuk, "fuel"), 5);
+    expect("only once in port", act("lgPort", ottuk.getId()), false);
+    rig(2);
+    until(gm, "K.");
+    act("declare", "Surface");
+    refused("Byrd replenished", drag(3021, byrd), "DD BYRD replenished in the Replenishment Phase: it is not activated in this Action Phase (20.6)");
+    rig(2);
+    act("done", "");
+    until(gm, "L.");
+    expect("turned back after the Action Phase", String.valueOf(byrd.getProperty("UpsideLevel")), "1");
+    call("fleet.Logi", "enable", new Class<?>[] {boolean.class}, false);
     select();
     for (GamePiece p : map.getPieces()) map.removePiece(p);
   }

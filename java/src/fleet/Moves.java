@@ -90,7 +90,7 @@ public final class Moves {
     }
     final int[] a = Terrain.MA.get(name(p));
     if (a == null) return 0;
-    return reversed(p) && a[1] >= 0 ? a[1] : a[0];
+    return Logi.allowance(p, reversed(p) && a[1] >= 0 ? a[1] : a[0]);   // out of fuel: one hex (20.5)
   }
 
   /** The ships of a Group: those in its boxes on the Task Force Display (6.2). */
@@ -288,6 +288,7 @@ public final class Moves {
         if (st.current.contains(id)) return refuse("Units activated together move and stop together (5.1): move the whole stack");
       }
       if (Flight.stillOut() != null) return refuse(Flight.stillOut());
+      if (Logi.whyNot(go) != null) return refuse(Logi.whyNot(go));   // replenished this turn (20.6)
       if (taskForce(go.get(0)) && ma == 0) return refuse(name(go.get(0)) + " has no ships in its boxes on the Task Force Display (6.2)");
       st.done.addAll(st.current);
       st.current.clear();

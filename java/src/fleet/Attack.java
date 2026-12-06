@@ -103,12 +103,14 @@ final class Attack {
   static int value(String kind, GamePiece p) {
     // an INT or ATK unit flying as an interceptor has Bombing and SSM values of 0 (10.2)
     if ((SSM.equals(kind) || BOMBING.equals(kind)) && air(p) && Flight.INT.equals(Flight.role(p))) return 0;
+    final int printed;
     switch (kind) {
-    case SSM: return pos(ssm(p));
-    case TORPEDO: return pos(torpedo(p));
-    case BOMBING: return pos(bombing(p));
-    default: return pos(asw(p));
+    case SSM: printed = pos(ssm(p)); break;
+    case TORPEDO: printed = pos(torpedo(p)); break;
+    case BOMBING: printed = pos(bombing(p)); break;
+    default: printed = pos(asw(p));
     }
+    return Logi.value(kind, p, printed);   // the Logistics Rosters: no boxes left, no value (20.2 to 20.4)
   }
 
   // ------------------------------------------------------------------ where units are: hexes and Groups (6.0)
@@ -247,7 +249,8 @@ final class Attack {
       final int from = loc(u), d = Terrain.distance(from, target);
       switch (kind) {
       case SSM:
-        if (d > pos(range(u)) || d == 0 && !air(u)) continue;
+        if (Logi.on() ? Logi.ssmTypes(u, d).isEmpty() : d > pos(range(u))) continue;   // in range of an SSM it has (20.2)
+        if (d == 0 && !air(u)) continue;
         if (!air(u) && blocked(line(from, target)) != null) continue;
         break;
       case TORPEDO:
@@ -285,6 +288,8 @@ final class Attack {
     final int from = loc(force.get(0));
     for (GamePiece p : force) if (loc(p) != from) return "units in different hexes attack separately (4.3)";
     if (Play.SUBMARINE.equals(ps.type) && act.size() > 1) return "submarines attack one at a time (10.1)";
+    final String repl = Logi.whyNot(act);
+    if (repl != null) return repl;
     final Moves.State st = Moves.State.now();
     final Set<String> ids = ids(act);
     if (!ids.equals(st.current)) {
@@ -345,6 +350,7 @@ final class Attack {
       }
       return reach(kind, force, to);
     }
+    if (BOMBING.equals(kind) && Logi.bombs(fire) != null) return Logi.bombs(fire);
     final int nor = Flight.norwegianStrikers(fire, kind).size();
     if (nor > 0 && nor > Flight.norwegianLeft()) {
       return "at most two non-Norwegian INT or ATK units flying from Norwegian airfields make Bombing or SSM attacks in an"
@@ -392,10 +398,13 @@ final class Attack {
 
   // ------------------------------------------------------------------ an attack waiting for Fire
 
-  /** The global property Attack: kind | side | firing ids | target ids | points | TC | Defense modifier (or -) | hits | hit ids. */
+  /**
+   * The global property Attack: kind | side | firing ids | target ids | points | TC | Defense modifier (or -) | hits |
+   * hit ids | each firing unit's mode (the Logistics Rosters' SSM type and intensive or maximum attacks, fleet.Logi).
+   */
   static final class Pending {
     String kind, side;
-    List<String> firing = new ArrayList<>(), targets = new ArrayList<>(), hitIds = new ArrayList<>();
+    List<String> firing = new ArrayList<>(), targets = new ArrayList<>(), hitIds = new ArrayList<>(), modes = new ArrayList<>();
     List<Integer> points = new ArrayList<>();
     int tc, hits;
     Integer def;
@@ -413,6 +422,8 @@ final class Attack {
       p.def = "-".equals(f[6]) ? null : Integer.valueOf(f[6]);
       p.hits = Integer.parseInt(f[7]);
       p.hitIds = split(f[8]);
+      if (f.length > 9) p.modes = split(f[9]);
+      while (p.modes.size() < p.firing.size()) p.modes.add("0n");
       return p;
     }
 
@@ -427,7 +438,7 @@ final class Attack {
       for (int x : points) ps.add(String.valueOf(x));
       return Play.set("Attack", kind + "|" + side + "|" + String.join(",", firing) + "|" + String.join(",", targets) + "|"
                                 + String.join(",", ps) + "|" + tc + "|" + (def == null ? "-" : def) + "|" + hits + "|"
-                                + String.join(",", hitIds));
+                                + String.join(",", hitIds) + "|" + String.join(",", modes));
     }
 
     List<GamePiece> pieces(List<String> ids) {
@@ -436,7 +447,28 @@ final class Attack {
       return out;
     }
 
-    int total() { int n = 0; for (GamePiece u : pieces(firing)) n += value(kind, u); return n; }
+    int total() {
+      int n = 0;
+      final int d = distance();
+      for (int i = 0; i < firing.size(); i++) {
+        final GamePiece u = Detect.byId(firing.get(i));
+        if (u != null) n += Logi.on() ? Logi.modeValue(kind, u, i < modes.size() ? modes.get(i) : "0n", d) : value(kind, u);
+      }
+      return n;
+    }
+
+    /** From the attackers to the targets, in hexes. */
+    int distance() {
+      final List<GamePiece> f = pieces(firing), t = pieces(targets);
+      return f.isEmpty() || t.isEmpty() ? 0 : Terrain.distance(loc(f.get(0)), loc(t.get(0)));
+    }
+
+    /** The firing units with their modes (the units still there). */
+    List<String> modesOf(List<GamePiece> fire) {
+      final List<String> out = new ArrayList<>();
+      for (GamePiece u : fire) { final int i = firing.indexOf(u.getId()); out.add(i >= 0 && i < modes.size() ? modes.get(i) : "0n"); }
+      return out;
+    }
   }
 
   static boolean pending() { return Pending.get() != null; }
@@ -471,6 +503,7 @@ final class Attack {
         }
       }
       if (p.def == null) {
+        out.addAll(Logi.modeChoices(p.kind, p.pieces(p.firing), p.modes, p.distance(), s));   // 20.2, 20.3
         final int avail = Math.min(3, coordination(s, zoneOf(p)).size());
         if (p.tc < avail) out.add(new Play.Choice("Tactical Coordination +1 (" + p.tc + " of " + avail + ")", s, "atkTc", ""));
         out.add(new Play.Choice("Fire", s, "atkFire", ""));
@@ -594,6 +627,7 @@ final class Attack {
     case "atk": return declare(arg, log);
     case "atkMore": return more(arg);
     case "atkTc": { final Pending p = Pending.get(); p.tc++; return p.save(); }
+    case "atkMode": return mode(arg, log);
     case "atkOff": log.add(Pending.get().side + " calls off the attack before any die is rolled."); return Play.set("Attack", "");
     case "atkHit": return hit(arg, log);
     case "atkFire": return fire(log);
@@ -624,7 +658,8 @@ final class Attack {
     }
     final Pending p = new Pending();
     p.kind = kind; p.side = side;
-    for (GamePiece u : fire) p.firing.add(u.getId());
+    final int dist = Terrain.distance(loc(attackers(sel, side).get(0)), to);
+    for (GamePiece u : fire) { p.firing.add(u.getId()); p.modes.add(Logi.defaultMode(kind, u, dist)); }
     for (GamePiece t : tg) p.targets.add(t.getId());
     final int total = p.total();
     for (int i = 0; i < tg.size(); i++) p.points.add(total / tg.size() + (i < total % tg.size() ? 1 : 0));
@@ -632,8 +667,25 @@ final class Attack {
             + " points) on " + enemy + "'s " + Moves.names(tg) + " in " + Terrain.place(Moves.main(), to) + " (" + rule(kind) + ").");
     c = c.append(p.save());
     // nothing to choose: one target and no Tactical Coordination to add
-    if (tg.size() == 1 && coordination(side, Terrain.zone(Moves.main(), to)).isEmpty()) c = c.append(fire(log));
+    if (tg.size() == 1 && coordination(side, Terrain.zone(Moves.main(), to)).isEmpty()
+        && Logi.modeChoices(kind, fire, p.modes, dist, side).isEmpty()) c = c.append(fire(log));
     return c;
+  }
+
+  /** A firing unit's SSM type or intensive/maximum attack changed (20.2, 20.3): "index:mode". */
+  static Command mode(String arg, List<String> log) {
+    final Pending p = Pending.get();
+    final int i = Integer.parseInt(arg.substring(0, arg.indexOf(':')));
+    final String m = arg.substring(arg.indexOf(':') + 1);
+    if (i < 0 || i >= p.modes.size()) return new NullCommand();
+    p.modes.set(i, m);
+    final GamePiece u = Detect.byId(p.firing.get(i));
+    log.add(p.side + ": " + (u == null ? "a unit" : Moves.name(u)) + " will make " + (Logi.how(m) == 'i' ? "an intensive" : Logi.how(m) == 'm' ? "a maximum" : "a normal")
+            + " attack" + (u == null || Logi.type(m) == 1 || Logi.type(m) == 0 ? "" : " with " + Logi.typeName(u, Logi.type(m))) + ", value "
+            + (u == null ? 0 : Logi.modeValue(p.kind, u, m, p.distance())) + " (20.2, 20.3).");
+    final int total = p.total(), n = p.points.size();
+    for (int k = 0; k < n; k++) p.points.set(k, total / n + (k < total % n ? 1 : 0));
+    return p.save();
   }
 
   static String rule(String kind) {
@@ -661,6 +713,7 @@ final class Attack {
     final Map main = Moves.main();
     Command c = new NullCommand();
     if (p.def == null) {
+      c = c.append(Logi.expend(p.kind, fire, p.modesOf(fire), log));   // the roster boxes the attack uses (20.2 to 20.4)
       if (p.tc > 0) {
         final List<GamePiece> tcs = coordination(p.side, Terrain.zone(main, to)).subList(0, p.tc);
         log.add(p.side + " adds Tactical Coordination +" + p.tc + " (" + Moves.names(tcs) + "; 7.4).");
@@ -730,11 +783,12 @@ final class Attack {
     final String enemy = Play.other(p.side);
     final List<GamePiece> all = ships(to, enemy);
     final List<String> parts = new ArrayList<>();
+    final List<GamePiece> aaa = new ArrayList<>();   // the ships whose Area Anti-Air is used: an AAA box each (20.2)
     int value = 0;
     if (TORPEDO.equals(p.kind)) {
       final List<GamePiece> asw = new ArrayList<>(all);
       asw.addAll(subsIn(to, enemy));
-      asw.removeIf(u -> asw(u) <= 0);
+      asw.removeIf(u -> asw(u) <= 0 || !Logi.aswDefends(u));   // no ASW boxes left: no ASW in defence (20.2, 20.3)
       asw.sort((a, b) -> asw(b) - asw(a));
       while (asw.size() > 5) asw.remove(asw.size() - 1);
       for (GamePiece u : asw) value += asw(u);
@@ -742,7 +796,7 @@ final class Attack {
     }
     else {
       int area = 0, close = 0, under = 0, passed = 0;
-      if (!"fiord".equals(Terrain.kind(to))) for (GamePiece u : all) area += pos(areaAA(u));
+      if (!"fiord".equals(Terrain.kind(to))) for (GamePiece u : all) if (Logi.areaAA(u) && areaAA(u) > 0) { area += areaAA(u); aaa.add(u); }
       final Set<GamePiece> counted = new LinkedHashSet<>(tg);
       for (GamePiece t : tg) close += pos(closeAA(t));
       for (GamePiece t : tg) {
@@ -751,7 +805,9 @@ final class Attack {
       }
       if (SSM.equals(p.kind) && !fire.isEmpty() && Terrain.distance(loc(fire.get(0)), to) > 1) {
         final List<Integer> path = line(loc(fire.get(0)), to);
-        for (int i = 1; i < path.size() - 1; i++) for (GamePiece u : ships(path.get(i), enemy)) passed += pos(areaAA(u));
+        for (int i = 1; i < path.size() - 1; i++) {
+          for (GamePiece u : ships(path.get(i), enemy)) if (Logi.areaAA(u) && areaAA(u) > 0) { passed += areaAA(u); aaa.add(u); }
+        }
       }
       if (BOMBING.equals(p.kind)) {
         // D: the ships in the hexes the air units flew through on their way (10.5 step 5D), each hex once
@@ -759,7 +815,7 @@ final class Attack {
         final List<Integer> path = Flight.State.get().path;
         for (int i = 1; i < path.size(); i++) {
           final int h = path.get(i);
-          if (h != to && seen.add(h)) for (GamePiece u : ships(h, enemy)) passed += pos(areaAA(u));
+          if (h != to && seen.add(h)) for (GamePiece u : ships(h, enemy)) if (Logi.areaAA(u) && areaAA(u) > 0) { passed += areaAA(u); aaa.add(u); }
         }
       }
       int cap = 0;
@@ -778,6 +834,7 @@ final class Attack {
       log.add(enemy + " has no " + (TORPEDO.equals(p.kind) ? "ASW" : "Anti-Air") + " value there: no Defense roll, Defense modifier 0.");
       return 0;
     }
+    for (GamePiece u : aaa) Play.hooks = Play.hooks.append(Logi.use(u, "aaa", 1, "20.2", log));
     final int roll = roll();
     int mod = 0;
     final List<String> why = new ArrayList<>();
@@ -820,8 +877,9 @@ final class Attack {
       if (p.def != 0) why.add("-" + p.def + " Defense modifier");
       if ((SSM.equals(p.kind) || TORPEDO.equals(p.kind)) && "fiord".equals(Terrain.kind(to))) { r -= 3; why.add("-3 fiord hex"); }
       if (SSM.equals(p.kind) && !adjacent) { r -= 2; why.add("-2 no " + p.side + " surface unit next to the target"); }
-      final int res = crt(r, pts), def = defenseValue(t);
-      final String head = Moves.name(t) + " (Defense " + def + ") attacked with " + pts + " points: die " + roll
+      final List<String> dw = new ArrayList<>();
+      final int res = crt(r, pts), def = Logi.defense(t, defenseValue(t), dw);   // out of fuel, replenishing (20.5, 20.6)
+      final String head = Moves.name(t) + " (Defense " + def + (dw.isEmpty() ? "" : ": " + String.join(", ", dw)) + ") attacked with " + pts + " points: die " + roll
                           + (why.isEmpty() ? "" : " " + String.join(", ", why) + " = " + r) + ", column " + COLUMN_NAMES[column(pts)]
                           + ": result " + res;
       if (res >= def || 2 * res >= def && (Moves.reversed(t) || Combat.life(t) == 1)) {
