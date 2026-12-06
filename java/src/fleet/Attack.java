@@ -273,6 +273,7 @@ final class Attack {
   /** Why this attack is not open with these units selected, or null if it is (the one legality test). */
   static String why(String kind, List<GamePiece> sel) {
     if (!Moves.acting()) return "attacks are made by activated units in the Action Phase (10.1)";
+    if (Cap.holds() != null) return Cap.holds();
     final Play.State ps = Play.state();
     final String side = ps.active, enemy = Play.other(side);
     final List<GamePiece> act = activating(sel, side), force = attackers(sel, side), tg = targets(sel, enemy);
@@ -290,6 +291,9 @@ final class Attack {
       for (String id : ids) if (st.done.contains(id)) return "it has already been activated in this Action Segment (4.2)";
       for (String id : ids) if (st.current.contains(id)) return "units activated together attack together";
       if (Flight.stillOut() != null) return Flight.stillOut();
+    }
+    if (air(force.get(0)) && Flight.State.get().of(ids) && Flight.State.get().rtb) {
+      return "returning to base after the CAP combat, they make no attack (8.4)";
     }
     for (GamePiece p : force) {
       if (air(p) && !Terrain.onMap(hex(p))) return "a carrier's air units attack once they have taken off: drag them onto the map first (5.4)";
@@ -758,7 +762,13 @@ final class Attack {
           if (h != to && seen.add(h)) for (GamePiece u : ships(h, enemy)) passed += pos(areaAA(u));
         }
       }
-      value = area + close + under + passed;
+      int cap = 0;
+      if (SSM.equals(p.kind)) {
+        final List<String> cp = new ArrayList<>();
+        cap = Cap.ssmDefense(enemy, to, cp);   // 8.3, 10.4 step 5
+      }
+      value = area + close + under + passed + cap;
+      if (cap > 0) parts.add("the CAP mission over them " + cap);
       parts.add("Area Anti-Air " + area + ("fiord".equals(Terrain.kind(to)) ? " (none in a fiord hex)" : ""));
       parts.add("the targets' Close Anti-Air " + close);
       if (under > 0) parts.add("Close Anti-Air of the units beneath them " + under);
@@ -816,7 +826,9 @@ final class Attack {
                           + ": result " + res;
       if (res >= def || 2 * res >= def && (Moves.reversed(t) || Combat.life(t) == 1)) {
         log.add(head + ": " + (air(t) ? "destroyed" : "sunk") + " (11.1).");
+        final String disp = "CV".equals(Moves.type(t)) ? Flight.display(t) : null;
         c = c.append(destroy(t));
+        if (disp != null) c = c.append(Flight.carrierLost(disp, log));
       }
       else if (2 * res >= def) {
         log.add(head + ": damaged (11.1).");

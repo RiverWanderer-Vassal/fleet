@@ -257,6 +257,7 @@ public final class Play {
     final List<Choice> detect = Detect.choices();   // detection by clicking units (9.2, 9.5)
     if (Detect.pending() != null && "E".equals(p.id)) return detect;
     if (Combat.pending() && "E".equals(p.id)) return Combat.choices();   // losses to take first (10.7)
+    if (Cap.pending()) return Cap.choices();   // CAP interrupting a flight, or its losses (8.2, 10.7)
     if (Attack.pending()) return Attack.choices();   // an attack under way: share its points, fire (10.0)
     if (!"K".equals(p.id)) {
       out.addAll(Combat.choices());   // Air-to-Air Combat and Bounces (7.2, 10.7)
@@ -313,7 +314,7 @@ public final class Play {
   /** The states before each step since the last die roll (Back: rule-neutral, and never across a roll). */
   static final java.util.Deque<Object[]> back = new java.util.ArrayDeque<>();
   /** The properties a step may change besides the pieces, restored by Back. */
-  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air", "Attack", "Attacks", "AswHit", "Flight", "NorStrike"};
+  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air", "Attack", "Attacks", "AswHit", "Flight", "NorStrike", "Cap", "CapWait", "CapLoss"};
   /** The pieces changed by the rules during a step (tracks, Detection markers), done as they are made. */
   static Command hooks = new NullCommand();
 
@@ -352,6 +353,10 @@ public final class Play {
     case "a2a": case "bounce": case "airLoss":
       auto = Combat.run(c.action, c.arg, log);
       rolled = !"airLoss".equals(c.action);   // no Back across a combat roll
+      break;
+    case "capAtk": case "capPass": case "capLoss":
+      auto = Cap.run(c.action, c.arg, log);
+      rolled = "capAtk".equals(c.action);
       break;
     case "role":
       auto = Flight.setRole(c.arg, log);
@@ -499,7 +504,9 @@ public final class Play {
     if ("L".equals(p.id)) hooks = hooks.append(Detect.localRemoval(log));
     if ("Q".equals(p.id)) hooks = hooks.append(Detect.strategicRemoval(log));
     if (!"Q".equals(p.id)) hooks = hooks.append(set("Sosus", ""));
-    if ("E".equals(p.id)) hooks = hooks.append(set("Air", ""));   // a new Strategic Air Phase: no combat fought yet
+    if ("E".equals(p.id)) hooks = hooks.append(set("Air", ""));
+    if ("M".equals(p.id)) hooks = hooks.append(Cap.landAll(log));   // the CAP Landing Phase (8.4)
+    if ("P".equals(p.id)) hooks = hooks.append(Flight.strategicOrphans(log));   // a sunk carrier's units (5.4)   // a new Strategic Air Phase: no combat fought yet
     return false;
   }
 

@@ -97,6 +97,45 @@ final class Flight {
     return cv == null ? -1 : Attack.loc(cv);
   }
 
+  /**
+   * A carrier sunk (5.4): the air units on its display are removed now; those on CAP or strategic missions fly on and
+   * are removed when they come to land (CAP Landing, Strategic Mission Termination).
+   */
+  static Command carrierLost(String display, List<String> log) {
+    final Map main = Moves.main();
+    Command c = new VASSAL.command.NullCommand();
+    final List<GamePiece> gone = new ArrayList<>();
+    for (GamePiece p : Moves.leaves(main)) {
+      if (!Play.AIR.equals(Moves.what(p))) continue;
+      final int h = Terrain.hexAt(p.getPosition());
+      if (!Terrain.onMap(h) && display.equals(Terrain.zone(main, h))) gone.add(p);
+    }
+    for (GamePiece p : gone) {
+      final Command r = new VASSAL.command.RemovePiece(p);
+      r.execute();
+      c = c.append(r);
+    }
+    if (!gone.isEmpty()) log.add(Moves.names(gone) + " on the " + display + " " + (gone.size() == 1 ? "is" : "are") + " lost with the carrier (5.4).");
+    return c;
+  }
+
+  /** The Strategic Mission Termination Phase: units of a sunk carrier on strategic missions are lost (5.4). */
+  static Command strategicOrphans(List<String> log) {
+    Command c = new VASSAL.command.NullCommand();
+    final java.util.Map<String, String[]> o = Strat.origins();
+    for (Map m : Strat.displays()) {
+      for (GamePiece p : new ArrayList<>(Strat.onDisplay(m).keySet())) {
+        final String[] f = o.get(p.getId());
+        if (f == null || f.length < 2 || !f[1].endsWith("Carrier Display") || carrier(f[1]) != null) continue;
+        log.add(Moves.name(p) + "'s carrier was sunk: it is lost (5.4).");
+        final Command r = new VASSAL.command.RemovePiece(p);
+        r.execute();
+        c = c.append(r);
+      }
+    }
+    return c;
+  }
+
   // ------------------------------------------------------------------ where the units are
 
   static boolean carrierBased(String origin) { return origin != null && origin.startsWith("C"); }

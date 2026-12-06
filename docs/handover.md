@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-06:
-- **Version:** v0.8.2 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.8.3 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -205,7 +205,27 @@ Status on 2026-12-06:
 - Found while reading for CAP: air units cannot yet leave their airfield to attack (moves must end on a friendly
   airfield), INT/ATK roles (10.2: INT role has Bombing/SSM 0, ATK role AA 1) are not chosen, and Fiord hexes stop
   carrier air activation (chart card). These come with the flights work before CAP.
-- Next (v0.8.3 on): CAP (8.0) with the Carrier CAP chart, and its AA bonus in SSM/Bombing defence (F14 +2, other
+- 2026-12-06 (v0.8.3): flights, carrier strikes, CAP, core reports (coordinator: "CAP and carrier attacks as
+  planned"; core thread: adopt vmcore reports, core a7eb976). `fleet.Flight`: global `Flight` = segKey|id=origin;..|
+  role|path|CAP ids that attacked|r (origin "A"+airfield hex or "C"+carrier display). `Moves.after`: air may stop
+  anywhere if `Flight.toHome(to) <= left - d`; from a carrier display onto the map = take-off from `carrierHex`
+  (refused in a fiord, chart card); map -> own carrier display = `Moves.land`; `Flight.stillOut` holds a new
+  activation, Done and attacks. Roles (10.2): card buttons `role` ATK/INT for the selected stack before it flies
+  (makes it the current activation); INT role zeroes Bombing/SSM; ATK role AA 1 in CAP combat. Norwegian airfields =
+  NATO airfields in `Terrain.data().norway` (Andoya, Banak, Bardufoss, Bodo, Orland); `NorStrike` counts per Action
+  Phase. Our reading: an air stack's route is the straight line of each drag (10.5 D and CAP range). `fleet.Cap`:
+  `Cap` = id=side:n:source; markers placed by `Cap.sync` (carrier missions follow the carrier; flipped for carrier +
+  AEW without an airfield); moves into/out of CAP boxes in phase G via `Moves.after`; `CapWait` while the CAP player
+  chooses (moves and attacks held; drags through range refused: one hex at a time); `CapLoss` queue of losses to
+  share. CAP chart multipliers in `Cap.chart` (SKNG/HELIX at 4 hexes 1/2), combined value rounded up, minimum 1.
+  "r" on the stack: back to origin if used <= half MA, else `Flight.rtb` (flies only towards home, no attack). Not
+  done: breaking up a combined mission when its carriers separate (8.1); Soviet-first order of CAP placing is not
+  enforced. Phase M lands all (`Cap.landAll`); phase P removes strategic units of sunk carriers. Reports:
+  `fleet.GameReports` (module id Fleet), logs folder "Fleet Series", prefix FLT, prefs tab "2nd Fleet". Tests:
+  `attacks` (carrier take-off/landing, roles, bombing from Orland and back) and `cap` (the rule book's 19 x 1/4 = 5).
+- Next: breaking up combined CAP missions; submarine detection with ASW 6+ on entering a zone (9.2, now that ASW
+  values are read); the Intermediate/Advanced rules (bases attacked, 14.0).
+- Earlier plan (v0.8.3 on): CAP (8.0) with the Carrier CAP chart, and its AA bonus in SSM/Bombing defence (F14 +2, other
   INT +1); bombers' pass-through AA (10.5 D); carrier aircraft attacks; Norwegian airfield restriction; a carrier's
   loss destroying its aircraft; submarine detection on entering a zone with ASW 6+ (9.2) now that ASW values are read.
 - Earlier plan (v0.8.1 on): the Action Phase attacks (SSM 10.4, torpedo 10.3, bombing 10.5, ASW 10.6), the CRT and its

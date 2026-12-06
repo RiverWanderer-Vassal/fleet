@@ -293,6 +293,9 @@ if custom:
                             ('Attacks', '', 'The attacks made by the current activation (fleet.Attack, 4.3)'),
                             ('AswHit', '', 'Submarines attacked by ASW Combat in this segment (fleet.Attack, 10.6)'),
                             ('Flight', '', 'The flying air units of the current activation (fleet.Flight, 5.4, 10.2)'),
+                            ('Cap', '', 'Air units on CAP: box and where they flew from (fleet.Cap, 8.1)'),
+                            ('CapWait', '', 'CAP missions deciding whether to attack a flight (fleet.Cap, 8.2)'),
+                            ('CapLoss', '', 'Steps of damage from CAP combat to share out (fleet.Cap, 10.7)'),
                             ('NorStrike', '', 'Non-Norwegian air attacks from Norwegian airfields this Action Phase (10.2)'),
                             ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
@@ -485,7 +488,7 @@ for f in ('LICENSE.txt', 'CREDITS.txt', 'CHANGELOG.txt'):
     if os.path.exists(p):
         shutil.copy(p, os.path.join(WORK, f))
 if custom:
-    shutil.copytree(os.path.join(OUT, 'modcode', PKG), os.path.join(WORK, PKG))
+    V.custom_code(OUT, WORK, PKG)   # the game's package and core's vmcore
 
 vmod_name = f"{NAME.replace(' ', '')}_v{VERSION}.vmod"
 dist = os.path.join(ROOT, 'dist', vmod_name)

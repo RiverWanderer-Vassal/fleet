@@ -215,8 +215,12 @@ public final class Moves {
     for (From f : units) {
       final int h = Terrain.hexAt(f.at);
       final String fromZone = Terrain.zone(map, h);
+      if (!Terrain.onMap(h) && Cap.box(fromZone, side(f.piece)) != null && !Terrain.zone(map, to).contains("CAP Display")) {
+        return Cap.takeBack(units, moved);                 // taken off CAP in the CAP Phase (8.1)
+      }
       if (!Terrain.onMap(h)) {
         // from a display: a carrier's aircraft take off from their carrier's hex (4.2, 5.4)
+        if (!toMap && Terrain.zone(map, to).contains(" CAP Display, ")) return Cap.assign(units, Terrain.zone(map, to), moved);
         if (acting() && Play.AIR.equals(what(f.piece)) && fromZone.endsWith("Carrier Display") && toMap) {
           final int c = Flight.carrierHex(fromZone);
           if (c < 0) return refuse("The carrier of the " + fromZone + " is not on the map");
@@ -228,6 +232,7 @@ public final class Moves {
         continue;
       }
       if (!toMap) {
+        if (Terrain.zone(map, to).contains(" CAP Display, ")) return Cap.assign(units, Terrain.zone(map, to), moved);   // 8.1
         if (acting() && Play.AIR.equals(what(f.piece)) && Terrain.zone(map, to).endsWith("Carrier Display")) {
           return land(units, Terrain.zone(map, to), moved);
         }
@@ -237,6 +242,7 @@ public final class Moves {
     }
     if (mapMoves.isEmpty()) return moved;
     if (!acting()) return refuse("Units move only when activated, in the Action Phase (4.2)");
+    if (Cap.holds() != null) return refuse(Cap.holds());
 
     final Play.State ps = Play.state();
     final int start = launch != null ? Flight.carrierHex(launch) : Terrain.hexAt(mapMoves.get(0).at);
@@ -337,6 +343,11 @@ public final class Moves {
         for (GamePiece q : unitsIn(to)) if (side.equals(side(q)) && ("INT".equals(type(q)) || "ATK".equals(type(q)))) fighters++;
         if (fighters > 4) return refuse("At most four INT and ATK units at an airfield at any time (6.0)");
       }
+      final String capWay = Cap.passes(start, to, side, fl.caps);
+      if (capWay != null) return refuse(capWay);
+      if (fl.rtb && Flight.toHome(to, fl.origin.get(go.get(0).getId()), side) >= Flight.toHome(start, fl.origin.get(go.get(0).getId()), side)) {
+        return refuse(names(go) + " returns to base after the CAP combat: it flies only towards home (8.4)");
+      }
       for (int h : Attack.line(start, to)) if (h != start) fl.path.add(h);
     }
     else {
@@ -403,6 +414,8 @@ public final class Moves {
     tail.append(Detect.sync());   // the markers of the units that moved, and of those left behind (9.2, 9.3)
     tail.append(Play.set("Moves", st.toString()));
     if (Play.AIR.equals(what)) tail.append(fl.save());
+    if (Play.AIR.equals(what)) tail.append(Cap.interrupt(go, to, fl, log));
+    if (Play.SURFACE.equals(what)) tail.append(Cap.sync(log));   // CAP markers go with their carriers (8.1)
     for (String l : log) {
       final Command chat = Play.chat("* " + l);
       chat.execute();
@@ -548,6 +561,7 @@ public final class Moves {
     if (u == null) u = new NullCommand();
     u = u.append(Play.set("Moves", (String) b[1]));
     if (b.length > 3) u = u.append(Play.set("Flight", (String) b[3]));
+    u = u.append(Play.set("CapWait", ""));
     final Command chat = Play.chat("* " + Play.who() + " takes back the last move.");
     u.execute();
     chat.execute();
