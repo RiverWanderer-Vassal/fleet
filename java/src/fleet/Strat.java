@@ -35,17 +35,17 @@ public final class Strat {
   static final String RTB = "Return to Base, ";
 
   /**
-   * The Strategic Air Mission Eligibility Chart (7.1), as the Fleet series Master Charts and Tables print it (the 2nd
-   * Fleet map's own copy is not in the project's files; it agrees with the rule book's examples: an INT unit flies
-   * Reconnaissance or Interception, an RCN unit Reconnaissance or Tactical Coordination, an INT unit never mines).
-   * Mining is an optional rule, off.
+   * The Strategic Air Mission Eligibility Chart (7.1), as the 2nd Fleet player chart card prints it: INT units fly
+   * Reconnaissance (note 1: never Strategic Detection on submarines) or Interception; ATK units Reconnaissance (note 1);
+   * RCN units Reconnaissance (note 2: the Soviet T16D and T95D never detect NATO submarines), Tactical Coordination or
+   * Mining; AEW units Reconnaissance; EW units no strategic missions at all. Mining is an optional rule, off.
    */
   static final java.util.Map<String, List<String>> ELIGIBLE = new HashMap<>();
   static {
     ELIGIBLE.put("INT", Arrays.asList(RECON, INT));
     ELIGIBLE.put("ATK", Arrays.asList(RECON));
     ELIGIBLE.put("RCN", Arrays.asList(RECON, TAC, MINE));
-    ELIGIBLE.put("EW", Arrays.asList(INT));
+    ELIGIBLE.put("EW", new ArrayList<>());
     ELIGIBLE.put("AEW", Arrays.asList(RECON));
   }
 
@@ -236,8 +236,10 @@ public final class Strat {
           if (!ELIGIBLE.getOrDefault(type, new ArrayList<>()).contains(b[1])) {
             final List<String> can = new ArrayList<>(ELIGIBLE.getOrDefault(type, new ArrayList<>()));
             can.remove(MINE);
-            return Moves.refuse("An " + type + " unit never flies " + b[1] + " missions (7.1, Strategic Air Mission"
-                                + " Eligibility Chart): " + (can.isEmpty() ? "none" : String.join(" or ", can)));
+            return Moves.refuse(can.isEmpty()
+                                ? "An " + type + " unit flies no strategic missions (7.1, Strategic Air Mission Eligibility Chart)"
+                                : "An " + type + " unit never flies " + b[1] + " missions (7.1, Strategic Air Mission"
+                                  + " Eligibility Chart): " + String.join(" or ", can));
           }
           final String[] home = isDisplay(f.map) ? o.get(u.getId()) : base(f);
           if (home == null) {
@@ -355,7 +357,10 @@ public final class Strat {
   }
 
   /** One air unit on a Reconnaissance mission that detected (or tried to) goes to its Return to Base box (9.2, 7.5). */
-  static Command home(GamePiece a, List<String> log) {
+  static Command home(GamePiece a, List<String> log) { return home(a, log, "9.2, 7.5"); }
+
+  /** An air unit on the displays to its Return to Base box (7.5), the rules cited in the log. */
+  static Command home(GamePiece a, List<String> log, String rules) {
     final Map m = a.getMap();
     if (!isDisplay(m)) return new NullCommand();
     final String[] b = box(m, a.getPosition());
@@ -364,7 +369,7 @@ public final class Strat {
     final String rtb = rtbBox(from == null ? 0 : distance(from[0], b[0]));
     final Point at = centre(displaySide(m), b[0], rtb);
     if (at == null) return new NullCommand();
-    log.add(Moves.name(a) + " goes to the \"" + rtb + "\" box of the " + b[0] + " (9.2, 7.5).");
+    log.add(Moves.name(a) + " goes to the \"" + rtb + "\" box of the " + b[0] + " (" + rules + ").");
     return m.placeOrMerge(a, at);
   }
 
@@ -430,8 +435,8 @@ public final class Strat {
         soviet += count(ms, z, "Soviet", INT) + count(ms, z, "Soviet", null);
       }
       return "Allocation Segment (7.1): each player may give air units strategic missions (in secret if you wish)."
-             + "\n1. Choose the mission. Interception: INT, EW. Reconnaissance: INT, ATK, RCN, AEW. Tactical"
-             + " Coordination: RCN."
+             + "\n1. Choose the mission. Interception: INT. Reconnaissance: INT, ATK, RCN, AEW. Tactical"
+             + " Coordination: RCN. EW units fly no strategic missions."
              + "\n2. Choose the zone, within range of the zone of the unit's airfield or carrier. Movement Allowance 25"
              + " or less: its own zone; 26 to 50: 1 zone; 51 to 70: 2; 71 or more: 3."
              + "\n3. Drag it from its airfield or carrier to the mission box on your Strategic Air Display (toolbar:"
@@ -440,21 +445,25 @@ public final class Strat {
              + "\nCheckpoint: on missions now, NATO " + units(nato) + ", Soviet " + units(soviet) + ". Then click Next segment.";
     }
     case 1:
+      if (Combat.hint() != null) return "Interception Segment (7.2), Air-to-Air Combat (10.7).\n" + Combat.hint();
       for (String z : ms.keySet()) {
         final int n = count(ms, z, "NATO", INT), v = count(ms, z, "Soviet", INT);
         if (n > 0 && v > 0) lines.add("the " + z + " (NATO " + n + ", Soviet " + v + ")");
       }
       return "Interception Segment (7.2)." + (lines.isEmpty()
              ? "\nCheckpoint: no Air-to-Air Combat, as no zone has interceptors of both sides. Click Next segment."
-             : "\nCheckpoint: Air-to-Air Combat (10.7) in " + String.join("; ", lines) + ". One combat in each zone,"
-               + " with all of each side's interceptors there."
-               + "\nMove a unit with an \"r\" result to its Return to Base box (the module checks which), and delete"
-               + " a destroyed one. Then click Next segment.");
+             : "\nAir-to-Air Combat (10.7) must take place in " + String.join("; ", lines) + ": one combat in each zone,"
+               + " with all of each side's interceptors there. Click its button on this card: the module rolls who attacks"
+               + " (even NATO, odd Soviet), adds up each side's Anti-Air values, finds the Interception column and rolls"
+               + " the result. A side with steps of damage shares them out by clicking its units' Damage buttons; units"
+               + " with an \"r\" go to their Return to Base boxes."
+               + "\nCheckpoint: " + (Combat.holds() == null ? "all fought. Click Next segment." : Combat.holds() + "."));
     case 2:
+      if (Combat.hint() != null) return "Bounce Segment (7.2, 10.7).\n" + Combat.hint();
       for (String z : ms.keySet()) {
         for (String side : new String[] {"NATO", "Soviet"}) {
           final int i = count(ms, z, side, INT), t = count(ms, z, Play.other(side), null);
-          if (i > 0 && t > 0) {
+          if (i > 0 && t > 0 && !Combat.State.get().bounced.contains(side + "@" + z)) {
             lines.add(side + "'s interceptors in the " + z + " may bounce the " + Play.other(side) + " "
                       + units(t) + " on other missions there");
           }
@@ -462,8 +471,8 @@ public final class Strat {
       }
       return "Bounce Segment (7.2)." + (lines.isEmpty()
              ? "\nCheckpoint: no bounces, as no zone has interceptors and enemy units on other missions."
-             : "\nCheckpoint: " + String.join("; ", lines) + ". One roll on the Bounce column of the Air-to-Air"
-               + " Combat Results Table for all of them; the interceptors suffer nothing.")
+             : "\nYou may bounce: " + String.join("; ", lines) + ". Click the bounce button on this card: one roll on the"
+               + " Bounce column of the Air-to-Air Combat Results Table for all of them; the interceptors suffer nothing.")
              + "\nNext segment puts every interceptor still on its mission in its Return to Base box (7.2).";
     case 3:
       for (String side : new String[] {"Soviet", "NATO"}) {
