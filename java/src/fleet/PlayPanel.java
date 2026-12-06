@@ -26,7 +26,7 @@ import java.util.List;
 final class PlayPanel implements Drawable {
   static final Color FACE = new Color(255, 250, 235, 230), EDGE = new Color(0x8c7a52), INK = new Color(0x2a1d0a),
                      KEY = new Color(0xb0402a);
-  static final int WIDTH = 400, PAD = 8, BTN_H = 22, GAP = 5;
+  static final int PAD = 8, BTN_H = 22, GAP = 5;
 
   private final FleetMap map;
   private final List<Rectangle> hits = new ArrayList<>();
@@ -35,6 +35,9 @@ final class PlayPanel implements Drawable {
   private int hover = -2;
 
   PlayPanel(FleetMap map) { this.map = map; }
+
+  /** The card's width: wider while the Advanced Game is set up (its lists of units). */
+  static int width() { return Deploy.active() ? 560 : 400; }
 
   private static Font font() { return new Font(Font.SANS_SERIF, Font.PLAIN, 12); }
   private static Font bold() { return new Font(Font.SANS_SERIF, Font.BOLD, 12); }
@@ -62,12 +65,13 @@ final class PlayPanel implements Drawable {
     hits.clear();
     shown.clear();
     final Rectangle v = map.getView().getVisibleRect();
-    int y = v.y + PAD + 6 + (wrap(Play.where(), fm, WIDTH - 2 * PAD).size() + refusal(fm).size()) * fm.getHeight() + GAP;
+    int y = v.y + PAD + 6 + (wrap(Play.where(), fm, width() - 2 * PAD).size() + refusal(fm).size()) * fm.getHeight() + GAP;
+    y += previewHeight();
     int x = v.x + 10 + PAD;
     for (Play.Choice c : Play.choices()) {
       if (!Play.may(c.side)) continue;
       final int w = fm.stringWidth(c.label) + 16;
-      if (x + w > v.x + 10 + WIDTH - PAD && x > v.x + 10 + PAD) { x = v.x + 10 + PAD; y += BTN_H + GAP; }
+      if (x + w > v.x + 10 + width() - PAD && x > v.x + 10 + PAD) { x = v.x + 10 + PAD; y += BTN_H + GAP; }
       hits.add(new Rectangle(x, y, w, BTN_H));
       shown.add(c);
       x += w + GAP;
@@ -75,23 +79,55 @@ final class PlayPanel implements Drawable {
     backAt = null;
     if (Play.canBack()) {
       final int w = fm.stringWidth("Back") + 16;
-      if (x + w > v.x + 10 + WIDTH - PAD) { x = v.x + 10 + PAD; y += BTN_H + GAP; }
+      if (x + w > v.x + 10 + width() - PAD) { x = v.x + 10 + PAD; y += BTN_H + GAP; }
       backAt = new Rectangle(x, y, w, BTN_H);
     }
     final boolean any = !hits.isEmpty() || backAt != null;
-    card = new Rectangle(v.x + 10, v.y + 10, WIDTH, y + (any ? BTN_H : 0) + PAD - (v.y + 10));
+    card = new Rectangle(v.x + 10, v.y + 10, width(), y + (any ? BTN_H : 0) + PAD - (v.y + 10));
+  }
+
+  // ------------------------------------------------------------------ counters shown on the card (set-up, 28.3)
+
+  static final int THUMB = 40, THUMB_GAP = 4;
+  private final java.util.Map<String, GamePiece> thumbs = new java.util.HashMap<>();
+
+  /** The counters of the group or submarine picked in the Advanced Game's set-up (Deploy.preview), as on the map. */
+  private List<GamePiece> preview() {
+    final List<GamePiece> out = new ArrayList<>();
+    for (String[] n : Deploy.preview()) {
+      final GamePiece p = thumbs.computeIfAbsent(n[1] + "|" + n[0], k -> Tracks.clone(n[0], n[1]));
+      if (p != null) out.add(p);
+    }
+    return out;
+  }
+
+  private int perRow() { return Math.max(1, (width() - 2 * PAD) / (THUMB + THUMB_GAP)); }
+
+  private int previewHeight() {
+    final int n = preview().size();
+    return n == 0 ? 0 : ((n + perRow() - 1) / perRow()) * (THUMB + THUMB_GAP) + GAP;
+  }
+
+  private void drawPreview(Graphics2D g, int x0, int y0) {
+    final List<GamePiece> pv = preview();
+    for (int i = 0; i < pv.size(); i++) {
+      final int x = x0 + (i % perRow()) * (THUMB + THUMB_GAP), y = y0 + (i / perRow()) * (THUMB + THUMB_GAP);
+      final Rectangle b = pv.get(i).boundingBox();
+      final double z = THUMB / (double) Math.max(1, Math.max(b.width, b.height));
+      pv.get(i).draw(g, x + THUMB / 2, y + THUMB / 2, map.getView(), z);
+    }
   }
 
   /** The last move refused, and why (Moves), under the card's text. */
   static final String NOT_ALLOWED = "Not allowed";
 
   private static List<String> refusal(FontMetrics fm) {
-    final List<String> out = new ArrayList<>(wrap(Play.waitingFor(), fm, WIDTH - 2 * PAD));
+    final List<String> out = new ArrayList<>(wrap(Play.waitingFor(), fm, width() - 2 * PAD));
     if (!Moves.lastRefusal.isEmpty()) {
       // Mark (2026-12-05): "Not allowed" in bold red, then what was refused and why, as a short list
       out.add(NOT_ALLOWED);
-      if (!Moves.attempt.isEmpty()) out.addAll(wrap("\u2022 " + Moves.attempt + ".", fm, WIDTH - 2 * PAD));
-      out.addAll(wrap("\u2022 Why: " + Moves.lastRefusal, fm, WIDTH - 2 * PAD));
+      if (!Moves.attempt.isEmpty()) out.addAll(wrap("\u2022 " + Moves.attempt + ".", fm, width() - 2 * PAD));
+      out.addAll(wrap("\u2022 Why: " + Moves.lastRefusal, fm, width() - 2 * PAD));
     }
     return out;
   }
@@ -116,7 +152,7 @@ final class PlayPanel implements Drawable {
       g.setColor(EDGE); g.setStroke(new BasicStroke(1.5f)); g.drawRoundRect(card.x, card.y, card.width, card.height, 10, 10);
       g.setColor(INK);
       int y = card.y + PAD + fm.getAscent();
-      for (String line : wrap(Play.where(), fm, WIDTH - 2 * PAD)) { g.drawString(line, card.x + PAD, y); y += fm.getHeight(); }
+      for (String line : wrap(Play.where(), fm, width() - 2 * PAD)) { g.drawString(line, card.x + PAD, y); y += fm.getHeight(); }
       g.setColor(KEY);
       for (String line : refusal(fm)) {
         g.setFont(line == NOT_ALLOWED ? bold() : font());
@@ -124,6 +160,7 @@ final class PlayPanel implements Drawable {
         y += fm.getHeight();
       }
       g.setFont(font());
+      drawPreview(g, card.x + PAD, y - fm.getAscent() + 4);
       for (int i = 0; i < hits.size(); i++) button(g, fm, hits.get(i), shown.get(i).label, hover == i);
       if (backAt != null) button(g, fm, backAt, "Back", hover == -1);
     }

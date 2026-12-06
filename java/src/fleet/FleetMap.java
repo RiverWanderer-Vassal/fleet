@@ -78,13 +78,14 @@ public class FleetMap extends Map {
   private final VASSAL.build.module.map.Drawable reachLayer = new VASSAL.build.module.map.Drawable() {
     @Override public boolean drawAboveCounters() { return false; }
     @Override public void draw(Graphics g0, Map m) {
-      if (reach.isEmpty()) return;
+      final java.util.Map<Integer, Integer> lit = reach.isEmpty() ? Deploy.lit() : reach;   // or the set-up's hexes (28.3)
+      if (lit.isEmpty()) return;
       final Graphics2D g = (Graphics2D) g0.create();
       try {
         final double os = g.getDeviceConfiguration().getDefaultTransform().getScaleX();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setStroke(new BasicStroke((float) Math.max(1, 1.5 * getZoom() * os)));
-        for (java.util.Map.Entry<Integer, Integer> e : reach.entrySet()) {
+        for (java.util.Map.Entry<Integer, Integer> e : lit.entrySet()) {
           final Point c = Terrain.centre(e.getKey());
           final Path2D.Double hex = new Path2D.Double();
           final double s = Terrain.DX * 2 / 3.0 - 3, h = Terrain.DY / 2.0 - 3;
@@ -152,6 +153,17 @@ public class FleetMap extends Map {
     hexLabel.moved(null);
     if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && (buttons.press(e.getPoint()) || play.press(e.getPoint()))) {
       e.consume(); buttonPress = true; return;
+    }
+    // the Advanced Game's set-up: with a group or submarine picked on the card, a click on a hex sets it up there (28.3)
+    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1 && Deploy.selected != null && Deploy.active()) {
+      final int h = Terrain.hexAt(componentToMap(e.getPoint()));
+      if (Terrain.onMap(h)) {
+        Deploy.act("dpPlace", Deploy.selected + ":" + h);
+        e.consume();
+        buttonPress = true;
+        repaint();
+        return;
+      }
     }
     // a click on an enemy unit with one's own units selected in the Action Phase: it becomes their target, and the
     // attacks open (or why none is) are shown by it (10.0)

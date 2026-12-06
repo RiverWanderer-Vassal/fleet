@@ -342,6 +342,7 @@ if custom:
                             ('Repl', '', 'This Replenishment Phase: the units replenishing and the points used (fleet.Logi, 20.6)'),
                             ('OOS', '', 'Units out of ammunition (1), fuel (2) or both (3), for their markers (20.7)'),
                             ('Upside', '', 'Units replenishing, turned upside down until the end of the Action Phase (20.6)'),
+                            ('Deploy', '', 'The Advanced Game set-up under way (28.3; fleet.Deploy)'),
                             ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',
@@ -463,6 +464,12 @@ for sc in SETUPS:
         lines += ['\t'.join(['U', u['name'], str(u['x']), str(u['y'])]) for u in g['units']]
 with open(os.path.join(WORK, 'scenarios.txt'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines) + '\n')
+
+# the Advanced Game's deployment (28.3) from the Deployment/Reinforcement Cards (src/deployment.py), for fleet.Deploy
+sys.path.insert(0, os.path.join(ROOT, 'src'))
+import deployment as DEPLOY
+with open(os.path.join(WORK, 'deploy.txt'), 'w', encoding='utf-8') as f:
+    f.write('\n'.join(DEPLOY.lines(L)) + '\n')
 
 # the Logistics Rosters (fleet.Logi, 20.1): one line per unit, its boxes by kind. Lines: L name nat kind type
 # key=value;... (fuel -1 = unlimited; ssm2 = boxes/range/attack/port; air = name/boxes/range/attack,...)

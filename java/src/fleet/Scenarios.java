@@ -59,6 +59,8 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
   private boolean done;
   private JRadioButton[] buttons;
   private javax.swing.JCheckBox logistics;
+  private JRadioButton advanced;
+  private javax.swing.JComboBox<String> level, length, year;
 
   @Override public String[] getAttributeNames() { return new String[0]; }
   @Override public String[] getAttributeDescriptions() { return new String[0]; }
@@ -131,6 +133,22 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
     buttons[0] = new JRadioButton("<html>No scenario: I set up the counters myself</html>", true);
     for (int i = 0; i < ALL.size(); i++) buttons[i + 1] = new JRadioButton("<html>" + ALL.get(i).label() + "</html>");
     for (JRadioButton b : buttons) { bg.add(b); p.add(b); }
+    // the Advanced Game (28.0): its Preparedness Level, length and time of year, agreed before the set-up (28.3)
+    advanced = new JRadioButton("<html>Advanced Game (28.0): the Deployment Charts of both sides' cards, with a set-up "
+      + "walkthrough on the map (28.3)</html>");
+    bg.add(advanced);
+    p.add(advanced);
+    final JPanel adv = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 6, 2));
+    adv.setAlignmentX(Component.LEFT_ALIGNMENT);
+    level = new javax.swing.JComboBox<>(new String[] {"Preparedness Level Low", "Preparedness Level Moderate", "Preparedness Level High"});
+    length = new javax.swing.JComboBox<>(new String[] {"Long game", "Short game"});
+    year = new javax.swing.JComboBox<>(new String[] {"Time of Year 1 (Jan-Feb)", "Time of Year 2 (Mar-Apr, Nov-Dec)",
+                                                     "Time of Year 3 (May-Jun, Sep-Oct)", "Time of Year 4 (Jul-Aug)"});
+    adv.add(javax.swing.Box.createHorizontalStrut(18));
+    adv.add(level);
+    adv.add(length);
+    adv.add(year);
+    p.add(adv);
     p.add(javax.swing.Box.createVerticalStrut(10));
     logistics = new javax.swing.JCheckBox("<html>Optional rule: Logistics (20.0). The module keeps the Logistics Rosters (ammunition"
       + " and fuel) and adds the Replenishment and Fuel Phases. The rule book meant it for the Advanced Game.</html>");
@@ -144,8 +162,19 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
     int pick = 0;
     if (buttons != null) for (int i = 0; i < buttons.length; i++) if (buttons[i].isSelected()) pick = i;
     final boolean lg = logistics != null && logistics.isSelected();
+    final boolean adv = advanced != null && advanced.isSelected();
+    final String lv = adv ? Deploy.LEVELS[level.getSelectedIndex()] : "";
+    final boolean shortGame = adv && length.getSelectedIndex() == 1;
+    final int toy = adv ? year.getSelectedIndex() + 1 : 0;
     buttons = null;
     logistics = null;
+    advanced = null;
+    if (adv) {
+      Play.reset("Advanced", 36);   // the Advanced Game: until the Armistice or the end of Game Turn 36 (28.1)
+      Logi.enable(lg);
+      Deploy.start(lv, lg, toy, shortGame);
+      return;
+    }
     if (pick > 0) setUp(ALL.get(pick - 1).n);
     else Play.reset("Advanced", 0);   // no scenario: the full Sequence of Play (rule 3.0, Advanced Game)
     Logi.enable(lg);
