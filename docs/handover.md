@@ -248,6 +248,13 @@ Status on 2026-12-06:
   squall/storm zones), the optional slash fuel record (20.5), nuclear weapons (21.0). Test: `logistics`.
   Roster gaps (spreadsheet has no boxes, so the value can never be used; asked Mark to check his printed roster):
   CG JDARC ASW 5; SN DNEPR, DESNA, DON SSM. Replenishment units, AA and CR, have no roster (untracked).
+- 2026-12-06 (v0.9.1): Mark: "hex numbers per the original maps. mouse over for 500ms not on a piece, displays the
+  number zoomed to readable level (not obscuring pieces." `fleet.HexLabel` (a Drawable on FleetMap): a 500 ms Swing
+  timer restarted on each mouse move; shows `HexLabel.printed` (CCRR, even columns one row less, as
+  layout.hex_number) for a map hex (Terrain.onMap) with no counter under the pointer and no card or button; 20 pt
+  bold in window pixels, placed above right / above left / below right / below left of the pointer, the first clear
+  of counters. Map only, never logged. `Terrain.hexAt` now picks the nearest centre over three columns (it rounded
+  the column first, wrong near corners). Test: `hexLabel` (in views).
 - Mark's queue after v0.9.0 (2026-12-06): Advanced Game PL set-ups (28) with the French article's deployment and
   reinforcements (General Vol 25 No 1, p. 24-25: Low preparedness, transit tracks to the 6th Fleet map); the Werbaneth
   variants (General Vol 27 No 2, "Variants for the Advanced Game of 2nd FLEET"); "Dance of the Vampires" (v2.0b

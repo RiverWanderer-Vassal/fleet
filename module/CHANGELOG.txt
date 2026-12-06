@@ -1,3 +1,9 @@
+v0.9.1
+- Hex numbers as printed on the original 2nd Fleet map: rest the pointer on a hex (not on a counter) for half a
+  second and its number appears beside the pointer, in large type and clear of the counters. It goes when the
+  pointer moves. The numbers are on the map only, never in the chat log.
+- The hex under the pointer is found more exactly near a hex's corners (also used by click to move).
+
 v0.9.0
 - Optional rule: Logistics (20.0). Tick it when you choose the scenario. The module keeps the Logistics Rosters of
   every unit (from the roster pad): attacks use SSM, TORP, ASW and AAA boxes, carriers' BOMB and AIR SSM boxes, and

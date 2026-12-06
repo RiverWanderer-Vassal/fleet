@@ -123,12 +123,19 @@ public final class Terrain {
 
   // ------------------------------------------------------------------ hex geometry
 
-  /** The hex key of a map point (its nearest hex centre). */
+  /** The hex key of a map point: the hex whose centre is nearest (checked in the nearest column and both beside it,
+   * since near a column's edge the next column's hex can be the nearer one). */
   static int hexAt(Point p) {
-    final int c = Math.round((p.x - X0) / (float) DX);
-    final double y0 = c % 2 == 1 ? DY / 2.0 : 0;
-    final int r = (int) Math.round((p.y - y0) / DY);
-    return key(c, r);
+    final int c0 = Math.round((p.x - X0) / (float) DX);
+    int best = -1;
+    double d = Double.MAX_VALUE;
+    for (int c = Math.max(0, c0 - 1); c <= c0 + 1; c++) {
+      final double y0 = c % 2 == 1 ? DY / 2.0 : 0;
+      final int r = Math.max(0, (int) Math.round((p.y - y0) / DY));
+      final double dx = X0 + c * DX - p.x, dy = r * DY + y0 - p.y, e = dx * dx + dy * dy;
+      if (e < d) { d = e; best = key(c, r); }
+    }
+    return best;
   }
 
   static Point centre(int k) {
