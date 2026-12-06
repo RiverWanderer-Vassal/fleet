@@ -255,8 +255,27 @@ Status on 2026-12-06:
   bold in window pixels, placed above right / above left / below right / below left of the pointer, the first clear
   of counters. Map only, never logged. `Terrain.hexAt` now picks the nearest centre over three columns (it rounded
   the column first, wrong near corners). Test: `hexLabel` (in views).
-- Mark's queue after v0.9.0 (2026-12-06): Advanced Game PL set-ups (28) with the French article's deployment and
-  reinforcements (General Vol 25 No 1, p. 24-25: Low preparedness, transit tracks to the 6th Fleet map); the Werbaneth
+- 2026-12-06 (v0.10.0): Mark: "walkthrough variable setups - during this phase, display the eligible hexes - including
+  Task Force or Group setup - and present the pieces that need to be placed, in a structure way. Give an overview and
+  allow flexible moving between elements of the setup that may happen in parellel." The Advanced Game (28.0): the
+  genuine NATO and Soviet Deployment/Reinforcement Cards were found as scans in the "2nd Fleet II" module
+  (images/NATO_Deployment_Card.jpg, Soviet_Deployment_Card.jpg, and the Reinforcement charts; copies in the project
+  files 2nd Fleet/Images and art-private). Transcribed into `src/deployment.py` (rigid, carrier, free, parachutes,
+  reinforcement box; "~" = italics = replenishment unit, only with Logistics) plus the French article's deployment
+  (`FRENCH`, places by base name since the article numbers its own add-on map; its reinforcements, incl. a second
+  "Add to Box 11" that looks like a misprint, wait for 26.0). build.py writes deploy.txt. `fleet.Deploy`: state in
+  property `Deploy` (level|lg|length|turn|roll|id@hex,...|strategy|commandos|done); `start` from the scenario step
+  (Scenarios: "Advanced Game" radio, PL, length, time of year; Play.reset("Advanced", 36)); Play.choices/where/act
+  hand over to Deploy while active; the card (PlayPanel) is 560 wide then and shows the picked item's counters;
+  FleetMap lights `Deploy.lit()` and a click on a hex places the picked item. Free set-up restrictions (28.3) in
+  `Deploy.why`; "within n sea hexes" = BFS through non-land hexes not across walls (my reading); "sea hex" excludes
+  drift ice (Advanced Game), "coastal" includes fiord (5.x). Readings to confirm with Mark: the last item placed may
+  be moved again until the next placement (a misclick; the die roll stands); Gnvny is "DD" on the card but its
+  counter is FF GNVNY; Reinforcement markers are only named (the track is on the cards, not the map); Pechenga added
+  to Logi's port/airfield combinations. Tests: `advanced` (Low; High + Logistics + French); pictures
+  out/advanced-setup.png, out/advanced-french.png.
+- Mark's queue after v0.10.0 (2026-12-06): the Reinforcement rules (26.0) with the French reinforcements and the
+  transit tracks to the 6th Fleet map (General Vol 25 No 1, p. 33); the Werbaneth
   variants (General Vol 27 No 2, "Variants for the Advanced Game of 2nd FLEET"); "Dance of the Vampires" (v2.0b
   scenario 10; source not found in either General, Mark has a copy); 6th Fleet; "Compleat 2nd Fleet" (3rd Fleet
   rules: asked Mark when).

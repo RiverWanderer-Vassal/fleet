@@ -255,6 +255,7 @@ public final class Play {
 
   /** The choices open now (rule 3.0, 4.1). */
   public static List<Choice> choices() {
+    if (Deploy.active()) return Deploy.choices();   // the Advanced Game's set-up (28.3)
     final State s = state();
     final List<Choice> out = new ArrayList<>();
     if (over(s)) return out;
@@ -294,6 +295,7 @@ public final class Play {
 
   /** One line for the map: the Game Turn, the phase and what is to be done. */
   public static String where() {
+    if (Deploy.active()) return Deploy.where();   // the Advanced Game's set-up (28.3)
     final State s = state();
     final int n = turns();
     final String turn = "Game Turn " + Math.min(s.turn, n > 0 ? n : s.turn) + " (" + time(Math.min(s.turn, n > 0 ? n : s.turn)) + ")"
@@ -329,6 +331,7 @@ public final class Play {
 
   /** Run a choice (from the map panel, a counter's menu, or the tests). Returns false if it is not open now. */
   public static boolean act(String action, String arg) {
+    if (action.startsWith("dp")) return Deploy.act(action, arg == null ? "" : arg);   // the Advanced Game's set-up (28.3)
     for (Choice c : choices()) {
       if (c.action.equals(action) && c.arg.equals(arg == null ? "" : arg) && may(c.side)) { run(c); return true; }
     }
@@ -559,7 +562,8 @@ public final class Play {
     Moves.lastRefusal = "";
     Command cmd = set("Play", new State().toString());
     cmd = cmd.append(set("GameTurn", "1")).append(set("Phase", "")).append(set("Level", level))
-             .append(set("Turns", String.valueOf(turns))).append(set("Moves", ""));
+             .append(set("Turns", String.valueOf(turns))).append(set("Moves", ""))
+             .append(set("Deploy", ""));   // no Advanced Game set-up under way (Deploy.start sets it after this)
     cmd.execute();
     GameModule.getGameModule().sendAndLog(cmd);
     changed();

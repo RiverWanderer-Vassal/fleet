@@ -156,6 +156,7 @@ public class Check extends VassalTest {
     if (custom) attacks(gm);
     if (custom) cap(gm);
     if (custom) logistics(gm);
+    if (custom) advanced(gm);
     palette(gm);
   }
 
@@ -1088,6 +1089,156 @@ public class Check extends VassalTest {
 
   static int left(GamePiece p, String k) {
     return (Integer) call("fleet.Logi", "left", new Class<?>[] {GamePiece.class, String.class}, p, k);
+  }
+
+  /**
+   * The Advanced Game's set-up (28.3) at Preparedness Level Low, without Logistics: the rigid set-up units at their
+   * bases (no replenishment units), the free set-up turns by die roll, the lit hexes and the restrictions (zones, bases,
+   * enemy units, submarines alone), a misplaced group moved again, the strategy, and on to Game Turn 1.
+   */
+  @SuppressWarnings("unchecked")
+  static void advanced(GameModule gm) {
+    for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) for (GamePiece p : m.getPieces()) m.removePiece(p);
+    call("fleet.Logi", "enable", new Class<?>[] {boolean.class}, false);
+    final Class<?> dc;
+    try { dc = play.getClassLoader().loadClass("fleet.Deploy"); }
+    catch (ClassNotFoundException e) { throw new RuntimeException(e); }
+    final java.util.Deque<Integer> dice;
+    try {
+      final java.lang.reflect.Field f = dc.getDeclaredField("rigged");
+      f.setAccessible(true);
+      dice = (java.util.Deque<Integer>) f.get(null);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    dice.clear();
+    dice.add(3); dice.add(5); dice.add(4);   // Commando markers NATO 3, Soviet 5; the first free set-up roll even: NATO
+    call("fleet.Play", "reset", new Class<?>[] {String.class, int.class}, "Advanced", 36);
+    call("fleet.Deploy", "start", new Class<?>[] {String.class, boolean.class, int.class, boolean.class}, "Low", false, 2, false);
+    final String start = (String) staticField(dc, "lastLog");
+    // the set-up log names aircraft (INT Y36, RCN B12): counter names, not grid squares, so contains() only here
+    expect("logged: " + "Commando markers", start.contains("NATO rolls 3, Soviet rolls 5"), true);
+    expect("logged: " + "Parachute markers", start.contains("NATO 3, Soviet 9"), true);
+    expect("logged: " + "Murmansk's rigid set-up", start.contains("Soviet sets up at Murmansk: CV BAKU, CG KURSK"), true);
+    expect("logged: " + "Y36 on the Kiev's display", start.contains("on the Kiev Carrier Display: INT Y36"), true);
+    expect("logged: " + "first free set-up roll", start.contains("the die rolls 4 (even), NATO sets up one surface group or one submarine"), true);
+    expect("no replenishment units without Logistics", named("ST KLKYN", "Soviet") == null, true);
+    expect("Baku at Murmansk", named("CV BAKU", "Soviet") != null && at(named("CV BAKU", "Soviet"), 3805), true);
+    expect("the card shows the set-up", Play_where().contains("NATO still to set up"), true);
+    expect("Soviet may not pick now", act("dpSel", "SL1"), false);
+    expect("NATO picks Surface Group 1", act("dpSel", "NL1"), true);
+    expect("Surface Group 1 on the card", Play_where().contains("Surface Group 1: CA DD IROQS, WG DD MLDR, FF BGLEY, UK FF ACTVE, NE FF KRNTR. Any sea or drift ice hex except in the Barents Sea Zone"), true);
+    final java.util.Map<Integer, Integer> lit = (java.util.Map<Integer, Integer>) call("fleet.Deploy", "lit", new Class<?>[0]);
+    expect("hexes are lit", lit.size() > 100, true);
+    snapCard("out/advanced-setup.png", hex(2920));
+    expect("no Barents Sea hex lit", lit.containsKey(hexKey(3102)), false);
+    expect("not next to Tromso", lit.containsKey(hexKey(3310)), false);
+    refused("a Barents Sea hex", act("dpPlace", "NL1:" + hexKey(3102)), "Barents Sea Zone");
+    dice.add(1);   // the next roll odd: Soviet
+    expect("Surface Group 1 in the Norwegian Sea", act("dpPlace", "NL1:" + hexKey(2920)), true);
+    final String placed = (String) staticField(dc, "lastLog");
+    logged("logged by zone", placed, "NATO sets up Surface Group 1 (CA DD IROQS, WG DD MLDR, FF BGLEY, UK FF ACTVE, NE FF KRNTR)");
+    logged("the next roll", placed, "the die rolls 1 (odd), Soviet sets up");
+    expect("Iroquois there", at(named("CA DD IROQS", "NATO"), 2920), true);
+    expect("Soviet picks Surface Group 1", act("dpSel", "SL1"), true);
+    refused("next to NATO units", act("dpPlace", "SL1:" + hexKey(2921)), "next to a hex with enemy units");
+    dice.add(0);
+    expect("Soviet Surface Group 1 in the Barents Sea", act("dpPlace", "SL1:" + hexKey(3102)), true);
+    expect("the Soviet player moves it again", act("dpSel", "SL1"), true);
+    expect("moved one hex", act("dpPlace", "SL1:" + hexKey(3002)), true);
+    expect("Kiev moved", at(named("CV KIEV", "Soviet"), 3002), true);
+    logged("logged as a move", (String) staticField(dc, "lastLog"), "moves Surface Group 1");
+    // the rest, each to the first hex it may go to, the die alternating
+    int guard = 0;
+    while (guard++ < 80) {
+      final Object st = call("fleet.Deploy", "st", new Class<?>[0]);
+      final String turn = (String) field(st, "turn");
+      if (turn.isEmpty()) break;
+      final java.util.List<?> left = (java.util.List<?>) call("fleet.Deploy", "left", new Class<?>[] {st.getClass(), String.class}, st, turn);
+      final Object it = left.get(0);
+      final java.util.List<Integer> where = (java.util.List<Integer>) call("fleet.Deploy", "eligible", new Class<?>[] {it.getClass(), st.getClass()}, it, st);
+      dice.add(guard % 2);
+      if (!act("dpPlace", field(it, "id") + ":" + where.get(where.size() / 2))) { expect("set up " + field(it, "id"), refusal(), ""); break; }
+    }
+    expect("the free set-up is complete", Play_where().contains("Free set-up complete"), true);
+    expect("submarines are alone", subsAlone(), true);
+    refused("no strategy yet", act("dpEnd", ""), "chooses his original strategy");
+    expect("the Soviet strategy", act("dpStrat", "Restricted"), true);
+    expect("the Original Strategy marker", named("OSS", null) != null, true);
+    expect("on to Game Turn 1", act("dpEnd", ""), true);
+    expect("the set-up is over", Play_where().contains("ready to begin"), true);
+    // High, with Logistics and "Bringing in the French": the replenishment units and the article's deployment
+    pick(gm, true);
+    for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) for (GamePiece p : m.getPieces()) m.removePiece(p);
+    dice.clear();
+    dice.add(2); dice.add(2); dice.add(0);
+    call("fleet.Play", "reset", new Class<?>[] {String.class, int.class}, "Advanced", 36);
+    call("fleet.Logi", "enable", new Class<?>[] {boolean.class}, true);
+    call("fleet.Deploy", "start", new Class<?>[] {String.class, boolean.class, int.class, boolean.class}, "High", true, 3, true);
+    final String fr = (String) staticField(dc, "lastLog");
+    expect("logged: the French deployment", fr.contains("Bringing in the French"), true);
+    expect("logged: Cherbourg", fr.contains("NATO sets up at Cherbourg: DD VIENE, DD DGRSE, FF DCING, FF BOUAN, CG JDARC"), true);
+    expect("logged: Pechenga's replenishment units", fr.contains("ST KLKYN"), true);
+    expect("the French surface group on the card", Play_where().contains("Surface Group 3 (French)"), true);
+    expect("NATO picks the French group", act("dpSel", "NLF1"), true);
+    expect("its units and where", Play_where().contains("Surface Group 3 (French): CG CLBRT, DD JBART, DD DUQNE, DD PQUET, FF DORVS, FF INVLE. Any sea hex within six hexes of Brest"), true);
+    final java.util.Map<Integer, Integer> nearBrest = (java.util.Map<Integer, Integer>) call("fleet.Deploy", "lit", new Class<?>[0]);
+    boolean within = !nearBrest.isEmpty();
+    for (int h : nearBrest.keySet()) within &= (Integer) call("fleet.Terrain", "distance", new Class<?>[] {int.class, int.class}, h, 45044) <= 6;
+    expect("lit hexes all within six of Brest", within, true);
+    snapCard("out/advanced-french.png", hex(4544));
+    dice.add(1);
+    expect("set up near Brest", act("dpPlace", "NLF1:" + nearBrest.keySet().iterator().next()), true);
+    call("fleet.Logi", "enable", new Class<?>[] {boolean.class}, false);
+    call("fleet.Play", "reset", new Class<?>[] {String.class, int.class}, "Advanced", 0);
+    pick(gm, false);
+  }
+
+  static boolean subsAlone() {
+    for (GamePiece p : all()) {
+      if (!"Submarine".equals(p.getProperty("Group")) || p.getMap() != map) continue;
+      final int h = (Integer) call("fleet.Terrain", "hexAt", new Class<?>[] {Point.class}, p.getPosition());
+      if (call("fleet.Terrain", "base", new Class<?>[] {int.class}, h) != null) continue;   // rigid set-up in port
+      for (GamePiece q : all()) {
+        if (q == p || q.getMap() != map || q.getProperty("Group") == null || !p.getProperty("Side").equals(q.getProperty("Side"))) continue;
+        if (q.getProperty("Group").toString().equals("Air")) continue;
+        final int k = (Integer) call("fleet.Terrain", "hexAt", new Class<?>[] {Point.class}, q.getPosition());
+        if ((Integer) call("fleet.Terrain", "distance", new Class<?>[] {int.class, int.class}, h, k) <= 1
+            && (Boolean) call("fleet.Terrain", "onMap", new Class<?>[] {int.class}, k)) {
+          System.out.println("  not alone: " + p.getName() + " and " + q.getName());
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  /** The map's window round a point, with the card in its corner, to a picture (for checking by eye). */
+  static void snapCard(String file, Point centre) {
+    try {
+      map.centerAt(centre);
+      final java.awt.Rectangle v = map.getView().getVisibleRect();
+      final int w = Math.max(900, v.width), h = Math.max(1000, v.height);
+      final java.awt.Rectangle r = new java.awt.Rectangle(v.x, v.y, w, h);
+      final java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_RGB);
+      final java.awt.Graphics2D g = img.createGraphics();
+      g.translate(-r.x, -r.y);
+      for (int i = 0; i < 3; i++) { map.paintRegion(g, r, map.getView()); Thread.sleep(300); }
+      g.dispose();
+      javax.imageio.ImageIO.write(img, "png", new java.io.File(file));
+    }
+    catch (Exception e) { throw new RuntimeException(e); }
+  }
+
+  static String Play_where() { return (String) call("fleet.Play", "where", new Class<?>[0]); }
+
+  static Object staticField(Class<?> c, String name) {
+    try { final java.lang.reflect.Field f = c.getDeclaredField(name); f.setAccessible(true); return f.get(null); }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  static Object field(Object o, String name) {
+    try { final java.lang.reflect.Field f = o.getClass().getDeclaredField(name); f.setAccessible(true); return f.get(o); }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
   }
 
   /**

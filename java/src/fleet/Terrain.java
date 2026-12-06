@@ -161,6 +161,7 @@ public final class Terrain {
 
   static String kind(int k) { return data().kind.get(k); }
   static boolean onMap(int k) { return data().kind.containsKey(k); }
+  static boolean drift(int k) { return data().drift.contains(k); }
   static String[] base(int k) { return data().bases.get(k); }
   static boolean wallBetween(int a, int b) { return data().walls.contains(wall(a, b)); }
 

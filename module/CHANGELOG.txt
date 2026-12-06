@@ -1,3 +1,12 @@
+v0.10.0
+- The Advanced Game (28.0): choose it in the scenario step with its Preparedness Level, length and time of year.
+  The Deployment Charts of both cards are in the module (and "Bringing in the French"'s deployment with its map).
+- Set-up walkthrough on the card: Commando and Parachute markers and the rigid set-up units at once; then the free
+  set-up by die roll, one group or submarine at a time. Pick any of yours from the card's buttons, see its counters,
+  and click one of the lit hexes it may go to. The last one set up can be moved again. The Soviet strategy is chosen
+  on the card, then on to Game Turn 1.
+- Logistics: Pechenga also counts as a port for replenishment (the Soviet card sets up ships there).
+
 v0.9.1
 - Hex numbers as printed on the original 2nd Fleet map: rest the pointer on a hex (not on a counter) for half a
   second and its number appears beside the pointer, in large type and clear of the counters. It goes when the

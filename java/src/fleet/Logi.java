@@ -552,8 +552,12 @@ final class Logi {
     return on() && s.phase >= 0 && "I".equals(Play.PHASES.get(s.phase).id);
   }
 
-  /** Port/airfield combinations: ports for replenishment (5.5; the rule book's scenarios put ships at Murmansk and Polyarnyy). */
-  static final Set<Integer> PORT_AIRFIELDS = new LinkedHashSet<>(Arrays.asList(Terrain.key(38, 6), Terrain.key(37, 5)));
+  /**
+   * Port/airfield combinations: ports for replenishment (5.5). The rule book's scenarios put ships at Murmansk and
+   * Polyarnyy, and the Soviet Deployment Chart (28.3) sets up ships, replenishment units among them, at Pechenga.
+   */
+  static final Set<Integer> PORT_AIRFIELDS = new LinkedHashSet<>(Arrays.asList(Terrain.key(38, 6), Terrain.key(37, 5),
+                                                                                Terrain.key(36, 6)));
 
   /** A friendly port in this hex, with no Damage marker (20.6), or null. */
   static String port(int hex, String side) {
