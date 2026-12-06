@@ -257,6 +257,7 @@ public final class Play {
     final List<Choice> detect = Detect.choices();   // detection by clicking units (9.2, 9.5)
     if (Detect.pending() != null && "E".equals(p.id)) return detect;
     if (Combat.pending() && "E".equals(p.id)) return Combat.choices();   // losses to take first (10.7)
+    if (Attack.pending()) return Attack.choices();   // an attack under way: share its points, fire (10.0)
     if (!"K".equals(p.id)) {
       out.addAll(Combat.choices());   // Air-to-Air Combat and Bounces (7.2, 10.7)
       out.addAll(detect);
@@ -270,7 +271,10 @@ public final class Play {
       for (String t : left) if (have.contains(t)) out.add(new Choice("Activate " + typeWord(t) + " units", s.active, "declare", t));
       for (String t : left) out.add(new Choice("Pass (" + typeWord(t) + ")", s.active, "pass", t));
     }
-    else if (s.step == 2 || s.step == 4) out.add(new Choice("Done with " + typeWord(s.type) + " units", s.active, "done", ""));
+    else if (s.step == 2 || s.step == 4) {
+      out.addAll(Attack.choices());   // the attacks open to the selected units and targets (10.3 to 10.6)
+      out.add(new Choice("Done with " + typeWord(s.type) + " units", s.active, "done", ""));
+    }
     out.addAll(detect);
     return out;
   }
@@ -296,7 +300,8 @@ public final class Play {
     final String what = s.step == 1 || s.step == 3 ? s.active + " chooses a unit type to activate, or passes (4.1)."
                         : s.active + " activates " + typeWord(s.type) + " units: move and attack with each unit or stack "
                           + "in turn (4.2 to 4.4).";
-    return turn + ", K. Action Phase, " + seg + ": " + what;
+    final String atk = s.step == 2 || s.step == 4 ? Attack.hint() : null;
+    return turn + ", K. Action Phase, " + seg + ": " + what + (atk == null ? "" : " " + atk);
   }
 
   // ------------------------------------------------------------------ acting
@@ -307,7 +312,7 @@ public final class Play {
   /** The states before each step since the last die roll (Back: rule-neutral, and never across a roll). */
   static final java.util.Deque<Object[]> back = new java.util.ArrayDeque<>();
   /** The properties a step may change besides the pieces, restored by Back. */
-  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air"};
+  static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air", "Attack", "Attacks", "AswHit"};
   /** The pieces changed by the rules during a step (tracks, Detection markers), done as they are made. */
   static Command hooks = new NullCommand();
 
@@ -346,6 +351,11 @@ public final class Play {
     case "a2a": case "bounce": case "airLoss":
       auto = Combat.run(c.action, c.arg, log);
       rolled = !"airLoss".equals(c.action);   // no Back across a combat roll
+      break;
+    case "atk": case "atkMore": case "atkTc": case "atkOff": case "atkHit": case "atkFire":
+      auto = Attack.run(c.action, c.arg, log);
+      // a die rolled (Fire, or a declaration with nothing to choose), or damage taken: no Back across it
+      rolled = "atkFire".equals(c.action) || "atkHit".equals(c.action) || "atk".equals(c.action) && !Attack.pending();
       break;
     case "next":
       if (Combat.holds() != null) {
