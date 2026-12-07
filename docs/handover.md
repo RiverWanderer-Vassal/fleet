@@ -72,6 +72,13 @@ Status on 2026-12-06:
   itself on `GamePicker`; the grid snaps hex centres in odd and even columns; 13 places named right (each
   zone, display boxes, the margin); flip and flip back, a Marine step, removal, each logged with its place.
 
+- 2026-12-07: Discord pictures (Mark: "do me some discord pngs for the fleet series", covers "from BGG").
+  `src/discord_icon.py` makes 1024 x 1024 PNGs, keys `fleet` (the five covers) and `2ndfleet`, `3rdfleet`, `5thfleet`,
+  `6thfleet`, `7thfleet` (title and ship from each box cover), only cropped and resized. Covers: BGG's main box-front
+  image of each game (Sixth Fleet only 437 px wide there, so its PNG is upscaled). Out of git: project files
+  `2ndfleet/discord/` (covers in `covers-bgg/`), iCloud `2nd Fleet/Discord/`. Mark uploads them to the shared "Vassal"
+  Discord app. The module has no Discord status code yet (Waterloo 200's `DiscordStatus` is the model).
+
 ## Open items
 - Hidden information: Task Forces and the Strategic Air Displays are open (the v2.0b module hid pieces by side).
 - Strategic Air Display boxes (per zone: Recon, Int, Tac Co-ord, Mine, Return to Base...) as named regions.
