@@ -1,3 +1,7 @@
+v0.10.4
+- The About box and Mac Dock icon write what they did to Vassal's error log (lines starting "Vassal fix:").
+- The Dock still names a running module "java": Vassal starts each module that way, and a module can't change it.
+
 v0.10.3
 - About picture and Mac Dock icon from the 2nd Fleet box cover (the title above the ship), in place of the plain
   title card.
