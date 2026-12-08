@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-08:
-- **Version:** v0.10.3 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.10.4 (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -65,7 +65,9 @@ Status on 2026-12-08:
 - `vmod.XML.leaf` takes `text` as the element's content: for a component whose attribute is `text` (Inventory),
   use `x.open(...)` and `x.close()` (the d10 read "2d6" in v0.3.0 because of it).
 - **Vassal fix (core, to be removed)**: `Welcome.addTo` calls `vmcore.vassalfix.VassalFix.install(null)`: one About
-  where the system puts it (Mac app menu, else last in Help) and the module's own Mac Dock icon and name (v0.10.1, core aa41b4e; v0.10.2, core c546033).
+  where the system puts it (Mac app menu, else last in Help) and the module's own Mac Dock icon (v0.10.1, core aa41b4e; v0.10.2, core c546033; v0.10.4, core be5303c, which logs "Vassal fix:"
+  lines to the errorLog and drops the Dock name: it says "java" because Vassal starts the Player as jre/bin/java,
+  which a module can't change).
   About picture (and so the Dock icon): the 2nd Fleet box cover square (`art.box_about`, the Discord crop at the
   cover's own 792 px; the cover jpg in ART_DIR, publisher art, not in git), else the plain title card (v0.10.3).
   Remove the line with the core code once Vassal has Mark's PRs 15381 and 15385 (core-rules, "Vassal fixes").
