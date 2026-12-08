@@ -105,7 +105,7 @@ and marked `VASSAL FIX, TO BE REMOVED`, with the Vassal pull request it stands i
     (`~/Library/Application Support/Vassal Modules/dock/<name>/<name>`, to the same java, same arguments, plus
     `-Dvmcore.dockNamed=1`), and halts once the copy is up (`DockName`, from cc-ue-core's). Costs a few seconds at
     opening, and the Module Manager no longer knows the module is open. Skipped off a Mac, headless, on Mark's own
-    Vassal build (it names the Dock itself), when turned off in Preferences > General ("Show the module's name in the
+    Vassal build (it names the Dock itself), when turned off in Preferences > Compatibility ("Show the module's name in the
     Mac Dock"), and after a failed copy (a `failed` file beside the link, with `console.log`). Every step logs a
     "Vassal fix:" line to Vassal's errorLog.
 - **How a game uses it:** keep the About Screen in the buildFile (`V.documentation(x, about_image=...)`), so the
