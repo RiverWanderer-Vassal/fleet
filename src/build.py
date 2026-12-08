@@ -300,6 +300,10 @@ x.open('VASSAL.launch.BasicModule', ModuleOther1='', ModuleOther2='', VassalVers
 x.leaf('VASSAL.build.module.BasicCommandEncoder')
 V.documentation(x, about_image=L.ABOUT_IMAGE, title=f'About {NAME}',
                 pdfs=[(L.RULES_PDF, '2nd Fleet rule book (original scan)')] if PDF else ())
+# first custom component, after the About Screen (the Vassal fix hides its Help item): its addTo starts the fix,
+# which may restart the Player for the Mac Dock name (core-rules, "Vassal fixes")
+if custom:
+    x.leaf(f'{PKG}.Welcome')         # custom component: see java/src/<package>/Welcome.java
 V.roster(x, CFG['sides'])
 # HTML in the chat: a refused action shows "Not allowed" in bold red (Mark, 2026-12-05); so no "<name>" in reports
 V.global_options(x, chatterHTMLSupport='Always')
@@ -426,7 +430,6 @@ x.close()  # open/close, not leaf: XML.leaf takes "text" as the element's conten
 
 V.notes(x, icon='icon_notes.png')
 if custom:
-    x.leaf(f'{PKG}.Welcome')         # custom component: see java/src/<package>/Welcome.java
     x.leaf(f'{PKG}.Scenarios')       # the rule book's scenarios, chosen at a new game (src/scenarios.py)
 x.close('VASSAL.launch.BasicModule')
 
