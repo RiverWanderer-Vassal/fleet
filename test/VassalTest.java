@@ -122,7 +122,7 @@ public class VassalTest {
       body.run(gm);
       // every module's logs and reports (core-rules, "Reporting"); not in a build without custom code (--plain)
       if (!"false".equals(System.getProperty("expect.custom"))) CheckReports.run(gm);
-      // VASSAL FIX, to be removed with java/src/vmcore/vassalfix (core-rules, "Vassal fixes")
+      // VASSAL FIX, to be removed with vassal-base vbase.vassalfix (core-rules, "Vassal fixes")
       if (!"false".equals(System.getProperty("expect.custom"))) CheckVassalFix.run(gm);
       if (a.length > 1) snapshot(a[1]);
     }
@@ -213,6 +213,9 @@ public class VassalTest {
     }
     // on the EDT: off it, setup can deadlock with the chat log
     javax.swing.SwingUtilities.invokeAndWait(() -> { gm.getGameState().setup(false); gm.getGameState().setup(true, false); });
+    // setup leaves work queued on the EDT that regroups the pieces' stacks: a check reading a piece's place in the
+    // first milliseconds could see it in another stack (CI, PR 16: a piece "in" a square it never left). Let it finish.
+    for (int i = 0; i < 5; i++) { javax.swing.SwingUtilities.invokeAndWait(() -> { }); Thread.sleep(50); }
     map = gm.getComponentsOf(Map.class).get(0);
     System.out.println("loaded " + gm.getGameName() + " v" + gm.getGameVersion());
     expect("game started", gm.getGameState().isGameStarted(), true);
