@@ -32,7 +32,9 @@ GAMES = {
 }
 
 
-def square(cover, crop):
+def square(cover, crop, size=None):
+    """The square from the cover, resized to size (default SIZE); size=0 keeps the cover's own pixels."""
+    size = SIZE if size is None else size
     im = Image.open(cover).convert("RGB")
     if isinstance(crop, tuple):
         sq = im.crop(crop)
@@ -44,7 +46,7 @@ def square(cover, crop):
             sq.paste(im.crop(b), (0, y))
             y += b[3] - b[1]
     assert abs(sq.width - sq.height) <= 2, (cover, sq.size)
-    return sq.resize((SIZE, SIZE), Image.LANCZOS)
+    return sq.resize((size, size), Image.LANCZOS) if size else sq
 
 
 def series(covers):
