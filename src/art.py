@@ -136,6 +136,22 @@ def about(path, title):
     im.save(path)
 
 
+def box_about(out):
+    """The About picture from the 2nd Fleet box cover (Mark, 2026-12-08: the Dock icon "bland and near useless. Need
+    something based on the box art"): the Discord square (title above the ship, src/discord_icon.py) at the cover's
+    own pixels, never resized. Core's Vassal fix draws the Mac Dock icon from the About picture. The cover is the
+    publisher's art, so it comes from ART_DIR only (docs/copyright.md); without it the plain title card is used."""
+    import discord_icon
+    key = '2ndfleet'
+    f, crop = discord_icon.GAMES[key]
+    a = os.environ.get('ART_DIR')
+    src = os.path.join(a, f) if a else None
+    if not src or not os.path.exists(src):
+        return False
+    discord_icon.square(src, crop, 0).save(os.path.join(out, L.ABOUT_IMAGE))
+    return True
+
+
 def main(out, assets=None, title='Module'):
     os.makedirs(out, exist_ok=True)
     srcs = [a for a in (os.environ.get('ART_DIR'), assets) if a and os.path.isdir(a)]
@@ -165,7 +181,7 @@ def main(out, assets=None, title='Module'):
     for f, g in L.ICONS.items():
         if not have(f):
             icon(os.path.join(out, f), g)
-    if not have(L.ABOUT_IMAGE):
+    if not have(L.ABOUT_IMAGE) and not box_about(out):
         about(os.path.join(out, L.ABOUT_IMAGE), title)
     return real
 

@@ -1,3 +1,7 @@
+v0.10.3
+- About picture and Mac Dock icon from the 2nd Fleet box cover (the title above the ship), in place of the plain
+  title card.
+
 v0.10.2
 - About: Vassal's small logo and "Vassal Engine" with its version at the bottom right of the About box.
 - Mac Dock: hovering over the module's icon shows the module's name, not "java"; the icon shows the whole About
