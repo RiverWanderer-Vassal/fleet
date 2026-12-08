@@ -1,5 +1,5 @@
-// CORE FILE: comes from the core repo via tools/sync-core.sh. Change it in core, not in a module repo.
-package vmcore.vassalfix;
+// BASE FILE: from RiverWanderer-Vassal/vassal-base at a release tag. Change it there, not in a copy.
+package vbase.vassalfix;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -19,11 +19,11 @@ import java.util.Optional;
  * is obstructing resolution of the issue").
  * <p>
  * Why: the Dock labels a Player, a bare java process, by its program file. Vassal's {@code -Xdock:name} already puts
- * the module's name in Launch Services, but the Dock ignores it (checked on Mark's iMac, 8 Dec 2026: LSDisplayName was
+ * the module's name in Launch Services, but the Dock ignores it (checked on macOS 26, 8 Dec 2026: LSDisplayName was
  * the module's, the bundle path {@code .../jre/bin/java}). So, as the module loads, its Player starts a copy of itself
  * through a link named after the module ({@code ~/Library/Application Support/Vassal Modules/dock/<name>/<name>},
  * pointing at the same java), with the same options, class path and arguments, and leaves once the copy is running.
- * The copy carries {@code -Dvmcore.dockNamed=1} and never restarts again. Mark's Vassal branch module-dock-name-wip
+ * The copy carries {@code -Dvbase.dockNamed=1} and never restarts again. Mark's Vassal branch module-dock-name-wip
  * does the same in the Module Manager.
  * <p>
  * Only on a Mac, only on a Vassal that does not do this itself (Mark's own build, which has
@@ -40,7 +40,7 @@ final class DockName {
   private DockName() { }
 
   /** The system property the restarted Player carries. */
-  static final String MARK = "vmcore.dockNamed";
+  static final String MARK = "vbase.dockNamed";
   /** The module preference that turns the restart off (stored value "false"). */
   static final String PREF = "vassalfix.dockName";
   /** Vassal takes a Player that ends within a second of its start for a failed launch (AbstractLaunchAction). */
