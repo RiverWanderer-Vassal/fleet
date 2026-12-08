@@ -1,3 +1,9 @@
+v0.10.1
+- About: one About for the module, where your system puts it. On a Mac, the application menu's About opens the
+  module's About; on Windows and Linux it is the last item of Help. It shows the module's picture, version and
+  the Vassal version, and looks like the system's own About boxes.
+- On a Mac the Dock shows the module's own icon (its About picture on a tile with Vassal's badge), not Java's cup.
+
 v0.10.0
 - The Advanced Game (28.0): choose it in the scenario step with its Preparedness Level, length and time of year.
   The Deployment Charts of both cards are in the module (and "Bringing in the French"'s deployment with its map).
