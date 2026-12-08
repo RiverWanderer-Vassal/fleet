@@ -1,3 +1,8 @@
+v0.10.2
+- About: Vassal's small logo and "Vassal Engine" with its version at the bottom right of the About box.
+- Mac Dock: hovering over the module's icon shows the module's name, not "java"; the icon shows the whole About
+  picture.
+
 v0.10.1
 - About: one About for the module, where your system puts it. On a Mac, the application menu's About opens the
   module's About; on Windows and Linux it is the last item of Help. It shows the module's picture, version and
