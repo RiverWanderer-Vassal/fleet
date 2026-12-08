@@ -28,7 +28,7 @@ import java.util.Optional;
  * <p>
  * Only on a Mac, only on a Vassal that does not do this itself (Mark's own build, which has
  * {@code VASSAL.launch.ModuleDockIcon}), never headless, and not when the player has turned it off (Preferences,
- * General: "Show the module's name in the Mac Dock"). The cost: the module opens a few seconds later (about 6 s on a
+ * Compatibility: "Show the module's name in the Mac Dock"). The cost: the module opens a few seconds later (about 6 s on a
  * 2016 MacBook), and the Module Manager no longer knows the module is open (its warning about editing a module in use).
  * The Player that leaves waits past Vassal's one-second launch check until the copy is up, then halts without writing
  * preferences. The copy logs to Vassal's errorLog as any Player does; its console goes to {@code console.log} beside

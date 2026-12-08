@@ -98,12 +98,12 @@ public final class VassalFix {
     return false;
   }
 
-  /** Preferences, General: the Dock name's restart can be turned off (Macs where it applies only). */
+  /** Preferences, Compatibility (beside Vassal's own Mac setting there; Mark, 2026-12-08): the Dock name's restart can be turned off (Macs where it applies only). */
   private static void addDockNamePreference() {
     try {
       if (!DockName.offered()) return;
       final GameModule gm = GameModule.getGameModule();
-      gm.getPrefs().addOption(VASSAL.i18n.Resources.getString("Prefs.general_tab"),
+      gm.getPrefs().addOption(VASSAL.i18n.Resources.getString("Prefs.compatibility_tab"),
         new VASSAL.configure.BooleanConfigurer(DockName.PREF, "Show the module's name in the Mac Dock (restarts the module once as it opens)", Boolean.TRUE));
     }
     catch (RuntimeException | LinkageError e) { log("Dock name preference: " + e); }
