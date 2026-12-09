@@ -1,3 +1,9 @@
+v0.10.14
+- Secret strategic air missions: against a player on another computer, each side's Allocation Segment assignments
+  stay hidden until both sides have clicked Seal on the card, then both appear together (rule 7.1: "both players
+  secretly assign air units"). On by default; the option is "Seal secret choices" on the 2nd Fleet tab of
+  Preferences. Solo and hot-seat games are unchanged.
+
 v0.10.13
 - Nothing you can see changes: the shared multiplayer code is brought up to date (hidden hands, which 2nd Fleet does
   not need: it has no cards or secret draws).

@@ -157,6 +157,7 @@ public class Check extends VassalTest {
     if (custom) cap(gm);
     if (custom) logistics(gm);
     if (custom) advanced(gm);
+    if (custom) sealedAir(gm);
     palette(gm);
     undoButtons(gm);
     discord();
@@ -758,6 +759,54 @@ public class Check extends VassalTest {
     for (GamePiece p : map.getPieces()) map.removePiece(p);
   }
 
+  /**
+   * The Allocation Segment sealed (7.1, core-rules "Sealed choices"; Mark, 2026-12-09: on by default between computers):
+   * a side's assignments stay on its computer (nothing sent) until it seals; no changes after; Next segment waits for
+   * both; the opened missions stand. Sealing is forced on here (one computer: vbase.sealed opens at once).
+   */
+  static void sealedAir(GameModule gm) {
+    final Class<?> sa;
+    try {
+      final Class<?> sc = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+        .filter(c -> c.getClass().getName().equals("fleet.Scenarios")).findFirst().orElseThrow().getClass();
+      sa = sc.getClassLoader().loadClass("fleet.SealedAir");
+      final java.lang.reflect.Field f = sa.getDeclaredField("forTests");
+      f.setAccessible(true);
+      f.set(null, Boolean.TRUE);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+      sc.getMethod("setUp", int.class).invoke(null, 1);
+      for (GamePiece p : map.getPieces()) map.removePiece(p);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    try {
+      final GamePiece f16 = place(gm, "NO INT F-16", hex(3313));
+      final GamePiece m31 = place(gm, "INT M31", hex(3805));
+      act("next", "");
+      final String NS = "Norwegian Sea Zone";
+      logged("the card says it is sealed", card(), "your moves stay on your computer until you click Seal");
+      final int sent = sentCount(gm);
+      expect("F-16 intercepts, in secret", toBox(gm, "NATO", NS, "Interception", f16), true);
+      expect("nothing sent for a secret assignment", sentCount(gm), sent);
+      expect("Next segment waits for both", act("next", "") && !refusal().isEmpty(), true);
+      logged("why", refusal(), "Waiting for NATO and Soviet to assign their air units to strategic missions and seal them (7.1)");
+      expect("NATO seals", act("sealAir", "NATO"), true);
+      logged("logged", lastLog(), "NATO has assigned its air units to strategic missions, sealed until both sides have (7.1).");
+      refused("no changes once sealed", dragTo(map, hex(3313), f16), "NATO has sealed its strategic air missions for this Game Turn (7.1)");
+      expect("sealed once only", act("sealAir", "NATO"), false);
+      expect("M31 intercepts, in secret", toBox(gm, "Soviet", NS, "Interception", m31), true);
+      expect("Soviet seals", act("sealAir", "Soviet"), true);
+      expect("the F-16's mission stands", where(f16), NS + ": Interception");
+      expect("the M31's mission stands", where(m31), NS + ": Interception");
+      expect("then Next segment", act("next", ""), true);
+      logged("and Air-to-Air Combat follows", card(), "the Norwegian Sea Zone (NATO 1, Soviet 1)");
+    }
+    finally {
+      try { final java.lang.reflect.Field f = sa.getDeclaredField("forTests"); f.setAccessible(true); f.set(null, null); }
+      catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    }
+    for (GamePiece p : map.getPieces()) map.removePiece(p);
+  }
+
   static VASSAL.build.module.Map display(GameModule gm, String side) {
     for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class)) {
       if (m.getMapName().equals(side + " Strategic Air Display")) return m;
@@ -774,6 +823,11 @@ public class Check extends VassalTest {
     catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
   }
 
+  /** Drags whose move was sent to the other computers (a secret assignment's is not). */
+  static int dragsSent;
+
+  static int sentCount(GameModule gm) { return dragsSent; }
+
   /** Drags pieces to a point of a map, as a player would (that map's mover: fleet.RulesMover); true if allowed. */
   static boolean dragTo(VASSAL.build.module.Map m, Point p, GamePiece... pieces) {
     VASSAL.counters.DragBuffer.getBuffer().clear();
@@ -781,7 +835,7 @@ public class Check extends VassalTest {
     try { moves.getField("lastRefusal").set(null, ""); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
     for (VASSAL.build.module.map.PieceMover pm : m.getComponentsOf(VASSAL.build.module.map.PieceMover.class)) {
       final VASSAL.command.Command c = pm.movePieces(m, p);
-      if (c != null && !c.isNull()) GameModule.getGameModule().sendAndLog(c);
+      if (c != null && !c.isNull()) { GameModule.getGameModule().sendAndLog(c); dragsSent++; }
       break;
     }
     VASSAL.counters.DragBuffer.getBuffer().clear();

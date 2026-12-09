@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-08:
-- **Version:** v0.10.13 (not delivered yet: core 7349709, vassal-base v0.6.0: Undo and Redo, Discord status, Fair Play dice, turn-based play; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.10.14 (not delivered yet: core 6d5bf0b, vassal-base v0.7.0, sealed Strategic Air allocation; delivered v0.10.13 on 2026-12-09) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -104,10 +104,19 @@ Status on 2026-12-08:
   `logOutput`.
 - **Hidden hands** (core-rules "Hidden hands", vbase.hands; checked 2026-12-09): **none.** The 2nd Fleet rule book has
   no cards, chits held in hand or hidden draws; the Soviet strategy is placed openly on the Soviet Strategy Track
-  (27.1). The one secret step is the Allocation Segment (Sequence of Play E.1, rule 7.1): "both players secretly
-  assign air units" to their Strategic Air Displays. That is a simultaneous sealed placement, not a hand, so it does
-  not fit vbase.hands; today both displays are open (see Open items). Between computers it would need a sealed
-  commit-and-reveal of each side's allocation; asked of the multiplayer thread, not planned yet.
+  (27.1).
+- **Sealed Strategic Air allocation** (core-rules "Sealed choices", vbase.sealed; Mark, 2026-12-09: "Sealed option for
+  strat air. As default"; v0.10.14): the Allocation Segment's secret assignments (Sequence of Play E.1, 7.1).
+  `fleet.SealedAir` is the Sealed Host (started in `Welcome.addTo`, option on the 2nd Fleet tab). While a side hasn't
+  sealed, `RulesMover` keeps its display drags on its own computer (returns a NullCommand; `Strat.allocSide` names the
+  side; Steps cleared). The card's "Seal <side>'s strategic air missions" (action `sealAir`) seals
+  id~zone~box~homeZone~homeWhere per unit; the last to seal opens its own in the same command, the other computer
+  opens its own when the seal arrives (`Host.sealed`, invokeLater). `Host.opened` places the units in their boxes on
+  every computer (not sent), merges their origins into `Strat` and logs them; a reveal (Steps cleared). Next segment
+  waits (`SealedAir.holds`); `Room.awaiting` gives the side still to open. Sealing is on when Sealed would seal (probed
+  with a seal never sent: Sealed has no public test; asked the multiplayer thread). Gaps: a save or Synchronize from a
+  computer that has assigned but not opened shows its units; the two-computer flow is tested only in vbase (CheckSealed),
+  Fleet's test forces sealing on one computer (`SealedAir.forTests`).
 
 ## Tests
 - `Check`: 352 palette entries; picks the base boards (as the question does), the map buttons (zoom buttons
@@ -123,7 +132,7 @@ Status on 2026-12-08:
   Discord app. The module has no Discord status code yet (Waterloo 200's `DiscordStatus` is the model).
 
 ## Open items
-- Hidden information: Task Forces and the Strategic Air Displays are open (the v2.0b module hid pieces by side).
+- Hidden information: Task Forces are open (the v2.0b module hid pieces by side; the rule book has no hidden Task Forces). The Strategic Air Displays are sealed in the Allocation Segment between computers (v0.10.14).
 - Strategic Air Display boxes (per zone: Recon, Int, Tac Co-ord, Mine, Return to Base...) as named regions.
 - Scenarios: the 10 v2.0b saves (and PL Low/Moderate/High) are set-ups to rebuild as predefined setups.
 - Counter mix: the boxed game has 2 x 192 counters and 260 markers; v2.0b has 339 palette entries. Check against

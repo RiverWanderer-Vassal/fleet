@@ -269,6 +269,7 @@ public final class Play {
       out.addAll(Combat.choices());   // Air-to-Air Combat and Bounces (7.2, 10.7)
       out.addAll(Logi.choices());     // replenishment of the selected unit (20.6)
       out.addAll(detect);
+      out.addAll(SealedAir.choices());   // the Allocation Segment's Seal buttons (7.1)
       out.add(new Choice(p.steps.length > 1 && s.step < p.steps.length - 1 ? "Next segment" : "Next phase", "", "next", ""));
       return out;
     }
@@ -377,7 +378,16 @@ public final class Play {
       // a die rolled (Fire, or a declaration with nothing to choose), or damage taken: no Back across it
       rolled = "atkFire".equals(c.action) || "atkHit".equals(c.action) || "atk".equals(c.action) && !Attack.pending();
       break;
+    case "sealAir":
+      auto = SealedAir.seal(c.arg, log);
+      rolled = true;   // sealed: no Undo back across it
+      break;
     case "next":
+      if (SealedAir.holds() != null) {
+        Moves.attempt = "Go on";
+        Moves.refuse(SealedAir.holds());
+        return;
+      }
       if (Combat.holds() != null) {
         Moves.attempt = "Go on";
         Moves.refuse(Combat.holds());
