@@ -663,14 +663,10 @@ public final class TurnBased implements GameComponent, CommandEncoder {
   }
 
   Identity identity() {
-    if (identity == null) {
-      // -Dvbase.identityDir: tests only, two players on one computer
-      final String dir = System.getProperty("vbase.identityDir");
-      try { identity = Identity.in(dir != null ? java.nio.file.Paths.get(dir) : Info.getConfDir().toPath()); }
-      catch (Exception e) { throw new IllegalStateException(e); }
-    }
+    if (identity == null) identity = Identity.local();
     return identity;
   }
+
 
   /** The seat this computer holds in a game, from the hidden preference. */
   String remembered(String g) {

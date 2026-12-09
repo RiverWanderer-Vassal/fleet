@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-08:
-- **Version:** v0.10.12 (not delivered yet: core 9661a96, vassal-base v0.5.0: Undo and Redo, Discord status, Fair Play dice, turn-based play; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.10.13 (not delivered yet: core 7349709, vassal-base v0.6.0: Undo and Redo, Discord status, Fair Play dice, turn-based play; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -102,6 +102,13 @@ Status on 2026-12-08:
   steps such as "Go on" in the other phases: either may press them on the card, but the room lets NATO's seat move
   then; revisit if it gets in the way). Discord's `turnBased()` returns `TurnBased.status()`. Fleet doesn't wrap
   `logOutput`.
+- **Hidden hands** (core-rules "Hidden hands", vbase.hands; checked 2026-12-09): **none.** The 2nd Fleet rule book has
+  no cards, chits held in hand or hidden draws; the Soviet strategy is placed openly on the Soviet Strategy Track
+  (27.1). The one secret step is the Allocation Segment (Sequence of Play E.1, rule 7.1): "both players secretly
+  assign air units" to their Strategic Air Displays. That is a simultaneous sealed placement, not a hand, so it does
+  not fit vbase.hands; today both displays are open (see Open items). Between computers it would need a sealed
+  commit-and-reveal of each side's allocation; asked of the multiplayer thread, not planned yet.
+
 ## Tests
 - `Check`: 352 palette entries; picks the base boards (as the question does), the map buttons (zoom buttons
   hidden), the French boards (Biscay Zone, a new hex, a base zone, a French counter flipped), and the question
