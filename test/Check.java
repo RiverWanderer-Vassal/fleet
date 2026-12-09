@@ -159,6 +159,29 @@ public class Check extends VassalTest {
     if (custom) advanced(gm);
     palette(gm);
     undoButtons(gm);
+    discord();
+  }
+
+  /** The Discord status's Host (the status itself never starts under test). */
+  static void discord() {
+    try {
+      final Class<?> c = play.getClassLoader().loadClass("fleet.Discord");
+      final java.lang.reflect.Constructor<?> k = c.getDeclaredConstructor();
+      k.setAccessible(true);
+      final Object h = k.newInstance();
+      final java.util.function.Function<String, Object> call = m -> {
+        try { final java.lang.reflect.Method x = c.getMethod(m); x.setAccessible(true); return x.invoke(h); }
+        catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+      };
+      expect("Discord: the game's name", call.apply("name"), "2nd Fleet");
+      expect("Discord: its picture", call.apply("asset"), "2ndfleet");
+      expect("Discord: the option on the 2nd Fleet tab", call.apply("prefsTab"), "2nd Fleet");
+      expect("Discord: details name the game", String.valueOf(call.apply("details")).startsWith("2nd Fleet"), true);
+      final Object t = call.apply("turn");
+      expect("Discord: the turn as players see it", t == null || String.valueOf(t).matches("Game Turn \\d+ \\((AM|PM|Night)\\)"), true);
+      System.out.println("Discord: " + call.apply("details") + " / " + t + " / setting up " + call.apply("settingUp") + " / over " + call.apply("over"));
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
   }
 
   /** The Undo and Redo pair on the main map's toolbar, and Vassal's own Undo button taken over (core-rules "Undo and Redo"). */
