@@ -348,6 +348,7 @@ if custom:
                             ('OOS', '', 'Units out of ammunition (1), fuel (2) or both (3), for their markers (20.7)'),
                             ('Upside', '', 'Units replenishing, turned upside down until the end of the Action Phase (20.6)'),
                             ('Deploy', '', 'The Advanced Game set-up under way (28.3; fleet.Deploy)'),
+                            ('Scenario', '', 'The scenario being played, or Advanced Game (Discord status)'),
                             ('Sosus', '', 'Soviet submarines that may keep a Strategic marker (SOSUS, 19.2)')])
 else:
     x.open(V.P + 'turn.TurnTracker', buttonText='Turn', hotkey='', icon='icon_turn.png', length=-1, lengthStyle='Maximum',

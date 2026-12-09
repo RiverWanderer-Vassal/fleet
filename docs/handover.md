@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-08:
-- **Version:** v0.10.9 (not delivered yet: core 777e2e0, vassal-base v0.2.0, Undo and Redo; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.10.10 (not delivered yet: core f9f76ca, vassal-base v0.3.0, Undo and Redo, Discord status; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -84,6 +84,12 @@ Status on 2026-12-08:
   yet); Vassal's own toolbar Undo is taken over and its undo stack blocked. No Reset button yet. Hand moves on maps
   without RulesMover are not steps. Fleet makes no Swing buttons of its own (the card's are drawn), so ReadableButton
   is only in the pair.
+- **Discord status** (core-rules "Discord status", vbase.discord; v0.10.10): `fleet.Discord` is the Host, started in
+  `Welcome.addTo` after VassalFix: name "2nd Fleet", asset "2ndfleet" (the Discord pictures, PR 21; Mark uploads them to
+  the shared Vassal app), details "2nd Fleet: Scenario N: title" or "Advanced Game" (global property `Scenario`, set by
+  `Scenarios`), settingUp during the Advanced set-up or before the first phase, over after the last Game Turn, turn
+  "Game Turn N (AM/PM/Night)". The option is on the "2nd Fleet" preferences tab (`View.TAB`). `Play.changed()` calls
+  `DiscordStatus.changed()`. No bot in Fleet yet.
 ## Tests
 - `Check`: 352 palette entries; picks the base boards (as the question does), the map buttons (zoom buttons
   hidden), the French boards (Biscay Zone, a new hex, a base zone, a French counter flipped), and the question

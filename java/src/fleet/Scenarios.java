@@ -44,6 +44,13 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
   }
 
   /** One scenario. */
+  /** The game being played, for the Discord status (global property Scenario). */
+  static void scenario(String what) {
+    final Command c = Play.set("Scenario", what);
+    GameModule.getGameModule().sendAndLog(c);
+    vbase.discord.DiscordStatus.changed();
+  }
+
   static final class Scenario {
     int n, turns;
     String title, rule, maps;
@@ -171,12 +178,13 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
     advanced = null;
     if (adv) {
       Play.reset("Advanced", 36);   // the Advanced Game: until the Armistice or the end of Game Turn 36 (28.1)
+      scenario("Advanced Game");
       Logi.enable(lg);
       Deploy.start(lv, lg, toy, shortGame);
       return;
     }
     if (pick > 0) setUp(ALL.get(pick - 1).n);
-    else Play.reset("Advanced", 0);   // no scenario: the full Sequence of Play (rule 3.0, Advanced Game)
+    else { Play.reset("Advanced", 0); scenario(""); }   // no scenario: the full Sequence of Play (rule 3.0, Advanced Game)
     Logi.enable(lg);
   }
 
@@ -195,6 +203,7 @@ public class Scenarios extends AbstractConfigurable implements GameComponent, Ga
     for (PieceSlot p : gm.getAllDescendantComponentsOf(PieceSlot.class)) slots.putIfAbsent(p.getConfigureName(), p);
     // Introductory Scenarios use the Basic Game rules, Intermediate Scenarios the Intermediate (13.0, 15.0)
     Play.reset(s.n <= 5 ? "Basic" : "Intermediate", s.turns);
+    scenario("Scenario " + s.n + ": " + s.title);
     gm.getChatter().send("* " + s.label() + ". Set-up as the rule book's deployment; NATO and Soviet groups below.");
     int count = 0;
     for (Group g : s.groups) {

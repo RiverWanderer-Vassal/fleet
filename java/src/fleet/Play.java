@@ -556,6 +556,7 @@ public final class Play {
   static void changed() {
     final GameModule gm = GameModule.getGameModule();
     if (gm == null) return;
+    vbase.discord.DiscordStatus.changed();   // the turn or phase may have moved on
     for (Map m : gm.getComponentsOf(Map.class)) m.repaint();
   }
 }

@@ -1,3 +1,8 @@
+v0.10.10
+- Discord status: with the Discord app open, your Discord status shows you playing 2nd Fleet in Vassal, the scenario,
+  Solo or Online, and the Game Turn, with the box-cover picture. Choose how much it shows (or nothing) in
+  Preferences, 2nd Fleet tab, "Show on my Discord status".
+
 v0.10.9
 - Undo and Redo, as in the Commands & Colors Ultimate Edition modules: an Undo and a Redo button at the right of the
   main map's toolbar (Ctrl+Z or Cmd+Z, or Page Up, to undo; Ctrl+Y or Cmd+Shift+Z, or Page Down, to redo). Undo takes
