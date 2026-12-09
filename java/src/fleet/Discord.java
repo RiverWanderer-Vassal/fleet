@@ -28,6 +28,8 @@ final class Discord implements vbase.discord.DiscordStatus.Host {
     return gm != null && gm.getGameState().isGameStarted() && Play.over(Play.state());
   }
 
+  @Override public String turnBased() { return vbase.room.TurnBased.status(); }
+
   @Override public String turn() {
     final GameModule gm = GameModule.getGameModule();
     if (gm == null || !gm.getGameState().isGameStarted()) return null;

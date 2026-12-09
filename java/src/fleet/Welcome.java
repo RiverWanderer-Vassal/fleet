@@ -35,6 +35,7 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
       @Override public String label() { final String s = Play.prop("Scenario"); return s.isEmpty() ? "2nd Fleet" : "2nd Fleet: " + s; }
       @Override public String prefsTab() { return View.TAB; }
     });
+    vbase.room.TurnBased.start(new Room());   // turn-based play on the server (core-rules, "Turn-based play")
     GameModule.getGameModule().getGameState().addGameComponent(this);
     GameReports.install();   // every game logged; Help > Report and the test report (core-rules, "Reporting")
   }

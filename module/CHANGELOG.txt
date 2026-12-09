@@ -1,3 +1,9 @@
+v0.10.12
+- Turn-based play: play 2nd Fleet against someone on another computer turn by turn, days apart if you like, through
+  the Fair Play service's rooms (as in the Commands & Colors Ultimate Edition modules). Your moves go to the room and
+  your opponent picks them up; only the side whose decision comes next can move. Dice in such games are always
+  secured, and your Discord status says "Turn-based".
+
 v0.10.11
 - Fair Play dice: in a game between players on different computers, every die the module rolls comes from the Fair
   Play service, as in the Commands & Colors Ultimate Edition modules. Each roll is signed and checked by the other
