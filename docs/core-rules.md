@@ -212,3 +212,15 @@ core copies it at a release tag into `java/src/vbase/` with `tools/sync-base.sh`
   `Release: vX.Y.Z`. Give links to PRs, issues and branches whenever you mention them.
 - Bump the version and add a `module/CHANGELOG.txt` line with every build that is delivered.
 - Don't distribute the module publicly until `docs/copyright.md` says it may be.
+- **Releases go through the public issues repo** (Mark, 2026-12-09: "pushing all public releases via the public
+  issues repo ... should be a general rule"; "we do also need a way to publish dev releases"). Every release a
+  player or tester downloads is a GitHub release on `RiverWanderer-Vassal/vassal-module-issues`, made by
+  `tools/publish-release.sh` (on Mark's Mac: cloud sessions can't create releases). It carries the built .vmod under
+  its one delivered name and What's new (every changelog entry since the last release of that kind), and writes
+  `releases/versions.json` last, so update checks never offer a version that isn't out. Tag `<key>-v<version>`
+  for a public release, `<key>-v<version>-dev` (a GitHub pre-release, the `dev` line of versions.json) for a test
+  build; `<key>` is `release.key` in module.json, else the report id in lower case (`waterloo200`, `hereistand`),
+  the same key as the Discord picture. The C&C Ultimate Edition modules use the same repo and scheme.
+  A public release only when Mark asks ("dev to live", which also puts the copy in Dropbox), a dev release when he
+  asks for one for testers ("dev to testers"); give `--library <page>` once the module is in the Vassal library,
+  so a release is never ahead of it.
