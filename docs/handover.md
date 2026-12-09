@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-08:
-- **Version:** v0.10.11 (not delivered yet: core 0c1ecb0, vassal-base v0.4.0: Undo and Redo, Discord status, Fair Play dice; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.10.12 (not delivered yet: core 9661a96, vassal-base v0.5.0: Undo and Redo, Discord status, Fair Play dice, turn-based play; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -96,6 +96,12 @@ Status on 2026-12-08:
   roll commands (sent before the step's own, in Play.run and Deploy) and adds each roll's note to its log as a line of
   its own. `FairPlay.start` in `Welcome.addTo`: serviceModule "Fleet", label "2nd Fleet: <Scenario>", option on the 2nd
   Fleet tab. A rolling step is a reveal for Undo.
+- **Turn-based play** (core-rules "Turn-based play", vbase.room; v0.10.12): `fleet.Room` is the TurnBased Host, started in
+  `Welcome.addTo`: serviceModule "Fleet", sides NATO and Soviet, label "2nd Fleet: <Scenario>", turn "Game Turn N",
+  awaiting = the side of the card's first one-sided choice, else the Action Phase's active player, else NATO (shared
+  steps such as "Go on" in the other phases: either may press them on the card, but the room lets NATO's seat move
+  then; revisit if it gets in the way). Discord's `turnBased()` returns `TurnBased.status()`. Fleet doesn't wrap
+  `logOutput`.
 ## Tests
 - `Check`: 352 palette entries; picks the base boards (as the question does), the map buttons (zoom buttons
   hidden), the French boards (Biscay Zone, a new hex, a base zone, a French counter flipped), and the question
