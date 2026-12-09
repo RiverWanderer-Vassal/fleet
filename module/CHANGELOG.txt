@@ -1,3 +1,7 @@
+v0.10.16
+- Discord options now sit at the bottom of Vassal's Tools menu, as in the Commands & Colors Ultimate Edition modules:
+  "Turn-based games..." and "Sign in with Discord...", which opens the Discord notes window.
+
 v0.10.15
 - Nothing you can see changes: the shared multiplayer code is brought up to date.
 
