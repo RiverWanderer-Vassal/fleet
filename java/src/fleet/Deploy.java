@@ -18,7 +18,6 @@ import java.util.Deque;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Random;
 
 /**
  * The Advanced Game's set-up (28.0, 28.3), walked through on the Sequence of Play card: the Deployment Charts of the
@@ -189,11 +188,10 @@ final class Deploy {
 
   // ------------------------------------------------------------------ dice
 
-  private static final Random DIE = new Random();
   /** For the tests: the next die rolls (0 to 9). */
   static final Deque<Integer> rigged = new ArrayDeque<>();
 
-  static int roll() { return rigged.isEmpty() ? DIE.nextInt(10) : rigged.poll(); }
+  static int roll() { return Dice.d10("Advanced Game set-up roll", rigged); }   // Fair Play (fleet.Dice)
 
   /** Who sets up next (28.3 free set-up procedure): a die roll while both have units left; else the one who has. */
   private static void next(St s, List<String> log) {
@@ -271,6 +269,7 @@ final class Deploy {
     log.add("Rigid set-up: " + n + " units at their places (28.3)" + (lg ? "" : "; replenishment units stay out without the Logistics rules") + ".");
     next(s, log);
     cmd = cmd.append(Play.set("Deploy", s.toString()));
+    cmd = Dice.take(log).append(cmd);   // the rolls first (Fair Play)
     final Command chat = lines(log);
     chat.execute();
     gm.sendAndLog(cmd.append(chat).append(Steps.barrier()));   // the set-up: not undone (core-rules "Undo and Redo")
@@ -493,6 +492,7 @@ final class Deploy {
 
   /** Runs a set-up step (the card's buttons, a click on a lit hex, the tests). Returns false if refused. */
   static boolean act(String action, String arg) {
+    Dice.begin();
     final St s = st();
     Moves.lastRefusal = "";
     Moves.attempt = "";
@@ -582,6 +582,7 @@ final class Deploy {
       return false;
     }
     cmd = cmd.append(Play.set("Deploy", s.toString()));
+    cmd = Dice.take(log).append(cmd);   // the rolls first (Fair Play)
     final Command chat = lines(log);
     chat.execute();
     GameModule.getGameModule().sendAndLog(cmd.append(chat).append(Steps.barrier()));   // the set-up: not undone

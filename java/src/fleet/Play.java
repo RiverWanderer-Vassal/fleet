@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Random;
 import java.util.Set;
 
 /**
@@ -319,7 +318,6 @@ public final class Play {
 
   // ------------------------------------------------------------------ acting
 
-  private static final Random DIE = new Random();
   /** For the tests: the next first-player rolls (0 to 9), used before the real die. */
   static final java.util.Deque<Integer> rigged = new java.util.ArrayDeque<>();
   /** The properties a step may change besides the pieces, restored by Back. */
@@ -345,6 +343,7 @@ public final class Play {
   private static void run(Choice c) {
     Moves.lastRefusal = "";
     Moves.attempt = "";
+    Dice.begin();
     final State s = state();
     final String[] kept = new String[KEPT.length];
     for (int i = 0; i < KEPT.length; i++) kept[i] = prop(KEPT[i]);
@@ -438,12 +437,14 @@ public final class Play {
     default:
       return;
     }
+    final Command dice = Dice.take(log);   // the step's rolls (Fair Play): sent before its own commands, notes in its log
+    if (!dice.isNull()) rolled = true;
     Command cmd = set("Play", s.toString());
     cmd = cmd.append(set("GameTurn", String.valueOf(s.turn)));
     cmd = cmd.append(set("Phase", s.phase < 0 ? "" : PHASES.get(s.phase).title()));
     for (String line : log) cmd = cmd.append(chat("* " + line));
     cmd.execute();
-    cmd = auto.append(hooks).append(cmd).append(Steps.mark());   // the pieces' moves were made as they were built
+    cmd = dice.append(auto).append(hooks).append(cmd).append(Steps.mark());   // the pieces' moves were made as they were built
     hooks = new NullCommand();
     GameModule.getGameModule().sendAndLog(cmd);
     Steps.record(cmd, kept, rolled, String.join("\n", log));   // Undo: never past a roll in a two-player game
@@ -464,7 +465,7 @@ public final class Play {
   /** Starts Action Segment n: the die decides the first player (4.1: even, including 0, NATO; odd, Soviet). */
   private static boolean segment(State s, int n, List<String> log) {
     s.segment = n;
-    s.roll = rigged.isEmpty() ? DIE.nextInt(10) : rigged.poll();
+    s.roll = Dice.d10("First player roll for the " + SEGMENT[n] + " Action Segment", rigged);   // Fair Play (fleet.Dice)
     s.first = s.roll % 2 == 0 ? "NATO" : "Soviet";
     s.active = s.first;
     s.step = 1;

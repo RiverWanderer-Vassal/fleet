@@ -14,7 +14,6 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Random;
 import java.util.Set;
 
 /**
@@ -381,9 +380,8 @@ final class Cap {
 
   // ------------------------------------------------------------------ the combat (8.2, 10.7)
 
-  private static final Random DIE = new Random();
   static final java.util.Deque<Integer> rigged = new java.util.ArrayDeque<>();
-  static int roll() { return rigged.isEmpty() ? DIE.nextInt(10) : rigged.poll(); }
+  static int roll() { return Dice.d10("CAP combat roll", rigged); }   // Fair Play (fleet.Dice)
 
   static Command run(String action, String arg, List<String> log) {
     switch (action) {

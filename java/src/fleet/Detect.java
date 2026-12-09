@@ -16,7 +16,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Random;
 
 /**
  * The detection status of every ship and submarine (rule 9.0), kept by the module in the global property
@@ -467,7 +466,6 @@ final class Detect {
     return !"INT".equals(t) && !"ATK".equals(t) && !n.endsWith("T16-D") && !n.endsWith("T95-D");
   }
 
-  private static final Random DIE = new Random();
   /** For the tests: the next detection rolls. */
   static final java.util.Deque<Integer> rigged = new java.util.ArrayDeque<>();
 
@@ -490,7 +488,7 @@ final class Detect {
       final GamePiece sub = onlySub(sel);
       final String friend = Play.other(Moves.side(sub));
       final GamePiece air = recon(friend, hex(sub), true);
-      final int roll = rigged.isEmpty() ? DIE.nextInt(10) : rigged.poll();
+      final int roll = Dice.d10("Submarine detection roll", rigged);   // Fair Play (fleet.Dice)
       log.add(friend + "'s " + Moves.name(air) + " on Reconnaissance in the " + Terrain.zone(main, hex(sub)) + " tries to detect "
               + Moves.side(sub) + "'s " + Moves.name(sub) + " in " + Terrain.place(main, hex(sub))
               + ": the die rolls " + roll + " on the Submarine Detection Table, column " + column(sub) + " (9.2).");
