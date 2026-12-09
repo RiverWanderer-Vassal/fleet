@@ -21,5 +21,9 @@
     "designer": "Joseph Balkoski",
     "series": "Fleet",
     "blurb": "Victory Games' 2nd Fleet first, then the other Fleet games"
+  },
+  "art": {
+    "repo": "RiverWanderer-Vassal/art-victory-games",
+    "path": "2nd-fleet/art"
   }
 }
