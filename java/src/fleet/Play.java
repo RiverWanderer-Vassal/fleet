@@ -322,8 +322,6 @@ public final class Play {
   private static final Random DIE = new Random();
   /** For the tests: the next first-player rolls (0 to 9), used before the real die. */
   static final java.util.Deque<Integer> rigged = new java.util.ArrayDeque<>();
-  /** The states before each step since the last die roll (Back: rule-neutral, and never across a roll). */
-  static final java.util.Deque<Object[]> back = new java.util.ArrayDeque<>();
   /** The properties a step may change besides the pieces, restored by Back. */
   static final String[] KEPT = {"Play", "GameTurn", "Phase", "Detected", "SubTry", "Sosus", "Moves", "Air", "Attack", "Attacks", "AswHit", "Flight", "NorStrike", "Cap", "CapWait", "CapLoss", "Logi", "Repl", "OOS", "Upside"};
   /** The pieces changed by the rules during a step (tracks, Detection markers), done as they are made. */
@@ -335,12 +333,11 @@ public final class Play {
     for (Choice c : choices()) {
       if (c.action.equals(action) && c.arg.equals(arg == null ? "" : arg) && may(c.side)) { run(c); return true; }
     }
-    if ("back".equals(action) && Moves.canBack()) { Moves.undo(); return true; }   // the last move first (5.0)
-    if ("back".equals(action) && !back.isEmpty()) { undo(); return true; }
+    if ("back".equals(action)) return Steps.back();   // Back is Undo (core-rules "Undo and Redo")
     return false;
   }
 
-  static boolean canBack() { return Moves.canBack() || !back.isEmpty(); }
+  static boolean canBack() { return Steps.canBack(); }
 
   /** What the last step wrote to the chat (for the tests and a bot). */
   public static String lastLog = "";
@@ -446,10 +443,10 @@ public final class Play {
     cmd = cmd.append(set("Phase", s.phase < 0 ? "" : PHASES.get(s.phase).title()));
     for (String line : log) cmd = cmd.append(chat("* " + line));
     cmd.execute();
-    cmd = auto.append(hooks).append(cmd);   // the pieces' moves were made as they were built
+    cmd = auto.append(hooks).append(cmd).append(Steps.mark());   // the pieces' moves were made as they were built
     hooks = new NullCommand();
     GameModule.getGameModule().sendAndLog(cmd);
-    if (rolled) back.clear(); else back.push(new Object[] {kept, cmd});
+    Steps.record(cmd, kept, rolled, String.join("\n", log));   // Undo: never past a roll in a two-player game
     Moves.lastRefusal = "";
     lastLog = String.join("\n", log);
     changed();
@@ -533,19 +530,6 @@ public final class Play {
     return 0;
   }
 
-  private static void undo() {
-    final Object[] b = back.pop();
-    final String[] kept = (String[]) b[0];
-    // the step's pieces put back (track markers, Detection markers), without "UNDO" lines (Mark, 2026-12-05)
-    Command cmd = RulesMover.quietUndo((Command) b[1]);
-    cmd.execute();
-    for (int i = 0; i < KEPT.length; i++) cmd = cmd.append(set(KEPT[i], kept[i]));
-    final Command line = chat("* " + who() + " takes back the last step of the Sequence of Play: now " + where().replace(": ready", " ready").replace("\n", " "));
-    line.execute();
-    GameModule.getGameModule().sendAndLog(cmd.append(line));
-    changed();
-  }
-
   static String who() {
     final String s = mySide();
     return s.isEmpty() ? "A player" : s;
@@ -557,8 +541,7 @@ public final class Play {
 
   /** A new game: Game Turn 1, before the first phase; the level and length are set by the scenario (or Advanced). */
   static void reset(String level, int turns) {
-    back.clear();
-    Moves.back.clear();
+    Steps.clear();
     Moves.lastRefusal = "";
     Command cmd = set("Play", new State().toString());
     cmd = cmd.append(set("GameTurn", "1")).append(set("Phase", "")).append(set("Level", level))

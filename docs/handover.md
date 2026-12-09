@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-08:
-- **Version:** v0.10.8 (not delivered yet: core 0e7be03, vassal-base v0.1.1; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.10.9 (not delivered yet: core 777e2e0, vassal-base v0.2.0, Undo and Redo; delivered v0.10.5) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -73,6 +73,17 @@ Status on 2026-12-08:
   Remove the line with the core code once Vassal has Mark's PRs 15381 and 15385 (core-rules, "Vassal fixes").
 - **Help**: How to use this module; the rule book scan (only when ART_DIR has it).
 
+- **Undo and Redo** (core-rules "Undo and Redo", vbase.undo; Mark, 2026-12-09, v0.10.9): `fleet.Steps` records every
+  rules step (Play.run's choices, RulesMover's checked moves and placements) with the KEPT properties before and after,
+  the side that made it and whether it rolled. Undo = `quietUndo` + KEPT before (no chat line); Redo re-executes the
+  step + KEPT after. Limit by `Undo.limit`: own steps, never past a roll, in a two-player game (`Play.heldBy` the other
+  side); none in solitaire or one player holding both. Each computer keeps its own record, so `StepNo` (global
+  property, bumped by every step, restored by its undo) tells whether anything happened since; unrecorded steps (the
+  Advanced Game set-up in `Deploy`, the Logistics option) append `Steps.barrier()`. Buttons: `UndoRedo.pair()` on the
+  main map's toolbar and its keys, installed at the first game start (`Welcome.setup`; at addTo the maps don't exist
+  yet); Vassal's own toolbar Undo is taken over and its undo stack blocked. No Reset button yet. Hand moves on maps
+  without RulesMover are not steps. Fleet makes no Swing buttons of its own (the card's are drawn), so ReadableButton
+  is only in the pair.
 ## Tests
 - `Check`: 352 palette entries; picks the base boards (as the question does), the map buttons (zoom buttons
   hidden), the French boards (Biscay Zone, a new hex, a base zone, a French counter flipped), and the question
@@ -139,12 +150,12 @@ Status on 2026-12-08:
   Intermediate rules (13.0, 15.0); "all Game Turns are day" there changes darkness only, so the AM strategic
   cycle and Night terminal cycle still run; a pass uses up a unit type (4.5 example). The module rolls the
   first-player die (the scan of Mark's rule book has "GM rolls all dice" pencilled in; the printed rule has the
-  NATO player roll). Back: the last steps, never across a roll (coordinator's undo design). Tests: `sequence` in
+  NATO player roll). Back is Undo (`fleet.Steps`, below). Tests: `sequence` in
   Check.java (Play.rigged sets the die; Play.lastLog holds the last step's log).
 - 2026-12-05 (v0.7.0): movement (4.2 to 6.0). `fleet.RulesMover` (the main map's PieceMover) runs `fleet.Moves.after`
   on every drag; a refused move is undone, the reason goes on the card (`Moves.lastRefusal`) and in this player's chat.
   Activation state in global property `Moves` (segment key | units done | current activation | hexes left | full
-  speed); `Moves.back` holds the moves of this player's turn (Back takes them back first, then Play's steps). The
+  speed). Moves are steps for Undo (`fleet.Steps`). The
   card's "Done" refuses while a hex has more than 12 surface combat units (6.0). `Moves.reachFor` lights the reachable
   hexes on press (`FleetMap.reach`, drawn in every view). Tests: `movement` in Check.java (`Moves.drag(pieces,
   printed hex)` drags as a player).

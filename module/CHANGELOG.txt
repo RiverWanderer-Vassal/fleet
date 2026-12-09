@@ -1,3 +1,11 @@
+v0.10.9
+- Undo and Redo, as in the Commands & Colors Ultimate Edition modules: an Undo and a Redo button at the right of the
+  main map's toolbar (Ctrl+Z or Cmd+Z, or Page Up, to undo; Ctrl+Y or Cmd+Shift+Z, or Page Down, to redo). Undo takes
+  back your last step (a choice on the card, a move or a placement), one at a time; Back on the card does the same.
+  In a two-player game you undo only your own steps and never one that rolled a die; playing alone there is no limit.
+  Redo puts back what you undid exactly as it was played, until a new step. An undo writes nothing to the chat, and
+  Vassal's own Undo button follows the same rules. The hovers say what each would do now, or why not.
+
 v0.10.8
 - No change in play: the module's own tests always run in full (a Mac test run could stop early).
 

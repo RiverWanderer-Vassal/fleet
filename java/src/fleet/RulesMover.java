@@ -21,11 +21,16 @@ public class RulesMover extends PieceMover {
   public Command movePieces(Map map, Point p) {
     final List<GamePiece> dragged = new ArrayList<>(DragBuffer.getBuffer().asList());
     final List<Moves.From> from = Moves.before(dragged);
+    final String[] before = Steps.snapshot();
     final Command c = super.movePieces(map, p);
     if (c == null || c.isNull()) return c;
     final Command air = Strat.check(from, c, map);           // the Strategic Air Displays (7.1, 7.5)
     final Command checked = air == null ? null : Moves.after(from, air, map);
-    if (checked != null) return checked;
+    if (checked != null) {   // a step for Undo and Redo (core-rules "Undo and Redo")
+      final Command step = checked.append(Steps.mark());
+      Steps.record(step, before, false, Moves.lastLog);
+      return step;
+    }
     final Command undo = quietUndo(c);   // no "UNDO:" line in the chat for the move's report (Mark, 2026-12-05)
     if (undo != null) undo.execute();
     map.repaint();

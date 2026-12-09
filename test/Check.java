@@ -158,6 +158,40 @@ public class Check extends VassalTest {
     if (custom) logistics(gm);
     if (custom) advanced(gm);
     palette(gm);
+    undoButtons(gm);
+  }
+
+  /** The Undo and Redo pair on the main map's toolbar, and Vassal's own Undo button taken over (core-rules "Undo and Redo"). */
+  static void undoButtons(GameModule gm) {
+    try { javax.swing.SwingUtilities.invokeAndWait(() -> { }); } catch (Exception e) { throw new RuntimeException(e); }
+    final java.util.List<javax.swing.AbstractButton> found = new java.util.ArrayList<>();
+    collect(map.getToolBar(), found);
+    String names = "";
+    for (javax.swing.AbstractButton b : found) names += b.getAccessibleContext().getAccessibleName() + ",";
+    expect("the main map's toolbar has Undo and Redo", names.contains("Undo,Redo,"), true);
+    for (javax.swing.AbstractButton b : found) {
+      if ("Undo".equals(b.getAccessibleContext().getAccessibleName())) expect("Undo's hover says why or what", b.getToolTipText() != null && b.getToolTipText().contains("Undo"), true);
+    }
+    final java.util.List<javax.swing.AbstractButton> vb = new java.util.ArrayList<>();
+    collect(gm.getToolBar(), vb);
+    boolean ours = false;
+    for (javax.swing.AbstractButton b : vb) if (b.getAction() != null && b.getAction().getClass().getName().startsWith("fleet.Steps")) ours = true;
+    expect("Vassal's own Undo button uses the module's Undo", ours, true);
+    try {
+      final javax.swing.JToolBar bar = map.getToolBar();
+      final java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(Math.max(1, bar.getWidth()), Math.max(1, bar.getHeight()), java.awt.image.BufferedImage.TYPE_INT_RGB);
+      final java.awt.Graphics2D g = img.createGraphics(); bar.paint(g); g.dispose();
+      javax.imageio.ImageIO.write(img, "png", new java.io.File("out/map-toolbar.png"));
+    }
+    catch (Exception e) { /* the picture is only for a look */ }
+  }
+
+  static void collect(java.awt.Container c, java.util.List<javax.swing.AbstractButton> out) {
+    if (c == null) return;
+    for (java.awt.Component k : c.getComponents()) {
+      if (k instanceof javax.swing.AbstractButton) out.add((javax.swing.AbstractButton) k);
+      if (k instanceof java.awt.Container) collect((java.awt.Container) k, out);
+    }
   }
 
   static Class<?> play;
@@ -192,6 +226,32 @@ public class Check extends VassalTest {
       javax.imageio.ImageIO.write(img, "png", new java.io.File(file));
     }
     catch (Exception e) { throw new RuntimeException(e); }
+  }
+
+  /** Undo as this side (null: this computer's own, solitaire in the tests). */
+  static void setSide(String side) {
+    try {
+      final java.lang.reflect.Field f = play.getClassLoader().loadClass("fleet.Steps").getDeclaredField("meForTests");
+      f.setAccessible(true);
+      f.set(null, side);
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+  }
+
+  /** Redo (the Undo and Redo pair), as the button would; false if there is nothing to put back. */
+  static boolean redo() {
+    try {
+      final Class<?> st = play.getClassLoader().loadClass("fleet.Steps");
+      final java.lang.reflect.Field sf = st.getDeclaredField("STEPS");
+      sf.setAccessible(true);
+      final Object steps = sf.get(null);
+      final java.lang.reflect.Method can = st.getMethod("canRedo"), go = st.getMethod("requestRedo");
+      can.setAccessible(true); go.setAccessible(true);
+      if (!(Boolean) can.invoke(steps)) return false;
+      go.invoke(steps);
+      return true;
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
   }
 
   static String lastLog() {
@@ -247,11 +307,20 @@ public class Check extends VassalTest {
     expect("NATO activates surface units", act("declare", "Surface"), true);
     expect("Back undoes the choice", act("back", ""), true);
     expect("NATO chooses again", prop(gm, "Play").endsWith("|NATO|"), true);
+    final int lines = chatText(gm).length();
+    expect("Redo puts the choice back", redo(), true);
+    expect("NATO has surface units activated again", prop(gm, "Play").endsWith("|NATO|"), false);
+    expect("nothing more to redo", redo(), false);
+    expect("Back again", act("back", ""), true);
+    expect("an undo writes nothing to the chat", chatText(gm).length() - lines < 200 && !chatText(gm).contains("takes back"), true);
     act("declare", "Surface");
     rig(8);
     expect("NATO done", act("done", ""), true);
     expect("2nd Action Segment, NATO first (8 is even)", prop(gm, "Play").contains("|2|NATO|8|"), true);
-    expect("Back never goes back across a roll", act("back", ""), false);
+    // Undo and Redo (core-rules): in a two-player game Back never goes back across a roll; solitaire has no limit
+    setSide("NATO");
+    expect("Back never goes back across a roll (two players)", act("back", ""), false);
+    setSide(null);
     expect("NATO may not choose surface twice", act("declare", "Surface"), false);
     act("declare", "Air");
     act("done", "");
