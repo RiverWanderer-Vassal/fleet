@@ -1,3 +1,6 @@
+v0.10.8
+- No change in play: the module's own tests always run in full (a Mac test run could stop early).
+
 v0.10.7
 - No change in play: the About box and Mac Dock code now come from the shared Vassal base, and the module's own
   tests wait for Vassal to finish setting up.
