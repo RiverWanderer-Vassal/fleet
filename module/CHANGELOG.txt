@@ -1,3 +1,10 @@
+v0.10.11
+- Fair Play dice: in a game between players on different computers, every die the module rolls comes from the Fair
+  Play service, as in the Commands & Colors Ultimate Edition modules. Each roll is signed and checked by the other
+  computers; the chat log says "Fair Play roll N", or warns (with a warning sign) if a roll could not be secured or
+  checked. Nothing is ever blocked. Solo and hot-seat games roll on your computer as before. The option is in
+  Preferences, 2nd Fleet tab. A secured roll is never taken back by Undo.
+
 v0.10.10
 - Discord status: with the Discord app open, your Discord status shows you playing 2nd Fleet in Vassal, the scenario,
   Solo or Online, and the Game Turn, with the box-cover picture. Choose how much it shows (or nothing) in

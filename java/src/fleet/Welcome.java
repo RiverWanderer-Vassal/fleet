@@ -30,6 +30,11 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
     // returns true this Player halts for the Dock name's restart, so nothing else is set up.
     if (vbase.vassalfix.VassalFix.install(null)) return;
     vbase.discord.DiscordStatus.start(new Discord());   // the player's Discord status (core-rules, "Discord status")
+    vbase.fair.FairPlay.start(new vbase.fair.FairPlay.Host() {   // Fair Play dice (core-rules, "Fair Play dice"; fleet.Dice)
+      @Override public String serviceModule() { return "Fleet"; }
+      @Override public String label() { final String s = Play.prop("Scenario"); return s.isEmpty() ? "2nd Fleet" : "2nd Fleet: " + s; }
+      @Override public String prefsTab() { return View.TAB; }
+    });
     GameModule.getGameModule().getGameState().addGameComponent(this);
     GameReports.install();   // every game logged; Help > Report and the test report (core-rules, "Reporting")
   }

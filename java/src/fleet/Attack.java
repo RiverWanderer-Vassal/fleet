@@ -13,7 +13,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Random;
 import java.util.Set;
 
 /**
@@ -617,10 +616,9 @@ final class Attack {
 
   // ------------------------------------------------------------------ running it
 
-  private static final Random DIE = new Random();
   /** For the tests: the next rolls. */
   static final java.util.Deque<Integer> rigged = new java.util.ArrayDeque<>();
-  static int roll() { return rigged.isEmpty() ? DIE.nextInt(10) : rigged.poll(); }
+  static int roll() { return Dice.d10("Combat roll", rigged); }   // Fair Play (fleet.Dice)
 
   static Command run(String action, String arg, List<String> log) {
     switch (action) {
