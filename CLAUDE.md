@@ -20,8 +20,9 @@ which core commit they match. Don't edit them here: change them in core (the cor
 - Map: the original 2nd Fleet map (Mark, 2026-12-04), as redrawn in the 2nd Fleet v2.0b module; not Serrano's
   map from the Fleets DJ module (different zones, made for 2nd Fleet II). Counters: the v2.0b set (the DJ ones carry
   5th Fleet values).
-- Build with the art: `ART_DIR=art-private ./build.sh` (gitignored; the set is in the project's files at
-  2ndfleet/art-private). Without it the build uses placeholders of the same size.
+- Art: `./build.sh` fetches the publisher art from the private repo RiverWanderer-Vassal/art-victory-games
+  (`2nd-fleet/art`, `"art"` in module.json; core 26114d7) into ~/.cache/vassal-module-art; `tools/get-art.sh`
+  updates it. ART_DIR or a gitignored art-private/ still win when present. Without any, placeholders of the same size.
 - Hexes: flat-topped columns, numbered CCRR as printed (Jan Mayen 2119, Longyearbyen 2106); hex numbers are for
   Mark and the code only. Places in player text are the eight sea zones and the display boxes
   (`src/zones.json`, `src/displays.json`, found from the map picture; see docs/handover.md).
