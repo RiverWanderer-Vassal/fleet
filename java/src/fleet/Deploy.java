@@ -273,7 +273,7 @@ final class Deploy {
     cmd = cmd.append(Play.set("Deploy", s.toString()));
     final Command chat = lines(log);
     chat.execute();
-    gm.sendAndLog(cmd.append(chat));
+    gm.sendAndLog(cmd.append(chat).append(Steps.barrier()));   // the set-up: not undone (core-rules "Undo and Redo")
     selected = null;
     lastLog = String.join("\n", log);
     Play.changed();
@@ -584,7 +584,7 @@ final class Deploy {
     cmd = cmd.append(Play.set("Deploy", s.toString()));
     final Command chat = lines(log);
     chat.execute();
-    GameModule.getGameModule().sendAndLog(cmd.append(chat));
+    GameModule.getGameModule().sendAndLog(cmd.append(chat).append(Steps.barrier()));   // the set-up: not undone
     lastLog = String.join("\n", log);
     Moves.lastRefusal = "";
     Play.changed();

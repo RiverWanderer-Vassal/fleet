@@ -186,10 +186,6 @@ public final class Moves {
     return out;
   }
 
-  /** Back: the moves taken this player's turn in the segment (the move's command, the Moves state before it). */
-  static final java.util.Deque<Object[]> back = new java.util.ArrayDeque<>();
-
-  static boolean canBack() { return !back.isEmpty() && segKey().equals(back.peek()[2]); }
 
   /**
    * After Vassal moved the pieces (RulesMover): checks the move by the rules. Returns the command to send (the move,
@@ -271,7 +267,6 @@ public final class Moves {
 
     // the activation: a new one, or the units of the current one moving on
     final State st = State.now();
-    final String before = st.toString(), flightBefore = Play.prop("Flight");
     final Set<String> ids = new LinkedHashSet<>();
     for (GamePiece p : go) ids.add(p.getId());
     for (GamePiece p : go) {
@@ -423,7 +418,6 @@ public final class Moves {
       tail.append(chat);
     }
     final Command c = moved == null ? tail : moved.append(tail);
-    back.push(new Object[] {c, before, segKey(), flightBefore});
     lastLog = String.join("\n", log);
     Play.changed();
     return c;
@@ -463,7 +457,6 @@ public final class Moves {
     if (c < 0) return refuse("Its carrier is no longer on the map");
     final int d = Terrain.distance(from, c);
     if (d > st.left) return refuse("The carrier is " + d + " hexes away; the Movement Allowance left is " + st.left + " (5.1, 5.4)");
-    final String before = st.toString(), flightBefore = Play.prop("Flight");
     st.left -= d;
     for (int h : Attack.line(from, c)) if (h != from) fl.path.add(h);
     final Command tail = new NullCommand();
@@ -475,7 +468,6 @@ public final class Moves {
     chat.execute();
     tail.append(chat);
     final Command c2 = moved == null ? tail : moved.append(tail);
-    back.push(new Object[] {c2, before, segKey(), flightBefore});
     lastLog = l;
     Play.changed();
     return c2;
@@ -550,26 +542,6 @@ public final class Moves {
     final StringBuilder b = new StringBuilder();
     for (GamePiece p : ps) b.append(b.length() > 0 ? ", " : "").append(name(p));
     return b.toString();
-  }
-
-  /** Back: takes back the last move of this player's turn in the segment. */
-  static void undo() {
-    if (!canBack()) return;
-    final Object[] b = back.pop();
-    final Command was = (Command) b[0];
-    // undone without its chat lines, whose undo would print "UNDO: ..." (Mark, 2026-12-05)
-    Command u = RulesMover.quietUndo(was);
-    if (u == null) u = new NullCommand();
-    u = u.append(Play.set("Moves", (String) b[1]));
-    if (b.length > 3) u = u.append(Play.set("Flight", (String) b[3]));
-    u = u.append(Play.set("CapWait", ""));
-    final Command chat = Play.chat("* " + Play.who() + " takes back the last move.");
-    u.execute();
-    chat.execute();
-    GameModule.getGameModule().sendAndLog(u.append(chat));
-    lastRefusal = "";
-    lastLog = "takes back the last move";
-    Play.changed();
   }
 
   // ------------------------------------------------------------------ for the map: where a unit may go

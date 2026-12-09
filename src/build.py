@@ -339,6 +339,7 @@ if custom:
                             ('Flight', '', 'The flying air units of the current activation (fleet.Flight, 5.4, 10.2)'),
                             ('Cap', '', 'Air units on CAP: box and where they flew from (fleet.Cap, 8.1)'),
                             ('CapWait', '', 'CAP missions deciding whether to attack a flight (fleet.Cap, 8.2)'),
+                            ('StepNo', '0', 'The number of the last step, for Undo and Redo (fleet.Steps)'),
                             ('CapLoss', '', 'Steps of damage from CAP combat to share out (fleet.Cap, 10.7)'),
                             ('NorStrike', '', 'Non-Norwegian air attacks from Norwegian airfields this Action Phase (10.2)'),
                             ('Logistics', '', 'The optional Logistics rules (20.0) are used: on, or empty (fleet.Logi)'),

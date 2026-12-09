@@ -40,6 +40,8 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
 
   @Override
   public void setup(boolean gameStarting) {
+    if (gameStarting) Steps.install();   // Undo and Redo (core-rules, "Undo and Redo"): once, when the maps are built
+    Steps.clear();   // a new, loaded or closed game: nothing to undo or redo
     if (gameStarting) {
       final GameModule gm = GameModule.getGameModule();
       gm.warn("Welcome to " + gm.getGameName() + " v" + gm.getGameVersion());

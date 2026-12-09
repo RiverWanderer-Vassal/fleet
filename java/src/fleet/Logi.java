@@ -122,7 +122,7 @@ final class Logi {
       c = c.append(line);
     }
     c.execute();
-    GameModule.getGameModule().sendAndLog(c);
+    GameModule.getGameModule().sendAndLog(c.append(Steps.barrier()));   // not undone
   }
 
   // ------------------------------------------------------------------ boxes checked off
