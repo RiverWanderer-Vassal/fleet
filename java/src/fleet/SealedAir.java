@@ -35,25 +35,12 @@ final class SealedAir implements vbase.sealed.Sealed.Host {
   /** The sealed choice of this Game Turn: never a player's name (core-rules "Sealed choices"). */
   static String what() { return "Game Turn " + Play.state().turn + ": strategic air"; }
 
-  /**
-   * Whether this Allocation Segment is sealed. Sealed has no public test of its option, so ask it for a seal that is
-   * never sent: a game that needs no sealing gets an opening instead.
-   */
+  /** Whether this Allocation Segment is sealed (vbase.sealed's option, and a game between computers or in a room). */
   static boolean on() {
     if (!Strat.allocation()) return false;
     if (forTests != null) return forTests;
-    final long now = System.currentTimeMillis();
-    if (!what().equals(askedFor) || now - askedAt > 2000) {   // the card asks often: once in two seconds is enough
-      asked = vbase.sealed.Sealed.seal(what(), "test", "") instanceof vbase.sealed.Sealed.SealCommand;
-      askedFor = what();
-      askedAt = now;
-    }
-    return asked;
+    return vbase.sealed.Sealed.wanted();
   }
-
-  private static boolean asked;
-  private static String askedFor = "";
-  private static long askedAt;
 
   /** Whether this side's moves on its display stay on this computer now (assigned in secret, not sealed yet). */
   static boolean hiding(String side) { return on() && !vbase.sealed.Sealed.sealed(what(), side); }

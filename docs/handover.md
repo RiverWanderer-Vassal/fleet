@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-08:
-- **Version:** v0.10.14 (not delivered yet: core 6d5bf0b, vassal-base v0.7.0, sealed Strategic Air allocation; delivered v0.10.13 on 2026-12-09) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
+- **Version:** v0.10.15 (not delivered yet: core 5f2cea1, vassal-base v0.8.1, sealed Strategic Air allocation; delivered v0.10.13 on 2026-12-09) (`module.json`). Latest .vmod: `dist/` after `ART_DIR=art-private ./build.sh`; delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
@@ -113,9 +113,10 @@ Status on 2026-12-08:
   id~zone~box~homeZone~homeWhere per unit; the last to seal opens its own in the same command, the other computer
   opens its own when the seal arrives (`Host.sealed`, invokeLater). `Host.opened` places the units in their boxes on
   every computer (not sent), merges their origins into `Strat` and logs them; a reveal (Steps cleared). Next segment
-  waits (`SealedAir.holds`); `Room.awaiting` gives the side still to open. Sealing is on when Sealed would seal (probed
-  with a seal never sent: Sealed has no public test; asked the multiplayer thread). Gaps: a save or Synchronize from a
-  computer that has assigned but not opened shows its units; the two-computer flow is tested only in vbase (CheckSealed),
+  waits (`SealedAir.holds`); `Room.awaiting` gives the side still to open. Sealing is on when `Sealed.wanted()` (vassal-base v0.8.1). Known gap: a save or Synchronize from a
+  computer that has assigned but not opened shows its units (the real pieces move locally). The clean fix (multiplayer
+  thread, 2026-12-09): hold the pending assignment in SealedAir's own state, not in getRestoreCommand, shown as ghosts
+  on that side's display, and move the real pieces only in Host.opened. Not done yet; the two-computer flow is tested only in vbase (CheckSealed),
   Fleet's test forces sealing on one computer (`SealedAir.forTests`).
 
 ## Tests
