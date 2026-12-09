@@ -66,6 +66,9 @@ public final class Strat {
 
   static boolean allocation() { return inPhase("E", 0); }
 
+  /** The side whose air units the last checked move took onto or off a display in the Allocation Segment, or null. */
+  static String allocSide;
+
   // ------------------------------------------------------------------ zones and ranges
 
   /** The range in zones of an air unit with this Movement Allowance (7.1). */
@@ -206,6 +209,7 @@ public final class Strat {
    * the record of where each unit came from), or null if refused (the caller undoes the move).
    */
   static Command check(List<Moves.From> from, Command moved, Map to) {
+    allocSide = null;
     final List<Moves.From> air = new ArrayList<>();
     for (Moves.From f : from) {
       if (Play.AIR.equals(Moves.what(f.piece)) && (isDisplay(to) || isDisplay(f.map))) air.add(f);
@@ -218,6 +222,11 @@ public final class Strat {
     for (Moves.From f : air) {
       final GamePiece u = f.piece;
       final String side = Moves.side(u), name = Moves.name(u);
+      if (allocation() && SealedAir.done(side)) {   // sealed: no more changes this Game Turn (7.1, fleet.SealedAir)
+        Moves.attempt = "Change " + side + "'s strategic air missions";
+        return Moves.refuse(side + " has sealed its strategic air missions for this Game Turn (7.1)");
+      }
+      if (allocation()) allocSide = side;
       if (isDisplay(to)) {
         final String[] b = box(to, u.getPosition());
         Moves.attempt = b == null ? "Put " + name + " on the " + to.getMapName()
@@ -442,7 +451,10 @@ public final class Strat {
              + "\n3. Drag it from its airfield or carrier to the mission box on your Strategic Air Display (toolbar:"
              + " NATO or Soviet Strategic Air). The module checks the mission and the range."
              + "\nUnits on missions are not activated in the next three Action Phases."
-             + "\nCheckpoint: on missions now, NATO " + units(nato) + ", Soviet " + units(soviet) + ". Then click Next segment.";
+             + (SealedAir.on()
+                ? "\nSealed (7.1: in secret): your moves stay on your computer until you click Seal; the other side sees"
+                  + " them when both have sealed.\nCheckpoint: " + (SealedAir.holds() == null ? "both sides' missions are open. Click Next segment." : SealedAir.holds() + ".")
+                : "\nCheckpoint: on missions now, NATO " + units(nato) + ", Soviet " + units(soviet) + ". Then click Next segment.");
     }
     case 1:
       if (Combat.hint() != null) return "Interception Segment (7.2), Air-to-Air Combat (10.7).\n" + Combat.hint();

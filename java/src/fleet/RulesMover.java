@@ -26,6 +26,12 @@ public class RulesMover extends PieceMover {
     if (c == null || c.isNull()) return c;
     final Command air = Strat.check(from, c, map);           // the Strategic Air Displays (7.1, 7.5)
     final Command checked = air == null ? null : Moves.after(from, air, map);
+    if (checked != null && Strat.allocSide != null && SealedAir.hiding(Strat.allocSide)) {
+      // assigned in secret (7.1): the move stays on this computer until the side seals (fleet.SealedAir)
+      Steps.clear();
+      Play.changed();
+      return new NullCommand();
+    }
     if (checked != null) {   // a step for Undo and Redo (core-rules "Undo and Redo")
       final Command step = checked.append(Steps.mark());
       Steps.record(step, before, false, Moves.lastLog);

@@ -133,6 +133,18 @@ save, log or Synchronize then holds another player's hand. Solo, hot-seat and bo
 - **Privacy:** the seat key comes from the player's identity on this computer (`vbase.room.Identity`), never from
   Vassal's getUserId().
 
+## Sealed choices (every module with secret simultaneous choices; Mark, 2026-12-09: on by default)
+A choice the rules make in secret and at the same time (both sides assign units, bid, pick orders) is sealed on each
+computer and opened together: vassal-base `vbase.sealed` (vassal-base `docs/sealed.md`). The other side learns only
+that the choice was made, until every side has made it.
+- **How a game uses it:** `Sealed.start(host)` in `addTo`; `Sealed.seal(what, side, text)` when a side commits (send
+  and execute the command); when `Sealed.allSealed(what, sides...)`, each side's computer sends `Sealed.open(what, side)`;
+  apply the choice in `Host.opened` on every computer. Keep the pieces off the map or masked until then: their moves would
+  show the choice. A mismatch is reported in the chat log (⚠), never blocked.
+- **Default:** on in games between people on different computers and in turn-based rooms (preference "Seal secret
+  choices"); solo, hot-seat and bot games open at once. Opening is a reveal for Undo.
+- **Privacy:** `what` names the choice and turn; never a player's name or Vassal password.
+
 ## Undo and Redo (every module; Mark, 2026-12-09)
 Mark: "undo and redo follow the core rules established by ccue, including buttons ... those should apply universally
 with my vassal modules". The rules, buttons and keys are vassal-base's `vbase.undo` (vassal-base `docs/undo.md`,

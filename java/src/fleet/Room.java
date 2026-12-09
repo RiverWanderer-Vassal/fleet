@@ -11,6 +11,8 @@ final class Room implements vbase.room.TurnBased.Host {
   @Override public String awaiting() {
     final Play.State s = Play.state();
     if (Play.over(s)) return null;
+    final String open = SealedAir.awaiting();   // both sealed: the side whose missions are still to open (7.1)
+    if (open != null) return open;
     for (Play.Choice c : Play.choices()) if ("NATO".equals(c.side) || "Soviet".equals(c.side)) return c.side;
     if (!s.active.isEmpty()) return s.active;
     return "NATO";
