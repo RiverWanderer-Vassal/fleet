@@ -1,3 +1,7 @@
+v0.10.13
+- Nothing you can see changes: the shared multiplayer code is brought up to date (hidden hands, which 2nd Fleet does
+  not need: it has no cards or secret draws).
+
 v0.10.12
 - Turn-based play: play 2nd Fleet against someone on another computer turn by turn, days apart if you like, through
   the Fair Play service's rooms (as in the Commands & Colors Ultimate Edition modules). Your moves go to the room and
