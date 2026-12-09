@@ -190,6 +190,8 @@ public class VassalTest {
     isolateVassalFolders();
     // game logs and unsent reports go under out/, never into the player's Documents (core-rules, "Game logs folder")
     System.setProperty("vmcore.test", "true");   // vmcore never opens a window under test (Reports.Host.testing)
+    // no Mac Dock-name restart under test: it would halt this process after the first check (vassal-base v0.1.1)
+    System.setProperty("vbase.test", "true");
     if (System.getProperty("vmcore.logs") == null) System.setProperty("vmcore.logs", new java.io.File("out/logs").getAbsolutePath());
     Info.setConfig(new VASSAL.launch.StandardConfig());
     expect("Vassal prefs kept apart from the player's own", isPlayersOwnFolder(Info.getConfDir().toPath()), false);

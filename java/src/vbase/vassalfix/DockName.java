@@ -41,6 +41,10 @@ final class DockName {
 
   /** The system property the restarted Player carries. */
   static final String MARK = "vbase.dockNamed";
+  /** Set by a module's automated tests ({@code -Dvbase.test=true}, or in code before the module loads): never restart
+   * under test, where the halted first process would end the run before its checks (Here I Stand, built on a Mac,
+   * 9 Dec 2026: the tests stopped after the first check and still reported success). */
+  public static final String TEST = "vbase.test";
   /** The module preference that turns the restart off (stored value "false"). */
   static final String PREF = "vassalfix.dockName";
   /** Vassal takes a Player that ends within a second of its start for a failed launch (AbstractLaunchAction). */
@@ -63,6 +67,7 @@ final class DockName {
       if (System.getProperty(MARK) != null) return skip("restarted already: the Dock names this Player \"" + name + "\"");
       if (engineNamesDock()) return skip("this Vassal names the Dock itself");
       if (java.awt.GraphicsEnvironment.isHeadless()) return skip("headless");
+      if (Boolean.getBoolean(TEST)) return skip("under test");
       final VASSAL.build.GameModule gm = VASSAL.build.GameModule.getGameModule();
       if (gm != null && "false".equalsIgnoreCase(String.valueOf(gm.getPrefs().getStoredValue(PREF)))) return skip("turned off in Preferences");
       final String safe = linkName(name);
