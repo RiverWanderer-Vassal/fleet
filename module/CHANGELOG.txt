@@ -1,3 +1,6 @@
+v0.10.15
+- Nothing you can see changes: the shared multiplayer code is brought up to date.
+
 v0.10.14
 - Secret strategic air missions: against a player on another computer, each side's Allocation Segment assignments
   stay hidden until both sides have clicked Seal on the card, then both appear together (rule 7.1: "both players

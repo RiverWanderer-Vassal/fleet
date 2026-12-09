@@ -130,6 +130,9 @@ save, log or Synchronize then holds another player's hand. Solo, hot-seat and bo
 - **Decide on public information:** a rule that needs a hidden card (a random discard) picks the slot from public
   information and then `HandService.reveal`s it; nothing may pause or answer differently because of a card the
   other side cannot see.
+- **Extras** (vassal-base `docs/hands.md`): pass a held card to another seat (`HandService.pass`), a private review
+  of another seat's hand (`show`), a public draw for a rule that reads a drawn card (`draw`), cards that join or leave
+  the deck mid-game (`register` with `aside`, `deck`). Each is checked on every computer, as deals and plays are.
 - **Privacy:** the seat key comes from the player's identity on this computer (`vbase.room.Identity`), never from
   Vassal's getUserId().
 

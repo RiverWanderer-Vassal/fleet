@@ -96,7 +96,11 @@ public final class Sealed implements GameComponent, CommandEncoder {
   /** Another reason to seal (a turn-based game on the server: vbase.room calls this). */
   public static void alsoWanted(BooleanSupplier s) { if (s != null) also = s; }
 
-  private boolean wanted() {
+  /** Whether a choice made now would be sealed (the option is on and the game is between computers or in a room);
+   *  false means {@link #seal} opens it at once. */
+  public static boolean wanted() { final Sealed s = running; return s != null && s.wantedHere(); }
+
+  private boolean wantedHere() {
     if (pref != null && Boolean.FALSE.equals(pref.getValue())) return false;
     try { return host.wanted() || also.getAsBoolean(); } catch (RuntimeException e) { return false; }
   }
@@ -107,7 +111,7 @@ public final class Sealed implements GameComponent, CommandEncoder {
    */
   public static Command seal(String what, String side, String text) {
     final Sealed s = running;
-    if (s == null || !s.wanted()) return new OpenCommand(what, side, text, "");
+    if (s == null || !s.wantedHere()) return new OpenCommand(what, side, text, "");
     final String salt = Fair.nonce();
     final String commitment = commitment(what, side, text, salt);
     return new SealCommand(what, side, commitment, lock(Identity.local().secret(VERSION), what, side, commitment, text + "\n" + salt));
