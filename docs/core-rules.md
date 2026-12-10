@@ -67,7 +67,7 @@ rules with their reasons.
   line, and the player's summary. Kind `test` on the service (labels `mod: <module>`, `test-report`, `via-relay`).
 - **The game files reach the developers** (Mark, 2026-12-10: "aren't the game logs in the github issue?? They
   should be!!!!!"). The zip holds the players' names and chat, so the public issue lists it without a link. The
-  core workflow `report-files.yml` (every six hours, or run by hand) copies each report's files with
+  core workflow `report-files.yml` (once a day, or run by hand) copies each report's files with
   `tools/report-files.py` to the module repo's private branch `test-reports`, one folder per issue
   (`<issue>/`, other players' copies in `copy-<k>/`), and comments on the issue with the folder's link, which
   only people with access to the module repo can open. The branch is one commit, replaced on each change; a
