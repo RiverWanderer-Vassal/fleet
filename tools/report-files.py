@@ -5,7 +5,7 @@
 
 A test report's game files (the logs zip) hold the players' names and chat, so the report service keeps them
 private: the public issue lists them without a link, and only its admin token can fetch them. This job (run by
-.github/workflows/report-files.yml every six hours, or by hand) fetches them with that token and commits them to
+.github/workflows/report-files.yml once a day, or by hand) fetches them with that token and commits them to
 this repo's private branch `test-reports`, one folder per issue:
 
   <issue>/                 the first report's files, and report.json (the service's answer)
