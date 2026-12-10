@@ -50,6 +50,7 @@ java/src/vbase/ui/ToolsMenu.java
 java/src/vbase/pending/Pending.java
 java/src/vbase/pending/Entry.java
 java/src/vbase/pending/Json.java
+java/src/vbase/badge/PendingBadge.java
 java/src/vbase/pending/Collector.java
 java/src/vbase/pending/Helper.java
 java/src/vbase/pending/Icon.java

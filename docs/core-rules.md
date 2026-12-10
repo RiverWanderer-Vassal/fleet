@@ -87,6 +87,17 @@ rules with their reasons.
   fairplay-service `src/reports.js` (id = the module's `reportId` in `module.json`), its labels in
   vassal-module-issues `labels.yml` and `categories.yml`. `new-module.sh` prints both. Mark deploys the service.
 
+## Pending-moves badge (every module; Mark, 2026-12-10)
+- "The widget is good. Promote it to standard." Every module calls `vbase.badge.PendingBadge.start(() -> "<key>")` in
+  its `addTo` (after the Vassal fix) and `PendingBadge.stop()` in `removeFrom`; `<key>` is its release key (as in
+  `tools/publish-release.sh`: `waterloo200`, `hereistand`, `fleet`).
+- It installs a helper that starts at login, so the player is asked once for all their modules (Mark: "if the badge
+  is already installed, turn it on per module. If first time for any module prompt, otherwise take the last answer"):
+  a module new to the computer turns itself on when the helper is there, else takes the last answer from any module,
+  and asks only when there is none. The preference (General tab) turns it off for that module alone.
+- While on, the helper shows the module's turn-based games waiting on the player and its update line (full releases
+  on vassal-module-issues only, never dev builds). See vassal-base `docs/pending-moves.md`.
+
 ## Discord status (every module; Mark, 2026-12-09)
 Mark: "Adopt multiplayer support (fairplay, play by turn, discord integration etc) for core and all vassal modules".
 Every module sets the player's Discord status through vassal-base's `vbase.discord` (vassal-base `docs/discord.md`),

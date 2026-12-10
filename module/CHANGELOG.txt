@@ -1,3 +1,8 @@
+v0.10.17
+- Pending-moves badge: a small helper can show your turn-based 2nd Fleet games waiting on you, and new releases. You
+  are asked once for all your Vassal modules; the option to turn it off for 2nd Fleet is on Vassal's General
+  preferences tab.
+
 v0.10.16
 - Discord options now sit at the bottom of Vassal's Tools menu, as in the Commands & Colors Ultimate Edition modules:
   "Turn-based games..." and "Sign in with Discord...", which opens the Discord notes window.
