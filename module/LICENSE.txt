@@ -1,6 +1,7 @@
 Fleet Series Vassal module
 
-Module code and original artwork: (c) 2026 Mark (RiverWanderer-Vassal). Free for personal, non-commercial use.
+Module code: (c) 2026 Mark (RiverWanderer-Vassal), under the GNU Lesser General Public License 2.1.
+Original artwork made for this module: (c) 2026 Mark (RiverWanderer-Vassal), free for personal, non-commercial use.
 
 Game artwork, rules and names belong to their owners (2nd Fleet: Victory Games, Inc., 1986; the rights are now
 with Hasbro / Avalon Hill). This module is unofficial and is not endorsed by them or by the designer.
