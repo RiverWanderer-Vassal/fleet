@@ -5,3 +5,10 @@ Module code and original artwork: (c) 2026 Mark (RiverWanderer-Vassal). Free for
 Game artwork, rules and names belong to their owners (2nd Fleet: Victory Games, Inc., 1986; the rights are now
 with Hasbro / Avalon Hill). This module is unofficial and is not endorsed by them or by the designer.
 At least one player should own the physical game.
+
+Reusing this module
+Thinking of reusing material from this module? The game's content in it (the art, map, counters, the game's
+names and the rules text) belongs to Hasbro (Avalon Hill, successor to Victory Games). Hasbro has published no fan
+or electronic-module terms for Victory Games titles that we could find, so ask Hasbro before reusing any of it.
+This module's code is under the licence set out in LICENSE
+(the GNU Lesser General Public License 2.1, in the module's source repository).

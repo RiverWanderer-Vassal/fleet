@@ -1,3 +1,6 @@
+v0.10.18
+- The module's licence notice says who to ask before reusing the game's art, map, counters or rules text (Hasbro).
+
 v0.10.17
 - Pending-moves badge: a small helper can show your turn-based 2nd Fleet games waiting on you, and new releases. You
   are asked once for all your Vassal modules; the option to turn it off for 2nd Fleet is on Vassal's General

@@ -4,7 +4,7 @@
 |---|---|
 | Game, designer, publisher, year | 2nd Fleet, Joseph M. Balkoski, Victory Games, 1986 (credits page of the rule book) |
 | In print? | No. Victory Games is defunct; its rights passed to Avalon Hill, now Hasbro |
-| Publisher's Vassal policy (link) | Not known (Hasbro / Avalon Hill publish none for Victory Games titles that we found) |
+| Publisher's Vassal policy (link) | None published: checked 2026-12-12 (web search; Hasbro / Avalon Hill have no fan or electronic-module terms for Victory Games titles). "Reusing this module" in README.md and module/LICENSE.txt therefore says to ask Hasbro (core-rules, Mark 2026-12-12) |
 | Permission for a public module (who, when, link to the email) | None yet |
 | Art used, and its source | Map, counters and Strategic Air Displays from the 2nd Fleet v2.0b Vassal module (2011, author not named), a redraw of the original; "Bringing in the French" map additions and Biscay Strategic Air Displays from the 2nd Fleet Upgrade + Expansion v1.6 module (author not named), its counters cut from a 2014 vector redraw of the magazine's counter sheet (author not named); the article by Joseph Balkoski, The General Vol. 25 No. 1 (Avalon Hill). All kept out of git (ART_DIR) |
 | Rules PDF in the module? (only with permission) | The rule book scan is in development builds only (ART_DIR); not for a public release without permission |
