@@ -73,3 +73,9 @@ The source code in this repository is under the GNU Lesser General Public Licens
 RiverWanderer-Vassal/vassal-base (Mark, 2026-12-10). The publisher's art, rule books and texts are not part of it:
 they are not in this repository, are fetched from a private art repository at build time, and stay under their
 owners' terms (see `module/LICENSE.txt` and `docs/copyright.md`).
+
+## Reusing this module
+Thinking of reusing material from this module? The game's content in it (the art, map, counters, the game's
+names and the rules text) belongs to Hasbro (Avalon Hill, successor to Victory Games). Hasbro has published no fan
+or electronic-module terms for Victory Games titles that we could find, so ask Hasbro before reusing any of it.
+This module's code is under the licence set out in `LICENSE`.
