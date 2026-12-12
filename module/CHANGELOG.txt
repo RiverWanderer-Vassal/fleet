@@ -1,3 +1,6 @@
+v0.10.19
+- The licence notice says the module's code is under the GNU Lesser General Public License 2.1.
+
 v0.10.18
 - The module's licence notice says who to ask before reusing the game's art, map, counters or rules text (Hasbro).
 
