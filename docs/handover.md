@@ -1,7 +1,7 @@
 # Fleet Series: handover
 
 Status on 2026-12-08:
-- **Version:** v0.10.17 (not delivered yet: core 02df49f, vassal-base v0.12.0, pending-moves badge (`PendingBadge.start(() -> "fleet")` in Welcome.addTo, stop in removeFrom), Discord options in the Tools menu, sealed Strategic Air allocation; delivered v0.10.13 on 2026-12-09) (`module.json`). Latest .vmod: `dist/` after `./build.sh` (art from the private repo art-victory-games, 2nd-fleet/art; checked identical to the old art-private set, 843 files, 2026-12-09); delivered copy:
+- **Version:** v0.10.18 (not delivered yet: core 4180739, "Reusing this module" in README.md and module/LICENSE.txt; vassal-base v0.12.0, pending-moves badge (`PendingBadge.start(() -> "fleet")` in Welcome.addTo, stop in removeFrom), Discord options in the Tools menu, sealed Strategic Air allocation; delivered v0.10.13 on 2026-12-09) (`module.json`). Latest .vmod: `dist/` after `./build.sh` (art from the private repo art-victory-games, 2nd-fleet/art; checked identical to the old art-private set, 843 files, 2026-12-09); delivered copy:
   iCloud Drive/Claude Vassal Development/2nd Fleet/Fleet Series.vmod with its stub; no release copy yet.
 - **Source art:** the 2nd Fleet v2.0b module's pictures (map.gif, SA-NATO.gif, SA-SOV.gif, 637 counter GIFs) and
   the rule book scan, byte for byte, in the project's files at `2ndfleet/art-private` (copy it to `art-private/`
