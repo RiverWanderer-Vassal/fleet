@@ -1,3 +1,7 @@
+v0.10.20
+- Fair Play dice against other players need you signed in with Discord (Tools menu, "Sign in with Discord..."). Not
+  signed in, a roll is still made but logged as not secured, and the sign-in window is offered.
+
 v0.10.19
 - The licence notice says the module's code is under the GNU Lesser General Public License 2.1.
 
