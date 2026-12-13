@@ -28,7 +28,7 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
   public void addTo(Buildable parent) {
     // VASSAL FIX, TO BE REMOVED: one About, the Mac Dock icon and name (core-rules, "Vassal fixes"). First: when it
     // returns true this Player halts for the Dock name's restart, so nothing else is set up.
-    if (vbase.vassalfix.VassalFix.install(null)) return;
+    if (vbase.vassalfix.VassalFix.install(GameAbout::show)) return;   // the standard About (core-rules, "About")
     vbase.badge.PendingBadge.start(() -> "fleet");   // the pending-moves badge (core-rules, "Pending-moves badge")
     vbase.discord.DiscordStatus.start(new Discord());   // the player's Discord status (core-rules, "Discord status")
     vbase.fair.FairPlay.start(new vbase.fair.FairPlay.Host() {   // Fair Play dice (core-rules, "Fair Play dice"; fleet.Dice)

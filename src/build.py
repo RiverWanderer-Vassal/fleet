@@ -42,8 +42,10 @@ KEY_DELETE = 68                     # Ctrl+D (Ctrl+Shift+D inside: the removal i
 KEY_REPORT_RM = 82                  # Ctrl+Shift+R inside: the removal's report
 
 # ------------------------------------------------------------------ art
-REAL_ART = art.main(IMG, os.path.join(ROOT, 'assets'), NAME)
-PDF = art.rules_pdf()
+REAL_ART = art.main(IMG, os.path.join(ROOT, 'assets'), NAME, VERSION)
+# The rule book scan goes in only with RULE_BOOK=1: Mark's own development copies (core-rules "About, Start Screen and
+# Privacy": no publisher rule book inside a .vmod anyone else gets; Hasbro publishes no copy to link to instead).
+PDF = art.rules_pdf() if os.environ.get('RULE_BOOK') == '1' else None
 if PDF:
     shutil.copy(PDF, os.path.join(WORK, L.RULES_PDF))
 

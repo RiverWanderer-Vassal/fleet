@@ -1,3 +1,8 @@
+v0.10.21
+- New About window (Help > About): the box cover with the module's title and version, then who designed the game,
+  whose content it is, and Credits, Licence and Privacy buttons. Privacy says plainly what the module sends and keeps
+  (secure dice, reports, turn-based games and Discord).
+
 v0.10.20
 - Fair Play dice against other players need you signed in with Discord (Tools menu, "Sign in with Discord..."). Not
   signed in, a roll is still made but logged as not secured, and the sign-in window is offered.
