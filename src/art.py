@@ -152,7 +152,35 @@ def box_about(out):
     return True
 
 
-def main(out, assets=None, title='Module'):
+ABOUT_WINDOW = 'about-window.png'
+
+
+def about_window(out, title, version):
+    """The About window's picture (core-rules "About"; Mark, 2026-12-13): the box art, the module's title and its
+    version, and no other words. The 2nd Fleet box cover at its own pixels (from ART_DIR: publisher art) with a panel
+    beside it; without the cover, the plain title card. The Dock icon keeps about.png (the Vassal fix)."""
+    import discord_icon
+    f, _ = discord_icon.GAMES['2ndfleet']
+    a = os.environ.get('ART_DIR')
+    src = os.path.join(a, f) if a else None
+    if src and os.path.exists(src):
+        cover = Image.open(src).convert('RGB')
+    else:
+        cover = Image.open(os.path.join(out, L.ABOUT_IMAGE)).convert('RGB')
+    w, h = cover.size
+    pw = max(560, h * 3 // 5)
+    im = Image.new('RGB', (w + pw, h), (20, 50, 90))
+    im.paste(cover, (0, 0))
+    d = ImageDraw.Draw(im)
+    big, small = max(40, h // 10), max(20, h // 24)
+    while big > 20 and d.textlength(title, font=font(big)) > pw - 2 * (pw // 10):   # the title fits the panel, margins
+        big -= 2
+    centred(d, (w, 0, w + pw, h // 2 + big // 2), title, big, (246, 239, 220))
+    centred(d, (w, h // 2 + big // 2, w + pw, h // 2 + big // 2 + 2 * small), 'Version ' + version, small, (210, 220, 235))
+    im.save(os.path.join(out, ABOUT_WINDOW))
+
+
+def main(out, assets=None, title='Module', version=''):
     os.makedirs(out, exist_ok=True)
     srcs = [a for a in (os.environ.get('ART_DIR'), assets) if a and os.path.isdir(a)]
 
@@ -183,6 +211,7 @@ def main(out, assets=None, title='Module'):
             icon(os.path.join(out, f), g)
     if not have(L.ABOUT_IMAGE) and not box_about(out):
         about(os.path.join(out, L.ABOUT_IMAGE), title)
+    about_window(out, title, version)
     return real
 
 

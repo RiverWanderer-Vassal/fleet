@@ -23,6 +23,8 @@ which core commit they match. Don't edit them here: change them in core (the cor
 - Art: `./build.sh` fetches the publisher art from the private repo RiverWanderer-Vassal/art-victory-games
   (`2nd-fleet/art`, `"art"` in module.json; core 26114d7) into ~/.cache/vassal-module-art; `tools/get-art.sh`
   updates it. ART_DIR or a gitignored art-private/ still win when present. Without any, placeholders of the same size.
+- The rule book scan goes in the .vmod only with `RULE_BOOK=1 ./build.sh`, for Mark's own iCloud copies; never in a
+  release or anything a tester gets (core-rules "About, Start Screen and Privacy").
 - Hexes: flat-topped columns, numbered CCRR as printed (Jan Mayen 2119, Longyearbyen 2106); hex numbers are for
   Mark and the code only. Places in player text are the eight sea zones and the display boxes
   (`src/zones.json`, `src/displays.json`, found from the map picture; see docs/handover.md).
