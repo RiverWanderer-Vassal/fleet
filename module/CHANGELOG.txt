@@ -1,3 +1,7 @@
+v0.10.22
+- Every counter in the Counters window has its own id, so Vassal's Refresh Counters works on saved games.
+- A test report whose game files the service refuses still goes through, and says the files weren't attached.
+
 v0.10.21
 - New About window (Help > About): the box cover with the module's title and version, then who designed the game,
   whose content it is, and Credits, Licence and Privacy buttons. Privacy says plainly what the module sends and keeps

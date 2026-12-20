@@ -388,7 +388,7 @@ def page_of(name, ps):
     """A grid of counters (fixed cells, COLUMNS to a row), in type and name order."""
     x.open('VASSAL.build.widget.PanelWidget', entryName=name, fixed='true', nColumns=COLUMNS, vert='false', scale=1.0)
     for p in ordered(ps):
-        x.leaf('VASSAL.build.widget.PieceSlot', counter(p), entryName=p['name'], gpid=0, height=p['size'][1],
+        x.leaf('VASSAL.build.widget.PieceSlot', counter(p), entryName=p['name'], gpid=x.slot_gpid(), height=p['size'][1],
                width=p['size'][0])
     x.close()
 
