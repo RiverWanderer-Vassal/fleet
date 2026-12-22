@@ -1,3 +1,7 @@
+v0.10.23
+- Tools > Anyone up for a game?: ask on Discord for an opponent for 2nd Fleet, with the scenario and the side you
+  want (NATO or Soviet). About > Privacy says what such a post shares.
+
 v0.10.22
 - Every counter in the Counters window has its own id, so Vassal's Refresh Counters works on saved games.
 - A test report whose game files the service refuses still goes through, and says the files weren't attached.

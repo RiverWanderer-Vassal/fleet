@@ -33,7 +33,7 @@ final class GameAbout {
   /** Who makes and runs the modules, for the Privacy page. */
   static final String MAKER = "RiverWanderer-Vassal";
   /** The Privacy page's date: change it with its text. */
-  static final String PRIVACY_UPDATED = "13 December 2026";
+  static final String PRIVACY_UPDATED = "22 December 2026";
 
   /** Opens the About (Help > About; the Mac application menu's About). */
   static void show() { About.show(null, spec()); }
